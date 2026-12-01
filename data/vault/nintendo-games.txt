@@ -1,0 +1,235 @@
+# title: Nintendo games
+# prompt: Name as many games released by Nintendo as you can.
+# level: 2
+# domain: pop culture
+# noun: Nintendo games
+# rule: Games Nintendo published, on any system or phone.
+# rule: A series name counts as its first game, so Zelda counts as The Legend of Zelda.
+Super Mario Bros. | mario, super mario, super mario brothers, smb
+Mario Kart 8 | mario kart 8 deluxe, mario kart, mk8
+The Legend of Zelda | zelda, legend of zelda
+The Legend of Zelda: Breath of the Wild | breath of the wild, botw, zelda breath of the wild
+Super Smash Bros. Ultimate | smash ultimate, smash bros ultimate
+Animal Crossing: New Horizons | animal crossing new horizons, new horizons, acnh
+Pokémon Red and Blue | pokemon red, pokemon blue, pokemon red and blue, pokemon
+Super Mario 64 | mario 64, sm64
+Super Mario Odyssey | mario odyssey
+Donkey Kong
+Tetris
+Wii Sports
+Duck Hunt
+Metroid
+Kirby's Dream Land | kirby, kirbys dreamland
+Splatoon
+Super Mario World
+Super Mario Bros. 3 | mario 3, smb3, super mario 3
+The Legend of Zelda: Ocarina of Time | ocarina of time, oot
+The Legend of Zelda: Tears of the Kingdom | tears of the kingdom, totk
+Mario Party
+Super Smash Bros. | smash bros, smash, super smash brothers, smash 64
+Super Smash Bros. Melee | melee, smash melee
+Super Smash Bros. Brawl | brawl, smash brawl
+Super Smash Bros. for Nintendo 3DS and Wii U | smash 4, smash wii u, smash 3ds
+Mario Kart 64
+Mario Kart Wii
+Mario Kart DS
+Mario Kart 7
+Mario Kart: Double Dash!! | double dash, mario kart double dash
+Super Mario Kart
+Mario Kart World
+Super Mario Galaxy | mario galaxy
+Super Mario Galaxy 2 | mario galaxy 2
+Super Mario Sunshine | mario sunshine
+New Super Mario Bros. | nsmb
+New Super Mario Bros. Wii | nsmb wii
+New Super Mario Bros. U | nsmbu, new super mario bros u deluxe
+New Super Mario Bros. 2
+Super Mario 3D World | 3d world, bowsers fury
+Super Mario 3D Land | 3d land
+Super Mario Bros. Wonder | mario wonder
+Super Mario Maker | mario maker
+Super Mario Maker 2 | mario maker 2
+Super Mario Bros. 2 | mario 2, smb2
+Super Mario Land
+Super Mario Land 2: 6 Golden Coins | super mario land 2, six golden coins
+Super Mario RPG
+Super Mario All-Stars | mario all stars
+Super Mario 3D All-Stars | 3d all stars
+Super Mario Run
+Paper Mario
+Paper Mario: The Thousand-Year Door | thousand year door, ttyd
+Super Paper Mario
+Paper Mario: The Origami King | origami king
+Mario & Luigi: Superstar Saga | superstar saga, mario and luigi
+Luigi's Mansion
+Luigi's Mansion 2 | dark moon, luigis mansion dark moon
+Luigi's Mansion 3
+Yoshi's Island | super mario world 2
+Yoshi's Story
+Yoshi
+Wario Land | wario land super mario land 3
+WarioWare | warioware inc
+Dr. Mario | doctor mario
+Mario Tennis
+Mario Golf
+Mario Party 2
+Mario Party Superstars
+Super Mario Party
+Mario Strikers | super mario strikers
+Mario Paint
+Mario vs. Donkey Kong | mario vs donkey kong
+Captain Toad: Treasure Tracker | captain toad
+Princess Peach: Showtime! | princess peach showtime
+Super Princess Peach
+Donkey Kong Country | dkc
+Donkey Kong Country 2: Diddy's Kong Quest | donkey kong country 2, diddys kong quest
+Donkey Kong Country 3
+Donkey Kong Country Returns
+Donkey Kong Country: Tropical Freeze | tropical freeze
+Donkey Kong 64 | dk64
+Donkey Kong Jr. | donkey kong junior
+Donkey Kong Bananza | bananza
+Diddy Kong Racing
+GoldenEye 007 | goldeneye
+Banjo-Kazooie | banjo kazooie
+Perfect Dark
+Star Fox | starfox
+Star Fox 64 | lylat wars
+Star Fox Adventures
+Star Fox Zero
+F-Zero | f zero
+F-Zero GX | f zero gx
+Excitebike
+Punch-Out!! | punch out, mike tysons punch out
+Ice Climber
+Balloon Fight
+Kid Icarus
+Kid Icarus: Uprising | kid icarus uprising
+Wrecking Crew
+Clu Clu Land
+Urban Champion
+Gyromite
+StarTropics
+EarthBound | mother 2
+Mother 3
+Fire Emblem: Three Houses | three houses
+Fire Emblem Awakening
+Fire Emblem Engage
+Fire Emblem Fates
+Fire Emblem: Path of Radiance | path of radiance
+Fire Emblem Heroes
+Xenoblade Chronicles | xenoblade
+Xenoblade Chronicles 2
+Xenoblade Chronicles 3
+Xenoblade Chronicles X
+Metroid Prime
+Metroid Prime 2: Echoes | metroid prime 2
+Metroid Prime 3: Corruption | metroid prime 3
+Metroid Prime 4: Beyond | metroid prime 4
+Metroid Dread
+Super Metroid
+Metroid Fusion
+Metroid: Zero Mission | zero mission
+Metroid II: Return of Samus | metroid 2
+Metroid: Samus Returns | samus returns
+Metroid Prime Hunters
+The Legend of Zelda: A Link to the Past | a link to the past, link to the past
+The Legend of Zelda: Majora's Mask | majoras mask
+The Legend of Zelda: The Wind Waker | wind waker
+The Legend of Zelda: Twilight Princess | twilight princess
+The Legend of Zelda: Skyward Sword | skyward sword
+The Legend of Zelda: Link's Awakening | links awakening
+Zelda II: The Adventure of Link | zelda 2, adventure of link
+The Legend of Zelda: Echoes of Wisdom | echoes of wisdom
+The Legend of Zelda: The Minish Cap | minish cap
+The Legend of Zelda: Phantom Hourglass | phantom hourglass
+The Legend of Zelda: Spirit Tracks | spirit tracks
+The Legend of Zelda: A Link Between Worlds | a link between worlds
+Hyrule Warriors
+Kirby's Adventure
+Kirby Super Star
+Kirby and the Forgotten Land | forgotten land
+Kirby's Epic Yarn | epic yarn
+Kirby Air Ride
+Kirby 64: The Crystal Shards | kirby 64
+Kirby's Return to Dream Land
+Kirby Star Allies
+Kirby: Planet Robobot | planet robobot
+Pikmin
+Pikmin 2
+Pikmin 3
+Pikmin 4
+Animal Crossing
+Animal Crossing: New Leaf | new leaf
+Animal Crossing: Wild World | wild world
+Animal Crossing: City Folk | city folk
+Animal Crossing: Pocket Camp | pocket camp
+Splatoon 2
+Splatoon 3
+Wii Fit
+Wii Sports Resort
+Wii Play
+Wii Party
+Wii Music
+Nintendogs
+Brain Age | brain training, dr kawashimas brain training
+Big Brain Academy
+Tomodachi Life
+Miitopia
+Ring Fit Adventure | ring fit
+1-2-Switch | 1 2 switch, one two switch
+Nintendo Switch Sports | switch sports
+Arms
+Nintendo Labo | labo
+Game Builder Garage
+Clubhouse Games
+Mario Kart Tour
+Mario Kart Live: Home Circuit | mario kart live
+Pokémon Yellow | pokemon yellow
+Pokémon Gold and Silver | pokemon gold, pokemon silver
+Pokémon Crystal | pokemon crystal
+Pokémon Ruby and Sapphire | pokemon ruby, pokemon sapphire
+Pokémon Emerald | pokemon emerald
+Pokémon FireRed and LeafGreen | pokemon fire red, pokemon leaf green, pokemon firered, pokemon leafgreen
+Pokémon Diamond and Pearl | pokemon diamond, pokemon pearl
+Pokémon Platinum | pokemon platinum
+Pokémon HeartGold and SoulSilver | heartgold, soulsilver, pokemon heartgold, pokemon soulsilver
+Pokémon Black and White | pokemon black, pokemon white
+Pokémon X and Y | pokemon x, pokemon y
+Pokémon Sun and Moon | pokemon sun, pokemon moon
+Pokémon Let's Go, Pikachu! and Let's Go, Eevee! | pokemon lets go, lets go pikachu, lets go eevee
+Pokémon Sword and Shield | pokemon sword, pokemon shield
+Pokémon Brilliant Diamond and Shining Pearl | brilliant diamond, shining pearl
+Pokémon Legends: Arceus | legends arceus, pokemon arceus
+Pokémon Scarlet and Violet | pokemon scarlet, pokemon violet
+Pokémon Legends: Z-A | legends za, pokemon legends za
+Pokémon Stadium | pokemon stadium
+Pokémon Snap | pokemon snap
+New Pokémon Snap | new pokemon snap
+Pokémon Colosseum | pokemon colosseum
+Pokémon Mystery Dungeon | pokemon mystery dungeon
+Pokémon Pinball | pokemon pinball
+Pokémon Trading Card Game | pokemon tcg
+Pokémon Puzzle League | pokemon puzzle league
+Detective Pikachu
+Advance Wars
+Golden Sun
+Chibi-Robo! | chibi robo
+Custom Robo
+Wave Race 64 | wave race
+1080° Snowboarding | 1080 snowboarding
+Pilotwings
+Pilotwings 64
+Rhythm Heaven
+Professor Layton and the Curious Village | professor layton, curious village
+Elite Beat Agents
+Bayonetta 2
+Bayonetta 3
+Astral Chain
+The Wonderful 101 | wonderful 101
+Sin and Punishment
+Eternal Darkness
+Snipperclips
+Tetris 99
+Mario's Picross | picross
+Fossil Fighters

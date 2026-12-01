@@ -8,6 +8,7 @@ import { VAULT_GAMES, VAULT_SEEDS } from "./vault.generated";
 export interface VaultGame {
   n: number;
   slugs: string[]; // level 1, 2, 3
+  retired?: string[]; // prompts this game used to have, so old results still load
 }
 
 export interface VaultSeed {
@@ -43,7 +44,7 @@ export const VAULT_CHALLENGES: ChallengeSeed[] = VAULT_SEEDS.map((v) => ({
 }));
 
 // Which Vault game a prompt belongs to, or null for a daily prompt.
-const GAME_OF = new Map(VAULT_GAMES.flatMap((g) => g.slugs.map((s) => [s, g.n] as const)));
+const GAME_OF = new Map(VAULT_GAMES.flatMap((g) => [...g.slugs, ...(g.retired ?? [])].map((s) => [s, g.n] as const)));
 export function vaultGameOf(slug: string): number | null {
   return GAME_OF.get(slug) ?? null;
 }

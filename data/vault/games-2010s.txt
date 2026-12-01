@@ -1,0 +1,301 @@
+# title: Top video games of the 2010s
+# prompt: Name as many big video games from the 2010s as you can.
+# level: 3
+# domain: pop culture
+# noun: games
+# rule: Games first fully released from 2010 to 2019. Remakes count; remasters and yearly sports games don't.
+Minecraft
+Fortnite
+Grand Theft Auto V | gta 5, gta v, gta five, grand theft auto 5
+The Elder Scrolls V: Skyrim | skyrim, elder scrolls skyrim
+The Witcher 3: Wild Hunt | witcher 3, the witcher 3, witcher wild hunt
+Red Dead Redemption 2 | rdr2, red dead 2, red dead redemption ii
+The Legend of Zelda: Breath of the Wild | breath of the wild, botw
+The Last of Us | last of us, tlou
+God of War (2018) | god of war, god of war 2018
+Overwatch
+Among Us
+Red Dead Redemption | red dead, rdr
+Dark Souls
+Portal 2
+Super Mario Odyssey | mario odyssey
+Super Smash Bros. Ultimate | smash ultimate
+Marvel's Spider-Man | spider man ps4, marvels spider man, spiderman ps4
+Call of Duty: Black Ops | black ops, cod black ops
+Call of Duty: Black Ops II | black ops 2, black ops ii
+Call of Duty: Modern Warfare 3 | modern warfare 3, mw3
+Call of Duty: Modern Warfare (2019) | modern warfare 2019, call of duty modern warfare
+Call of Duty: Black Ops III | black ops 3, black ops iii
+Call of Duty: Black Ops 4 | black ops 4
+Call of Duty: Ghosts | cod ghosts
+Call of Duty: Advanced Warfare | advanced warfare
+Call of Duty: Infinite Warfare | infinite warfare
+Call of Duty: WWII | cod ww2, call of duty ww2
+PlayerUnknown's Battlegrounds | pubg, battlegrounds
+Apex Legends | apex
+Rocket League
+Stardew Valley
+Undertale
+Hollow Knight
+Bloodborne
+Sekiro: Shadows Die Twice | sekiro
+Dark Souls II | dark souls 2
+Dark Souls III | dark souls 3
+BioShock Infinite | bioshock infinite
+Mass Effect 2
+Mass Effect 3
+Fallout: New Vegas | new vegas
+Fallout 4
+Fallout 76
+Borderlands 2
+Borderlands 3
+Halo: Reach | halo reach
+Halo 4
+Halo 5: Guardians | halo 5
+Destiny
+Destiny 2
+Titanfall
+Titanfall 2
+Battlefield 3
+Battlefield 4
+Battlefield 1
+Battlefield V | battlefield 5
+Batman: Arkham City | arkham city
+Batman: Arkham Knight | arkham knight
+Batman: Arkham Origins | arkham origins
+Uncharted 3: Drake's Deception | uncharted 3
+Uncharted 4: A Thief's End | uncharted 4
+Horizon Zero Dawn
+Persona 5
+Nier: Automata | nier automata
+Final Fantasy XV | final fantasy 15, ff15
+Final Fantasy XIV | final fantasy 14, ff14
+Kingdom Hearts III | kingdom hearts 3
+Metal Gear Solid V: The Phantom Pain | metal gear solid 5, mgsv, phantom pain
+Death Stranding
+Monster Hunter: World | monster hunter world
+Assassin's Creed: Brotherhood | ac brotherhood, assassins creed brotherhood
+Assassin's Creed: Revelations | assassins creed revelations
+Assassin's Creed III | assassins creed 3
+Assassin's Creed IV: Black Flag | black flag, assassins creed black flag
+Assassin's Creed Unity | assassins creed unity
+Assassin's Creed Syndicate | assassins creed syndicate
+Assassin's Creed Origins | assassins creed origins
+Assassin's Creed Odyssey | assassins creed odyssey
+Far Cry 3
+Far Cry 4
+Far Cry 5
+Far Cry Primal
+Watch Dogs
+Watch Dogs 2
+Tom Clancy's Rainbow Six Siege | rainbow six siege, r6 siege
+Tom Clancy's The Division | the division
+Ghost Recon Wildlands | wildlands
+Dota 2
+Counter-Strike: Global Offensive | csgo, cs go, counter strike global offensive
+Hearthstone
+Heroes of the Storm
+Diablo III | diablo 3
+StarCraft II | starcraft 2
+Terraria
+Super Meat Boy
+Limbo
+Inside
+Journey
+Fez
+Shovel Knight
+Celeste
+Cuphead
+The Binding of Isaac | binding of isaac
+Dead Cells
+Slay the Spire
+Disco Elysium
+Outer Wilds
+Return of the Obra Dinn | obra dinn
+Untitled Goose Game | goose game
+Baba Is You
+Firewatch
+What Remains of Edith Finch | edith finch
+Gone Home
+Papers, Please | papers please
+Subnautica
+No Man's Sky | no mans sky
+Rust
+DayZ
+Ark: Survival Evolved | ark
+The Forest
+Don't Starve | dont starve
+Five Nights at Freddy's | fnaf, five nights at freddys
+Amnesia: The Dark Descent | amnesia
+Outlast
+Alien: Isolation | alien isolation
+Resident Evil 7: Biohazard | resident evil 7, re7
+Resident Evil 2 (2019) | resident evil 2 remake, re2 remake
+Until Dawn
+Detroit: Become Human | detroit become human
+Heavy Rain
+Beyond: Two Souls | beyond two souls
+Life Is Strange
+The Walking Dead (Telltale) | the walking dead, telltale walking dead
+The Wolf Among Us
+Doom (2016) | doom 2016, doom
+Wolfenstein: The New Order | the new order
+Wolfenstein II: The New Colossus | wolfenstein 2
+Dishonored
+Dishonored 2
+Prey (2017) | prey
+Deus Ex: Human Revolution | human revolution
+Tomb Raider (2013) | tomb raider
+Rise of the Tomb Raider
+Shadow of the Tomb Raider
+Hitman (2016) | hitman
+Hitman 2
+Middle-earth: Shadow of Mordor | shadow of mordor
+Middle-earth: Shadow of War | shadow of war
+Mad Max
+Just Cause 3
+Saints Row: The Third | saints row the third, saints row 3
+Saints Row IV | saints row 4
+Sleeping Dogs
+L.A. Noire | la noire
+Max Payne 3
+Mafia III | mafia 3
+Sea of Thieves
+Nioh
+Cities: Skylines | cities skylines
+SimCity (2013) | simcity
+The Sims 4 | sims 4
+Civilization V | civ 5, civilization 5
+Civilization VI | civ 6, civilization 6
+XCOM: Enemy Unknown | xcom
+XCOM 2
+Stellaris
+Crusader Kings II | crusader kings 2
+Europa Universalis IV | europa universalis 4, eu4
+Total War: Warhammer | total war warhammer
+Kerbal Space Program | kerbal
+RimWorld
+Euro Truck Simulator 2 | euro truck simulator
+Mario Kart 8 | mario kart 8 deluxe
+Splatoon
+Splatoon 2
+Animal Crossing: New Leaf | new leaf
+Super Mario Galaxy 2
+Super Mario 3D World
+Super Mario Maker
+Luigi's Mansion 3
+Fire Emblem: Three Houses | three houses
+Fire Emblem Awakening
+Xenoblade Chronicles
+Pokémon X and Y | pokemon x and y, pokemon x, pokemon y
+Pokémon Sun and Moon | pokemon sun and moon, pokemon sun, pokemon moon
+Pokémon Sword and Shield | pokemon sword and shield, pokemon sword, pokemon shield
+Pokémon Go | pokemon go
+Donkey Kong Country Returns
+Donkey Kong Country: Tropical Freeze | tropical freeze
+Kid Icarus: Uprising
+The Legend of Zelda: Skyward Sword | skyward sword
+The Legend of Zelda: A Link Between Worlds | a link between worlds
+Super Mario Party
+Ring Fit Adventure | ring fit
+Candy Crush Saga | candy crush
+Clash of Clans
+Clash Royale
+Flappy Bird
+Temple Run
+Subway Surfers
+Fruit Ninja
+Cut the Rope
+Monument Valley
+Crossy Road
+Geometry Dash
+Hay Day
+Rock Band 3
+Guitar Hero Live
+Dance Central
+Ori and the Blind Forest
+Gears of War 3
+Gears of War 4
+Gears 5
+Forza Horizon
+Forza Horizon 2
+Forza Horizon 3
+Forza Horizon 4
+Star Wars Battlefront (2015) | star wars battlefront, battlefront
+Star Wars Battlefront II (2017) | battlefront 2, star wars battlefront 2
+Star Wars Jedi: Fallen Order | fallen order, jedi fallen order
+Mortal Kombat (2011) | mortal kombat 9, mk9
+Mortal Kombat X | mortal kombat 10, mkx
+Mortal Kombat 11 | mk11
+Injustice: Gods Among Us | injustice
+Injustice 2
+Street Fighter V | street fighter 5
+Tekken 7
+Dragon Ball FighterZ | dragon ball fighterz, fighterz
+Overcooked
+Rayman Legends
+Rayman Origins
+LittleBigPlanet 2 | little big planet 2
+Ratchet & Clank (2016) | ratchet and clank
+Infamous Second Son | second son
+Days Gone
+Control
+A Plague Tale: Innocence | a plague tale
+Hellblade: Senua's Sacrifice | hellblade
+Anthem
+The Outer Worlds
+Kingdom Come: Deliverance | kingdom come
+Dying Light
+Dead Rising 2
+Dead Space 2
+Dead Space 3
+Metro 2033
+Metro: Last Light | metro last light
+Metro Exodus
+Crysis 2
+Crysis 3
+Bulletstorm
+Spec Ops: The Line | spec ops the line
+Mirror's Edge Catalyst | mirrors edge catalyst
+Alan Wake
+Quantum Break
+The Stanley Parable | stanley parable
+Bastion
+Transistor
+Hotline Miami
+FTL: Faster Than Light | ftl
+Darkest Dungeon
+Enter the Gungeon
+Risk of Rain
+Owlboy
+Goat Simulator
+Human: Fall Flat | human fall flat
+Getting Over It with Bennett Foddy | getting over it
+Beat Saber
+Superhot
+Pillars of Eternity
+Divinity: Original Sin II | divinity original sin 2
+Yakuza 0
+Dragon Quest XI | dragon quest 11
+Octopath Traveler
+Ni no Kuni: Wrath of the White Witch | ni no kuni
+Bravely Default
+Warframe
+Path of Exile
+Smite
+World of Tanks
+War Thunder
+Skylanders: Spyro's Adventure | skylanders
+Disney Infinity
+Lego Dimensions
+Lego Marvel Super Heroes
+Doki Doki Literature Club! | doki doki literature club, ddlc
+Slime Rancher
+Paladins
+Mass Effect: Andromeda | mass effect andromeda
+Dragon Age: Inquisition | dragon age inquisition
+Dragon Age II | dragon age 2
+Bendy and the Ink Machine | bendy
+Hello Neighbor
+Granny
+Slender: The Eight Pages | slender, slenderman

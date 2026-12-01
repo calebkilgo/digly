@@ -1,0 +1,168 @@
+# title: Surgical operations
+# prompt: Name as many common surgical operations as you can.
+# level: 3
+# domain: science
+# noun: operations
+# rule: Named operations and surgical procedures, including transplants and cosmetic surgery.
+# rule: Scans and scopes like an MRI or a colonoscopy don't count.
+# strip: surgery, operation, procedure
+Appendectomy | appendix removal, appendix surgery, appendix out, appendix removed
+C-section | cesarean section, caesarean section, cesarean, caesarean, c section, cesarean delivery
+Tonsillectomy | tonsil removal, tonsils out, tonsils removed
+Heart bypass | coronary artery bypass, cabg, bypass surgery, triple bypass, quadruple bypass, coronary bypass, bypass, open heart surgery
+Hip replacement | total hip replacement, hip arthroplasty, new hip
+Knee replacement | total knee replacement, knee arthroplasty, new knee
+Vasectomy | the snip
+Hysterectomy
+Mastectomy
+Gallbladder removal | cholecystectomy, gallbladder surgery
+Cataract surgery | cataract removal
+LASIK | lasik eye surgery, laser eye surgery
+Liposuction | lipo
+Rhinoplasty | nose job
+Breast augmentation | boob job, breast implants, breast enlargement
+Heart transplant
+Kidney transplant
+Liver transplant
+Lung transplant
+Tummy tuck | abdominoplasty
+Facelift | face lift, rhytidectomy
+Gastric bypass | roux en y, bariatric surgery, weight loss surgery
+Circumcision
+Amputation
+Hernia repair | herniorrhaphy, hernioplasty, inguinal hernia repair, hernia surgery
+Lumpectomy
+Wisdom tooth removal | wisdom teeth removal, wisdom teeth extraction, wisdom teeth, wisdom tooth extraction
+Angioplasty | stent, stent placement, coronary stent, balloon angioplasty
+Pacemaker implant | pacemaker, pacemaker insertion
+ACL reconstruction | acl surgery, acl repair, acl
+Tracheotomy | tracheostomy
+Lobotomy
+Craniotomy | brain surgery
+Spinal fusion | back fusion, spine fusion
+Arthroscopy | arthroscopic surgery, knee scope, scope
+Carpal tunnel release | carpal tunnel surgery
+Rotator cuff repair | rotator cuff surgery
+Valve replacement | heart valve replacement, aortic valve replacement, mitral valve replacement
+Tubal ligation | tubes tied, getting tubes tied, tying tubes
+Gastric sleeve | sleeve gastrectomy
+Lap band | gastric band, gastric banding
+Colostomy
+Colectomy | bowel resection
+Skin graft
+Bone marrow transplant | stem cell transplant
+Corneal transplant | cornea transplant
+Breast reduction | reduction mammoplasty
+Brazilian butt lift | bbl
+Hair transplant
+Blepharoplasty | eyelid surgery, eyelid lift
+Thyroidectomy | thyroid removal
+Splenectomy | spleen removal
+Nephrectomy | kidney removal
+Prostatectomy | prostate removal
+Meniscus repair | meniscectomy, meniscus surgery
+Tommy John surgery | ucl reconstruction, elbow reconstruction, tommy john
+Biopsy | surgical biopsy
+Ear tubes | myringotomy, tympanostomy, grommets
+Adenoidectomy | adenoid removal
+Laminectomy
+Discectomy | microdiscectomy
+Septoplasty | deviated septum surgery
+Sinus surgery | endoscopic sinus surgery, fess
+Ileostomy
+Shoulder replacement | shoulder arthroplasty
+Ankle replacement
+Achilles tendon repair | achilles surgery
+Bunion surgery | bunionectomy
+Breast lift | mastopexy
+Otoplasty | ear pinning
+Dental implant | tooth implant
+Tooth extraction | pulling a tooth
+Jaw surgery | orthognathic surgery
+Cleft palate repair | cleft lip repair, palatoplasty
+Heart valve repair | valve repair, mitral valve repair
+Cardiac ablation | ablation, catheter ablation
+Aneurysm repair | aortic aneurysm repair, aaa repair
+Carotid endarterectomy | endarterectomy
+Hemorrhoidectomy | hemorrhoid surgery
+Varicose vein surgery | vein stripping, vein ablation
+Kidney stone removal | ureteroscopy, nephrolithotomy
+TURP | transurethral resection of the prostate
+Retinal detachment surgery | retina surgery, scleral buckle
+Vitrectomy
+Glaucoma surgery | trabeculectomy
+Strabismus surgery | lazy eye surgery, squint surgery
+PRK
+Cochlear implant
+Gastrostomy | feeding tube, peg tube
+Whipple procedure | whipple, pancreaticoduodenectomy
+Gastrectomy | stomach removal
+Esophagectomy
+Fundoplication | nissen fundoplication
+Liver resection | hepatectomy
+Lobectomy
+Pneumonectomy | lung removal
+Thoracotomy
+Sternotomy
+Mastoidectomy
+Pancreas transplant
+Face transplant
+Hand transplant
+Uterus transplant
+Heart-lung transplant | heart lung transplant
+Episiotomy
+D&C | dilation and curettage, d and c
+Myomectomy | fibroid removal
+Oophorectomy | ovary removal
+Salpingectomy
+Endometrial ablation
+Cervical cerclage | cerclage
+Vasectomy reversal
+Orchiectomy | testicle removal
+Hydrocelectomy
+Pancreatectomy
+TAVR | tavi, transcatheter aortic valve replacement
+Maze procedure
+Ross procedure
+Norwood procedure
+Fontan procedure
+Septal myectomy
+Defibrillator implant | icd implant
+Thrombectomy | clot removal
+Embolectomy
+Pyloromyotomy
+Brow lift | forehead lift
+Neck lift
+Arm lift | brachioplasty
+Thigh lift
+Chin implant | genioplasty
+Mohs surgery
+Mole removal
+Lymph node dissection | lymphadenectomy
+Sentinel node biopsy
+Parathyroidectomy
+Adrenalectomy
+Pituitary surgery | hypophysectomy, transsphenoidal surgery
+Deep brain stimulation | dbs
+Shunt placement | vp shunt, ventriculoperitoneal shunt
+Stapedectomy
+Tongue-tie release | tongue tie release, frenectomy, frenotomy
+Uvulopalatopharyngoplasty | uppp
+Fasciotomy
+Kyphoplasty | vertebroplasty
+Osteotomy
+Bone graft | bone grafting
+ORIF | open reduction internal fixation, fracture repair
+Trigger finger release
+Dupuytren's release | dupuytren contracture surgery
+Ganglion cyst removal
+Ingrown toenail removal
+Labrum repair | labral repair, slap repair
+Hammertoe surgery
+Elbow replacement
+Cubital tunnel release | ulnar nerve transposition
+Debridement
+Fistulotomy
+Pilonidal cyst removal
+Gum graft
+Root canal

@@ -1,0 +1,52 @@
+# title: Countries once in the Roman Empire
+# prompt: Name as many of today's countries with land that was once part of the Roman Empire as you can.
+# level: 3
+# domain: history
+# noun: countries
+# rule: Today's countries with any land the Roman Empire ruled, up to AD 476.
+# rule: Client kingdoms and short raids don't count.
+Italy
+Spain
+France
+Greece
+Turkey | turkiye, türkiye
+Egypt
+Portugal
+United Kingdom | uk, england, britain, great britain, wales, scotland
+Germany
+Israel
+Tunisia
+Syria
+Croatia
+Albania
+Bulgaria
+Libya
+Morocco
+Algeria
+Switzerland
+Austria
+Belgium
+Netherlands | holland, the netherlands
+Romania
+Hungary
+Lebanon
+Jordan
+Cyprus
+Malta
+Serbia
+Slovenia
+Montenegro
+North Macedonia | macedonia
+Bosnia and Herzegovina | bosnia
+Luxembourg
+Monaco
+San Marino
+Vatican City | the vatican, vatican, holy see
+Andorra
+Liechtenstein
+Palestine | palestinian territories, west bank, gaza
+Kosovo
+Iraq
+Armenia
+Georgia
+Saudi Arabia

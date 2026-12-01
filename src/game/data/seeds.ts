@@ -198,7 +198,8 @@ SEEDS.push(
   more("state-capitals", 2, "geography", "US state capitals", "US state capitals", ["Capitals of the 50 states.", "Washington, D.C. isn't a state capital."]),
   more("programming-languages", 2, "science", "Programming languages", "programming languages", ["Languages you can write programs in.", "Markup like HTML doesn't count."]),
   more("dinosaurs", 3, "biology", "Dinosaurs", "dinosaurs", ["Dinosaur genera.", "Pterosaurs and sea reptiles don't count."]),
-  more("horse-breeds", 3, "biology", "Horse breeds", "horse breeds", ["Breeds and well-known types, ponies included."]),
+  // too few that most people can name
+  { ...more("horse-breeds", 3, "biology", "Horse breeds", "horse breeds", ["Breeds and well-known types, ponies included."]), retiredFrom: 45 },
   more("snakes", 3, "biology", "Snakes", "snakes", ["Kinds of snake by common name.", "Lizards and eels don\'t count."]),
   more("constellations", 3, "science", "Constellations", "constellations", ["The 88 official constellations.", "Asterisms like the Big Dipper don't count."]),
   { ...more("egyptian-gods", 3, "culture", "Egyptian gods", "Egyptian gods", ["Gods and goddesses of ancient Egypt."]), retiredFrom: 34 },
@@ -243,6 +244,22 @@ SEEDS.push(
     ),
     topic: "history",
     since: 34,
+  },
+  // Added 2026-12-01 (RESETS in rotation.ts)
+  {
+    ...more("office-objects", 1, "culture", "Things in an office", "office things", ["Things you'd find in a typical office."], "Name as many things you'd find in an office as you can."),
+    topic: "everyday objects",
+    since: 45,
+  },
+  {
+    ...more("short-animals", 2, "biology", "Animals with 5 letters or fewer", "animals", ["Five letters or fewer, like cat or zebra.", "Spaces and hyphens don't count as letters."], "Name as many animals with fewer than 6 letters as you can."),
+    topic: "nature",
+    since: 45,
+  },
+  {
+    ...more("poisonous-animals", 3, "biology", "Poisonous animals", "poisonous animals", ["Poisonous or venomous animals, like snakes, spiders and frogs.", "Plain snake or spider is too broad; name the kind."]),
+    topic: "nature",
+    since: 45,
   },
   // Retired 2026-11-18 for being too broad. Day 30 had already started with it.
   { ...more("jobs", 1, "culture", "Jobs", "jobs", ["Real jobs and professions, past or present."]), retired: true },

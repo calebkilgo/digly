@@ -152,6 +152,11 @@ def games():
         line = line.split("#", 1)[0].strip()
         if not line:
             continue
+        if line.startswith("retired:"):
+            # "retired: 4: slug": taken out of game 4, still built so old results load
+            num, slug = line[len("retired:"):].split(":", 1)
+            next(g for g in out if g["n"] == int(num)).setdefault("retired", []).append(slug.strip())
+            continue
         num, rest = line.split(":", 1)
         out.append({"n": int(num), "slugs": [s.strip() for s in rest.split(",")]})
     return out
@@ -159,7 +164,7 @@ def games():
 
 def main():
     gs = games()
-    slugs = [s for g in gs for s in g["slugs"]]
+    slugs = [s for g in gs for s in g["slugs"] + g.get("retired", [])]
     seeds = []
     for slug in slugs:
         meta, items = load(slug)

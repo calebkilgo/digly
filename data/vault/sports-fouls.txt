@@ -1,0 +1,111 @@
+# title: Football & basketball fouls
+# prompt: Name as many fouls, penalties and violations from football or basketball as you can.
+# level: 3
+# domain: sports and games
+# noun: fouls
+# rule: Fouls, penalties and violations in American football, soccer or basketball.
+# strip: penalty, penalties, foul, fouls, violation, call
+Traveling | travel, travelling, walking
+Offside | offsides, off side, defensive offside
+Holding | offensive holding, defensive holding
+Double dribble
+Pass interference | defensive pass interference, offensive pass interference, dpi, opi
+False start
+Personal foul
+Technical foul | technical, tech
+Flagrant foul | flagrant, flagrant 1, flagrant 2
+Handball | hand ball, handling the ball
+Goaltending | goal tending
+Charging | charge, offensive foul, player control foul
+Blocking foul | blocking
+Three seconds | three second violation, 3 seconds, three in the key, 3 in the key
+Shot clock violation | shot clock
+Backcourt violation | over and back, backcourt
+Carrying | palming, carry, carrying the ball
+Encroachment
+Delay of game
+Roughing the passer
+Roughing the kicker
+Running into the kicker
+Facemask | face mask, grabbing the facemask
+Unnecessary roughness
+Unsportsmanlike conduct
+Illegal formation
+Illegal motion
+Illegal shift
+Illegal procedure
+Neutral zone infraction
+Too many men on the field | 12 men on the field, too many players, too many men, twelve men on the field
+Intentional grounding | grounding
+Clipping
+Chop block
+Illegal block in the back | block in the back
+Horse collar tackle | horse collar
+Spearing
+Targeting
+Tripping
+Pushing | push off
+Illegal use of hands | hands to the face, illegal hands to the face
+Illegal contact
+Illegal forward pass
+Ineligible receiver downfield | ineligible man downfield, illegal man downfield
+Illegal touching
+Fair catch interference | kick catch interference
+Taunting
+Excessive celebration
+Hip-drop tackle | hip drop tackle
+Late hit | late hit out of bounds
+Leaping
+Illegal substitution
+Illegal snap
+Kickoff out of bounds
+Illegal batting
+Illegal kicking
+Low block
+Illegal crackback | crackback block
+Roughing the snapper
+Sideline infraction
+Intentional foul
+Clear path foul | clear path
+Loose ball foul
+Illegal screen | moving screen, moving pick
+Hanging on the rim | hanging on rim
+Kicked ball | kicking the ball, kick ball
+Five seconds | five second violation, 5 seconds, closely guarded
+Eight seconds | eight second violation, 8 seconds, ten seconds, 10 second violation
+Lane violation
+Defensive three seconds | defensive 3 seconds
+Basket interference
+Hand checking | hand check
+Reaching in | reach in, reaching, hacking
+Elbowing | elbow
+Shooting foul
+Double foul
+Flopping
+Illegal defense
+Jump ball violation
+Free throw violation
+Out of bounds | stepping out of bounds
+Over the back
+Diving | simulation, dive
+Dissent
+Time wasting | timewasting, wasting time
+Dangerous play | high foot, high boot
+Obstruction | impeding, impeding an opponent
+Professional foul | denying an obvious goal scoring opportunity, dogso
+Violent conduct
+Serious foul play
+Spitting
+Back pass | backpass, pass back
+Reckless tackle | slide tackle, two footed tackle
+Kicking an opponent | kicking
+Striking an opponent | striking, punching
+Goalkeeper handling outside the box | handling outside the area
+Illegal throw-in | foul throw, bad throw in, illegal throw in
+Holding the ball | six second violation
+Leaving the field without permission
+Illegal wedge
+Illegal hit on a defenseless player | defenseless player
+Illegal launch
+Running into the passer
+Disconcerting signals

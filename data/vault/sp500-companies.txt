@@ -1,0 +1,507 @@
+# title: Companies in the S&P 500
+# level: 3
+# domain: pop culture
+# noun: companies
+# rule: Companies in the S&P 500 stock index as of December 2026.
+# rule: Brands count for the company that owns them, so Google counts as Alphabet.
+# strip: inc, corp, corporation, company, co, companies, group, holdings, plc, ltd
+Apple
+Microsoft
+Amazon
+Alphabet | google
+Meta | facebook, meta platforms
+Tesla
+Nvidia
+Walmart | wal mart
+Coca-Cola | coke, coca cola company
+Netflix
+Disney | walt disney, walt disney company
+McDonald's | mcdonalds
+Nike
+Starbucks
+JPMorgan Chase | jp morgan, jpmorgan, chase
+Ford | ford motor
+General Motors | gm
+PepsiCo | pepsi
+Costco
+Home Depot
+Target
+Visa
+Mastercard
+Intel
+IBM
+Oracle
+Boeing
+Bank of America | bofa
+Wells Fargo
+Goldman Sachs | goldman
+AT&T | at and t
+Verizon
+ExxonMobil | exxon, mobil, exxon mobil
+Chevron
+Johnson & Johnson | j and j, jnj
+Pfizer
+Procter & Gamble | p and g, proctor and gamble
+UPS | united parcel service
+FedEx | federal express
+Berkshire Hathaway | berkshire
+American Express | amex
+Uber
+Airbnb
+PayPal
+Adobe
+Salesforce
+Cisco
+AMD | advanced micro devices
+Qualcomm
+Dell | dell technologies
+HP | hewlett packard
+Comcast | xfinity, nbc
+T-Mobile | t mobile
+CVS | cvs health, cvs pharmacy
+Lowe's | lowes
+Best Buy
+Delta | delta air lines, delta airlines
+United Airlines | united
+Southwest | southwest airlines
+Marriott | marriott international
+Hilton | hilton worldwide, hilton hotels
+Lockheed Martin | lockheed
+Caterpillar
+John Deere | deere, deere and company
+3M | three m
+GE Aerospace | general electric, ge
+Hershey | hersheys
+Kraft Heinz | kraft, heinz
+General Mills
+Moderna
+Merck
+AbbVie
+Eli Lilly | lilly
+UnitedHealth | unitedhealthcare, united healthcare, unitedhealth group
+Morgan Stanley
+Citigroup | citi, citibank
+Capital One
+Chipotle | chipotle mexican grill
+Domino's | dominos, dominos pizza
+Dollar General
+Dollar Tree
+Kroger
+Colgate-Palmolive | colgate
+Kimberly-Clark | kimberly clark, kleenex
+Clorox
+Hasbro
+Palantir | palantir technologies
+CrowdStrike
+Coinbase
+Robinhood | robinhood markets
+DoorDash
+Reddit
+eBay | eBay Inc.
+Expedia | expedia group
+Booking Holdings | booking, booking com, priceline
+Carnival | carnival cruise, carnival cruise line
+Royal Caribbean | royal caribbean group
+Lululemon | lululemon athletica
+Ralph Lauren | polo ralph lauren
+Ulta | ulta beauty
+TJX | tj maxx, tjmaxx, marshalls, tjx companies
+Ross | ross stores, ross dress for less
+Monster Beverage | monster, monster energy
+Keurig Dr Pepper | keurig, dr pepper
+Mondelez | mondelez international
+Philip Morris | philip morris international, marlboro
+Altria
+Broadcom
+Texas Instruments | ti
+Micron | micron technology
+Tyson | tyson foods
+Hormel | hormel foods, spam
+Smucker's | smuckers, jm smucker
+Sysco
+Northrop Grumman | northrop
+RTX | raytheon, raytheon technologies
+General Dynamics
+Halliburton
+ConocoPhillips | conoco
+Valero | valero energy
+Union Pacific
+Medtronic
+Abbott | abbott laboratories, abbott labs
+Gilead | gilead sciences
+Amgen
+Bristol Myers Squibb | bristol myers
+Thermo Fisher | thermo fisher scientific
+Humana
+Cigna
+Accenture
+Intuit | turbotax, quickbooks
+ServiceNow
+Workday
+Charles Schwab | schwab
+BlackRock
+MetLife
+Allstate
+Progressive
+Aflac
+Prudential | prudential financial
+Duke Energy
+Exelon
+Sherwin-Williams | sherwin williams
+AutoZone
+O'Reilly Auto Parts | oreilly, oreilly automotive
+Tractor Supply
+Williams-Sonoma | williams sonoma, pottery barn
+Garmin
+Las Vegas Sands | sands
+MGM Resorts | mgm
+Wynn Resorts | wynn
+Live Nation | ticketmaster, live nation entertainment
+Take-Two | take two, take two interactive, rockstar
+Paramount Skydance | paramount, skydance
+Fox | fox corporation, fox news
+News Corp
+Stanley Black & Decker | black and decker, stanley, dewalt
+Waste Management | wm
+Otis | otis elevator, otis worldwide
+The Hartford | hartford
+A. O. Smith
+ON Semiconductor
+First Solar
+State Street | State Street Corporation
+Old Dominion
+Public Service Enterprise Group
+Public Storage
+American Electric Power
+American International Group
+American Tower
+American Water Works
+United Rentals
+T. Rowe Price
+Air Products
+International Flavors & Fragrances
+International Paper
+U.S. Bancorp
+West Pharmaceutical Services
+W. R. Berkley | W. R. Berkley Corporation
+W. W. Grainger
+Church & Dwight | arm and hammer, church and dwight
+Federal Realty Investment Trust
+M&T Bank
+S&P Global | s and p global, standard and poors
+Ball | Ball Corporation
+Brown & Brown
+Western Digital
+Fair Isaac
+Extra Space Storage | extra space
+Global Payments
+Texas Pacific Land | Texas Pacific Land Corporation
+Block | square, cash app
+Northern Trust
+Southern Company
+Digital Realty
+Jack Henry & Associates
+Fifth Third Bancorp
+Charles River Laboratories
+Host Hotels & Resorts
+Henry Schein
+Iron Mountain
+Martin Marietta Materials
+Citizens Financial Group
+Johnson Controls
+Steel Dynamics
+Applied Materials
+Boston Scientific
+Mid-America Apartment Communities
+Williams Companies
+Republic Services
+Crown Castle
+Regions Financial | Regions Financial Corporation
+Principal Financial Group
+Universal Health Services
+Simon Property Group
+Waters | Waters Corporation
+Illinois Tool Works
+Arthur J. Gallagher & Co.
+Comfort Systems USA
+Genuine Parts | Genuine Parts Company
+Automatic Data Processing
+Expand Energy | chesapeake energy
+Gen Digital
+Carrier | carrier global
+Globe Life
+Quest Diagnostics
+Cooper Companies
+Baker Hughes
+Charter Communications
+Parker Hannifin
+Franklin Resources
+Snap-on | snap on
+Tyler Technologies
+Marathon Petroleum | marathon
+Invitation Homes
+TE Connectivity
+Interactive Brokers
+Edwards Lifesciences
+Phillips 66
+Arch Capital Group
+Raymond James Financial
+Cincinnati Financial
+Packaging Corporation of America
+Norwegian Cruise Line Holdings
+Bloom Energy
+Essex Property Trust
+Cardinal Health
+Ferguson Enterprises
+Marsh McLennan
+PG&E | pg and e, pacific gas and electric
+CF Industries
+Devon Energy
+Norfolk Southern
+Travelers
+GE HealthCare
+GE Vernova
+Apollo Global Management
+Consolidated Edison
+Archer Daniels Midland
+Alexandria Real Estate Equities
+Jacobs Solutions
+Analog Devices
+Flex | Flex Ltd.
+Willis Towers Watson
+Dominion Energy | dominion
+PPL | PPL Corporation
+Align Technology
+Coherent | Coherent Corp.
+Dow | Dow Inc.
+Emerson Electric
+Avery Dennison
+Mosaic | Mosaic Company
+Dover | Dover Corporation
+Edison International
+Erie Indemnity
+Intuitive Surgical | intuitive
+Baxter International
+Camden Property Trust
+Fidelity National Information Services
+Huntington Bancshares
+Huntington Ingalls Industries
+Yum! Brands | yum brands, yum, kfc, taco bell, pizza hut
+Pinnacle West Capital
+Lam Research
+Everest Group
+Eaton | Eaton Corporation
+FedEx Freight
+Nasdaq
+Zebra Technologies
+Constellation Brands | corona, modelo
+Constellation Energy
+Motorola Solutions
+Rollins | Rollins, Inc.
+CMS Energy
+Realty Income
+APA | APA Corporation
+Palo Alto Networks | palo alto
+Kinder Morgan
+DuPont
+Vulcan Materials | Vulcan Materials Company
+Regency Centers
+Tapestry | coach, kate spade
+Vertex
+McCormick | mccormick and company
+Rockwell Automation
+Lennox International
+Intercontinental Exchange
+Zimmer Biomet
+Hewlett Packard Enterprise | hpe
+Cummins
+Cadence Design Systems
+Blackstone | Blackstone Inc.
+PPG Industries
+Ares Management
+Roper Technologies
+AES | AES Corporation
+Monolithic Power Systems
+Brown-Forman | brown forman, jack daniels
+Honeywell Aerospace | honeywell
+Honeywell Technologies
+J.B. Hunt
+CME Group
+Corning | Corning Inc.
+Gartner
+Occidental Petroleum | occidental, oxy
+F5 | F5, Inc.
+Microchip Technology
+SBA Communications
+Cognizant
+PNC Financial Services
+Trimble | Trimble Inc.
+Moody's | moodys
+Albemarle | Albemarle Corporation
+KKR & Co.
+Stryker | Stryker Corporation
+Chubb
+NRG Energy
+PTC | PTC Inc.
+Linde | Linde plc
+TKO Group Holdings
+Axon Enterprise
+Atmos Energy
+Casey's | caseys
+GoDaddy
+Ingersoll Rand
+CSX
+Seagate Technology
+Hubbell | Hubbell Incorporated
+Darden Restaurants | darden, olive garden
+Autodesk
+WEC Energy Group
+D.R. Horton | dr horton
+HCA Healthcare
+Aon | Aon plc
+Sandisk
+CoStar Group
+Synchrony Financial
+Diamondback Energy
+Quanta Services
+C.H. Robinson
+Equifax
+Marvell Technology
+DTE Energy
+MSCI
+Arista Networks
+McKesson
+Textron
+KLA | KLA Corporation
+NVR | NVR, Inc.
+Danaher | Danaher Corporation
+Xylem | Xylem Inc.
+Cboe Global Markets
+CBRE Group
+Estée Lauder | estee lauder
+Bunge Global
+Xcel Energy
+Teledyne Technologies
+Targa Resources
+Vici Properties
+Akamai Technologies
+Deckers | ugg, hoka, deckers brands
+Loews | Loews Corporation
+NetApp
+Trane Technologies
+Illumina | Illumina, Inc.
+NXP Semiconductors
+CRH | CRH plc
+EQT | EQT Corporation
+Weyerhaeuser
+Becton Dickinson
+Alliant Energy
+Newmont
+BNY Mellon
+CDW | CDW Corporation
+Mettler Toledo
+EOG Resources
+Biogen
+FirstEnergy
+Agilent Technologies
+Entergy
+CenterPoint Energy
+Invesco
+Supermicro | super micro computer
+NextEra Energy | nextera
+Verisign
+Lennar
+EchoStar
+Cintas
+SLB | schlumberger
+Fortinet
+Equinix
+Omnicom Group
+IDEX | IDEX Corporation
+Twilio
+FactSet
+Freeport-McMoRan
+Regeneron
+DaVita
+UDR | UDR, Inc.
+Leidos
+Ventas
+Ameren
+Fiserv
+Synopsys
+Ameriprise Financial
+Nucor
+Dexcom
+Masco
+Prologis
+Sempra
+Ametek
+Labcorp
+Paccar
+Ecolab
+ResMed
+Ciena
+Smurfit Westrock
+Okta | Okta, Inc.
+Skyworks Solutions
+Broadridge Financial Solutions
+Amphenol
+Bio-Techne
+KeyCorp
+Generac
+Centene | Centene Corporation
+Carvana
+Jabil
+Amcor
+Veeva Systems
+Zoetis
+Oneok
+Keysight Technologies
+Paychex
+Teradyne
+Copart
+Fastenal
+Pentair
+Eversource Energy
+Assurant
+NiSource
+LyondellBasell
+Expeditors International
+Steris
+Verisk Analytics
+Incyte
+Nordson | Nordson Corporation
+Kimco Realty
+Idexx Laboratories
+PulteGroup
+BXP | BXP, Inc.
+Emcor
+Allegion
+AppLovin
+Aptiv
+Cencora
+Corpay
+Datadog
+Elevance Health | elevance, anthem
+Evergy
+Everpure
+Fortive
+Healthpeak Properties
+Howmet Aerospace
+Insulet | Insulet Corporation
+IQVIA
+L3Harris
+Lumentum
+Qnity Electronics
+Revvity
+Solventum
+TransDigm Group
+Truist Financial
+Veralto
+Vertiv
+Viatris
+Vistra | Vistra Corp.
+Vivmark Residential
+Vylor
+Wabtec
+Welltower

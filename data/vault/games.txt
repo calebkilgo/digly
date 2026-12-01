@@ -1,11 +1,21 @@
 # Vault games. Each line: game number: level 1 prompt, level 2 prompt, level 3 prompt
-1: trees, empires, classical-composers
+1: trees, empires, sp500-companies
 2: superheroes, freshwater-fish, world-war-battles
 3: units-of-measurement, canadian-places, harry-potter
-4: potato-dishes, chess-terms, shakespeare-characters
-5: camping-gear, philosophers, spacecraft
-6: burger-chains, mythical-creatures, volcanoes
-7: casino-games, tech-companies, broadway-musicals
+4: potato-dishes, chess-terms, surgeries
+5: camping-gear, caribbean-islands, spacecraft
+6: burger-chains, mythical-creatures, roman-countries
+7: casino-games, tech-companies, games-2010s
 8: weather-events, luxury-brands, lost-countries
-9: classic-cartoons, native-nations, breakfast-cereals
-10: farm-animals, courtroom-terms, simpsons-characters
+9: classic-cartoons, nintendo-games, breakfast-cereals
+10: farm-animals, courtroom-terms, sports-fouls
+
+# Prompts taken out of a game. Kept so results from before still load.
+# retired: game: slug
+retired: 1: classical-composers
+retired: 4: shakespeare-characters
+retired: 5: philosophers
+retired: 6: volcanoes
+retired: 7: broadway-musicals
+retired: 9: native-nations
+retired: 10: simpsons-characters

@@ -159,10 +159,10 @@ describe("scoring on the server", () => {
 
 describe("practice", () => {
   it("opens past digs any number of times, and today only after the ranked dig", async () => {
-    await play("p", 2, [], "practice", DAY - 3);
-    await play("p", 2, [], "practice", DAY - 3);
-    expect(await code(eng.start("p", DAY - 4, 1, "practice"))).toBe("locked"); // past the free window
-    expect(await code(eng.start("p", DAY - 4, 1, "practice", { unlimited: true }))).toBe("ok");
+    await play("p", 2, [], "practice", DAY - 1);
+    await play("p", 2, [], "practice", DAY - 1);
+    expect(await code(eng.start("p", DAY - 2, 1, "practice"))).toBe("locked"); // past the free window
+    expect(await code(eng.start("p", DAY - 2, 1, "practice", { unlimited: true }))).toBe("ok");
     expect(await code(eng.start("p", DAY, 1, "practice"))).toBe("locked");
     await play("p", 1, []);
     await play("p", 2, []);
@@ -341,8 +341,12 @@ describe("demo dig", () => {
 });
 
 describe("Vault games", () => {
-  it("plays a free Vault game's prompts as unranked practice", async () => {
-    const st = await eng.start("p", DAY, 1, "practice", { vault: 1 });
+  it("needs Digly Unlimited for every bonus game", async () => {
+    expect(await code(eng.start("p", DAY, 1, "practice", { vault: 1 }))).toBe("locked");
+  });
+
+  it("plays a Vault game's prompts as unranked practice", async () => {
+    const st = await eng.start("p", DAY, 1, "practice", { vault: 1, unlimited: true });
     expect(st.challenge.title).toBe("Trees");
     expect((await eng.submit("p", st.attemptId, "oak tree")).status).toBe("accepted");
     const r = await eng.finish("p", st.attemptId);
@@ -351,7 +355,7 @@ describe("Vault games", () => {
   });
 
   it("rewards specific species: White Oak and Virginia Pine are their own, rarer answers", async () => {
-    const st = await eng.start("p", DAY, 1, "practice", { vault: 1 });
+    const st = await eng.start("p", DAY, 1, "practice", { vault: 1, unlimited: true });
     for (const t of ["oak", "white oak", "virginia pine", "pine"]) expect((await eng.submit("p", st.attemptId, t)).status, t).toBe("accepted");
     const r = await eng.finish("p", st.attemptId);
     const by = Object.fromEntries(r.accepted.map((a) => [a.name, a.rarity]));
@@ -379,13 +383,13 @@ describe("Vault games", () => {
     expect(await code(eng.start("p", DAY, 1, "practice", { vault: 4, unlimited: true }))).toBe("ok");
     expect(await code(eng.start("p", DAY, 1, "ranked", { vault: 1 }))).toBe("bad_request");
     expect(await code(eng.start("p", DAY, 1, "practice", { vault: 999 }))).toBe("bad_request");
-    expect(await code(eng.start("p", DAY - 1, 1, "practice", { vault: 1 }))).toBe("bad_request");
+    expect(await code(eng.start("p", DAY - 1, 1, "practice", { vault: 1, unlimited: true }))).toBe("bad_request");
   });
 });
 
 describe("all answers", () => {
   it("lists every answer after the level, found ones marked, and stays locked during it", async () => {
-    const st = await eng.start("p", DAY, 1, "practice", { vault: 1 });
+    const st = await eng.start("p", DAY, 1, "practice", { vault: 1, unlimited: true });
     await eng.submit("p", st.attemptId, "oak");
     expect(await code(eng.allAnswers("p", st.attemptId))).toBe("locked");
     await eng.finish("p", st.attemptId);
@@ -530,10 +534,10 @@ describe("history for other devices", () => {
     // a full Vault run of game 1, and only level 1 of game 2
     let vaultTotal = 0;
     for (const level of [1, 2, 3] as const) {
-      const st = await eng.start("p", DAY, level, "practice", { vault: 1 });
+      const st = await eng.start("p", DAY, level, "practice", { vault: 1, unlimited: true });
       vaultTotal += (await eng.finish("p", st.attemptId)).points;
     }
-    const lone = await eng.start("p", DAY, 1, "practice", { vault: 2 });
+    const lone = await eng.start("p", DAY, 1, "practice", { vault: 2, unlimited: true });
     await eng.finish("p", lone.attemptId);
 
     const h = await eng.history("p");
@@ -626,10 +630,11 @@ describe("past digs and answer order", () => {
     }
   });
 
-  it("free players get the last three days only", async () => {
+  it("free players get yesterday only", async () => {
     clock = dayStart(45) + 3_600_000;
     expect(await code(eng.start("p2", 44, 1, "practice"))).toBe("ok");
-    expect(await code(eng.start("p2", 42, 1, "practice"))).toBe("ok");
-    expect(await code(eng.start("p2", 41, 1, "practice"))).toBe("locked");
+    expect(await code(eng.start("p2", 43, 1, "practice"))).toBe("locked");
+    expect(await code(eng.start("p2", 44, 1, "practice", { unlimited: true }))).toBe("ok");
+    expect(await code(eng.start("p2", 30, 1, "practice", { unlimited: true }))).toBe("ok");
   });
 });

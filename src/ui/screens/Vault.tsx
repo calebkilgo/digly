@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { Progress } from "@/game/progress";
 import { VAULT_GAME_COUNT } from "@/game/data/vaultMeta.generated";
-import { FREE_VAULT_DAYS, FREE_VAULT_GAMES, UNLIMITED, vaultGameOpen, vaultOpen } from "@/game/rules/plans";
+import { UNLIMITED, vaultGameOpen, vaultOpen } from "@/game/rules/plans";
 import { dayStart, formatChallengeNumber } from "@/game/rules/schedule";
 import { sfx } from "@/audio/sfx";
 import { ScreenFrame } from "./ScreenFrame";
@@ -44,7 +44,9 @@ export function VaultScreen(props: {
 
   return (
     <ScreenFrame title="The Vault" onBack={props.onBack}>
-      <p className="note">Bonus digs, three levels each. Prompts stay hidden until you dig them. Unranked, so replay as often as you like.</p>
+      <p className="note">
+        Every past daily dig plus bonus games, three levels each. Prompts stay hidden until you dig them. Unranked, so replay as often as you like.
+      </p>
       {props.unlimited ? (
         <p className="note unlimited-badge">Digly Unlimited: every door is open.</p>
       ) : (
@@ -52,7 +54,7 @@ export function VaultScreen(props: {
           <div>
             <div className="t">{UNLIMITED.name}</div>
             <div className="d">
-              Open every past dig and every Vault game, and replay any of them as often as you like. One payment of {UNLIMITED.label}, kept on this account.
+              Open every past dig and every bonus game, and replay any of them as often as you like. One payment of {UNLIMITED.label}, kept on this account.
               {locked > 0 ? ` ${locked} sealed dig${locked === 1 ? "" : "s"} waiting.` : ""}
             </div>
           </div>
@@ -74,53 +76,50 @@ export function VaultScreen(props: {
             </div>
           )}
           <div className="fine" style={{ color: "#cdb68b", margin: 0 }}>
-            Free: the last {FREE_VAULT_DAYS} days and Vault games 1 to {FREE_VAULT_GAMES}. Paid securely through Stripe. All sales are final.
+            Free: yesterday&apos;s dig. Paid securely through Stripe. All sales are final.
           </div>
         </div>
       )}
-      {days.length > 0 && (
-        <>
-          <p className="label tier-head">Past digs</p>
-          <div className="vault-grid">
-            {days.map((d) => {
-              const rec = props.progress.ranked[d];
-              const best = Math.max(rec?.score ?? 0, props.progress.practiceBest[d] ?? 0);
-              const open = vaultOpen(d, props.today, props.unlimited);
-              // shown once you've dug that day, here or ranked
-              const titles = rec?.result?.levels.map((l) => l.challenge.title) ?? props.progress.practiceTitles?.[d] ?? [];
-              const date = new Date(dayStart(d)).toLocaleDateString(undefined, { month: "short", day: "numeric", timeZone: "UTC" });
-              return (
-                <button
-                  key={`d${d}`}
-                  className={`room px dark ${open ? "" : "locked"}`}
-                  onClick={() => {
-                    if (!open) return void unlock();
-                    sfx.button();
-                    props.onPlayDay(d);
-                  }}
-                  aria-label={`Daily Dig ${d}, ${date}, ${titles.length ? titles.join(", ") : "prompts hidden until you dig"}. ${best ? `Best ${best}.` : ""} ${open ? "Dig." : "Needs Digly Unlimited."}`}
-                >
-                  <span className="num">{formatChallengeNumber(d)}</span>
-                  <span className="cat">
-                    {[1, 2, 3].map((l) => (
-                      <span key={l} style={{ display: "block" }}>
-                        {l}. {titles[l - 1] ?? "? ? ?"}
-                      </span>
-                    ))}
-                  </span>
-                  <span className="date">{d === props.today - 1 ? "Yesterday" : date}</span>
-                  <span className="status">
-                    <span>{best ? `Best ${best}` : "Not dug"}</span>
-                    <span className="go">{open ? "Dig" : "🔒"}</span>
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-          <p className="label tier-head">Vault games</p>
-        </>
-      )}
+      {/* one Vault: every past daily dig, newest first, then the bonus games */}
       <div className="vault-grid">
+        {days.map((d) => {
+          const rec = props.progress.ranked[d];
+          const best = Math.max(rec?.score ?? 0, props.progress.practiceBest[d] ?? 0);
+          const open = vaultOpen(d, props.today, props.unlimited);
+          // shown once you've dug that day, here or ranked
+          const titles = rec?.result?.levels.map((l) => l.challenge.title) ?? props.progress.practiceTitles?.[d] ?? [];
+          const date = new Date(dayStart(d)).toLocaleDateString(undefined, {
+            month: "short",
+            day: "numeric",
+            timeZone: "UTC",
+          });
+          return (
+            <button
+              key={`d${d}`}
+              className={`room px dark ${open ? "" : "locked"}`}
+              onClick={() => {
+                if (!open) return void unlock();
+                sfx.button();
+                props.onPlayDay(d);
+              }}
+              aria-label={`Daily Dig ${d}, ${date}, ${titles.length ? titles.join(", ") : "prompts hidden until you dig"}. ${best ? `Best ${best}.` : ""} ${open ? "Dig." : "Needs Digly Unlimited."}`}
+            >
+              <span className="num">{formatChallengeNumber(d)}</span>
+              <span className="cat">
+                {[1, 2, 3].map((l) => (
+                  <span key={l} style={{ display: "block" }}>
+                    {l}. {titles[l - 1] ?? "? ? ?"}
+                  </span>
+                ))}
+              </span>
+              <span className="date">{d === props.today - 1 ? "Yesterday" : date}</span>
+              <span className="status">
+                <span>{best ? `Best ${best}` : "Not dug"}</span>
+                <span className="go">{open ? "Dig" : "🔒"}</span>
+              </span>
+            </button>
+          );
+        })}
         {games.map((g) => {
           const best = props.progress.vaultBest?.[g] ?? 0;
           const open = vaultGameOpen(g, props.unlimited);
@@ -135,7 +134,7 @@ export function VaultScreen(props: {
                 sfx.button();
                 props.onPlay(g);
               }}
-              aria-label={`Vault game ${g}, ${titles.length ? titles.join(", ") : "prompts hidden until you dig"}. ${best ? `Best ${best}.` : ""} ${open ? "Dig." : "Needs Digly Unlimited."}`}
+              aria-label={`Bonus game ${g}, ${titles.length ? titles.join(", ") : "prompts hidden until you dig"}. ${best ? `Best ${best}.` : ""} ${open ? "Dig." : "Needs Digly Unlimited."}`}
             >
               <span className="num">#{g}</span>
               <span className="cat">
@@ -145,7 +144,7 @@ export function VaultScreen(props: {
                   </span>
                 ))}
               </span>
-              <span className="date">Vault game</span>
+              <span className="date">Bonus game</span>
               <span className="status">
                 <span>{best ? `Best ${best}` : "Sealed"}</span>
                 <span className="go">{open ? "Dig" : "🔒"}</span>

@@ -15,7 +15,7 @@ const AUTO_FROM = 30; // 2026-11-18
 // Days on which every level starts a fresh cycle, so prompts added (since) or
 // taken out (retiredFrom) on that day show up right away instead of waiting
 // for the running cycle to end. Must be a day nobody has played yet when it ships.
-export const RESETS = [34]; // 2026-11-22: pro teams and gods merged
+export const RESETS = [34, 45]; // 2026-11-22: pro teams and gods merged. 2026-12-03: three new prompts, horse breeds out
 
 const LEGACY: Record<1 | 2 | 3, string[]> = {
   1: ["dog-breeds", "fruits", "us-states", "birds"],

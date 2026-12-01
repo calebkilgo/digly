@@ -98,7 +98,7 @@ export function SummaryScreen(props: {
       <div className="reveal-top" ref={topRef}>
         <div className="scorebox">
           <span className="label lv-label">
-            {run.vault ? `Vault game ${run.vault}` : `Daily Dig ${run.dig.number}${practice ? " · practice" : ""}`} · complete
+            {run.vault ? `Bonus game ${run.vault}` : `Daily Dig ${run.dig.number}${practice ? " · practice" : ""}`} · complete
           </span>
           <div>
             <span className="big-num score">{shown.toLocaleString()}</span>

@@ -1,0 +1,145 @@
+# title: Caribbean islands
+# level: 2
+# domain: geography
+# noun: islands
+# rule: Islands and island groups of the Caribbean and the West Indies, the Bahamas included.
+# rule: A country counts as its island, so Haiti counts as Hispaniola.
+# rule: Bermuda and the Florida Keys aren't in the Caribbean.
+# strip: island, islands, isle, cay, cays
+# prefix: isla, isle of, ile, île
+Jamaica
+Cuba
+Puerto Rico
+Bahamas | the bahamas
+Barbados
+Aruba
+Hispaniola | haiti, dominican republic
+Trinidad
+Tobago
+Cayman Islands | cayman, caymans
+St. Lucia | saint lucia, st lucia
+Antigua
+Turks and Caicos | turks and caicos islands, turks, caicos
+Grenada
+Dominica
+Curaçao | curacao
+Martinique
+Guadeloupe
+St. Kitts | saint kitts, saint christopher, st kitts and nevis
+Nevis
+St. Martin | saint martin, sint maarten, st maarten, saint maarten
+St. Barts | saint barthelemy, st barths, saint barts, st barthelemy
+St. Vincent | saint vincent, st vincent and the grenadines
+Bonaire
+Anguilla
+Montserrat
+Barbuda
+Grand Cayman
+St. Thomas | saint thomas
+St. Croix | saint croix
+St. John | saint john
+US Virgin Islands | united states virgin islands, usvi, virgin islands
+British Virgin Islands | bvi
+Tortola
+Virgin Gorda
+Cozumel
+Isla Mujeres
+Roatán | roatan
+Margarita | isla margarita
+Vieques
+Culebra
+Grand Bahama
+New Providence | nassau
+Andros
+Eleuthera
+Exuma | great exuma, the exumas
+Abaco | great abaco, the abacos
+Bimini
+Paradise Island
+Harbour Island
+Cat Island
+San Salvador
+Long Island (Bahamas) | long island
+Inagua | great inagua
+Isla de la Juventud | isle of youth, isle of pines
+Cayo Coco
+Cayo Largo
+Cayo Santa María | cayo santa maria
+Cayo Guillermo
+Saona
+Tortuga
+Gonâve | gonave, la gonave
+Île-à-Vache | ile a vache
+Beata
+Catalina
+Mona
+Grenadines | the grenadines
+Bequia
+Mustique
+Canouan
+Union Island
+Carriacou
+Petit Martinique
+Tobago Cays
+Saba
+Sint Eustatius | statia, st eustatius, saint eustatius
+Marie-Galante | marie galante
+Les Saintes | iles des saintes
+La Désirade | la desirade
+Cayman Brac
+Little Cayman
+Providenciales | provo
+Grand Turk
+Ambergris Caye | ambergris
+Caye Caulker
+Utila
+Guanaja
+Bay Islands
+Corn Islands | big corn island, little corn island, big corn, little corn
+San Andrés | san andres
+Providencia
+Rosario Islands | islas del rosario
+San Blas Islands | guna yala, san blas
+Bocas del Toro | isla colon
+Holbox
+Isla Contoy | contoy
+Isla Cancún | cancun
+Los Roques
+Coche
+Cubagua
+La Orchila
+Isla de Aves | aves island, bird island
+Navassa
+Swan Islands
+Jost Van Dyke
+Anegada
+Water Island
+Buck Island
+Berry Islands
+Acklins
+Crooked Island
+Mayaguana
+Ragged Island
+Rum Cay
+Spanish Wells
+Chacachacare
+Monos
+Gaspar Grande
+Redonda
+Prickly Pear Cays
+Sombrero
+Isla Desecheo | desecheo
+Caja de Muertos
+Glover's Reef | glovers reef
+Lighthouse Reef
+Tobacco Caye
+South Water Caye
+Little Tobago
+Klein Curaçao | klein curacao
+Klein Bonaire
+Isla Grande
+Isla Fuerte
+Mayreau
+Palm Island
+Young Island
+Petit St. Vincent | petit saint vincent
