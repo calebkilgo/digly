@@ -59,6 +59,8 @@ function rarer(live: Map<string, LiveRarity>, a: AnswerRecord, b: AnswerRecord) 
 }
 
 export class DigEngine {
+  // prompt picks from the Discord post or the Schedule tab: "day:level" -> slug
+  private planned: { at: number; map: Map<string, string> } | null = null;
   private indexes = new Map<string, Indexed>();
   private rarities = new Map<string, Map<string, LiveRarity>>();
   private edits = new Map<string, { at: number; sig: string; list: AnswerEdit[] }>();
@@ -215,8 +217,32 @@ export class DigEngine {
     return dayNumber(this.now());
   }
 
+  // Picks change only for days that haven't opened (they lock 15 minutes early),
+  // so a minute-old copy is never out of date for a day being played.
+  async loadPlan(force = false) {
+    if (!force && this.planned && this.now() - this.planned.at < 60_000) return;
+    const list = await this.store.listPlanOverrides();
+    this.planned = { at: this.now(), map: new Map(list.map((o) => [`${o.day}:${o.level}`, o.slug])) };
+  }
+
+  clock() {
+    return this.now();
+  }
+
+  // What the rotation alone would dig, ignoring picks.
+  rotationSlug(day: number, level: LevelNo) {
+    return seedFor(day, level, this.seeds()).slug;
+  }
+
+  // The prompt dug on a day at a level: a pick if one was made, else the rotation.
+  // Call loadPlan() first.
+  slugOn(day: number, level: LevelNo): string {
+    const pick = this.planned?.map.get(`${day}:${level}`);
+    return pick && this.findSeed(pick) ? pick : seedFor(day, level, this.seeds()).slug;
+  }
+
   challenge(day: number, level: LevelNo, slug?: string): PublicChallenge {
-    const seed = (slug && this.findSeed(slug)) || seedFor(day, level, this.seeds());
+    const seed = (slug && this.findSeed(slug)) || this.findSeed(this.slugOn(day, level))!;
     const info = LEVELS[level - 1];
     return {
       id: `${day}:${level}:${seed.slug}`,
@@ -314,6 +340,7 @@ export class DigEngine {
       // a preview list can be dug at any level, so the admin doesn't have to dig down to it
       if (mode !== "practice" || !seed || (seed.level !== level && seed.moveTo?.level !== level && !slug.startsWith("preview:"))) throw new GameError("bad_request", "Bad demo category");
     }
+    if (slug === undefined) await this.loadPlan();
     const ch = this.challenge(day, level, slug);
     const seconds = LEVELS[level - 1].seconds;
 
@@ -343,7 +370,7 @@ export class DigEngine {
       day,
       level,
       mode,
-      slug: slug ?? seedFor(day, level, this.seeds()).slug,
+      slug: slug ?? this.slugOn(day, level),
       startedAt: now,
       expiresAt: now + seconds * 1000,
       finishedAt: null,

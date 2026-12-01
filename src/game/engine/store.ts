@@ -134,6 +134,9 @@ export interface Store {
   listReviewDecisions(slug?: string): Promise<ReviewDecision[]>;
   putReviewDecision(d: ReviewDecision): Promise<void>;
   deleteReviewDecision(changeId: string): Promise<void>;
+  // prompt picks for upcoming days (migration 0015); an empty list without it
+  listPlanOverrides(): Promise<PlanOverride[]>;
+  putPlanOverride(o: PlanOverride): Promise<void>;
   // players per game day, new players and how many came back (migration 0013)
   growth(launchMs: number, fromDay: number, toDay: number): Promise<GrowthRow[]>;
   // average points per prompt and level across every finished attempt
@@ -169,6 +172,14 @@ export interface AnswerEdit {
 }
 
 // A reviewed change from the admin Review tab (migration 0014). No row = still waiting.
+export interface PlanOverride {
+  day: number;
+  level: 1 | 2 | 3;
+  slug: string;
+  actor: string;
+  at: number;
+}
+
 export interface ReviewDecision {
   changeId: string;
   slug: string;

@@ -12,7 +12,7 @@ const s = new Proxy({} as Record<string, string>, { get: (_, k) => `adm-${String
 // seconds and right after any change.
 
 type Status = "new" | "planned" | "added" | "dismissed";
-type Tab = "overview" | "growth" | "review" | "answers" | "ideas" | "team";
+type Tab = "overview" | "growth" | "schedule" | "review" | "answers" | "ideas" | "team";
 
 interface Idea {
   id: number;
@@ -82,6 +82,7 @@ const REFRESH_MS = 60_000;
 const TABS: { id: Tab; label: string }[] = [
   { id: "overview", label: "Overview" },
   { id: "growth", label: "Growth" },
+  { id: "schedule", label: "Schedule" },
   { id: "review", label: "Review" },
   { id: "answers", label: "Answers" },
   { id: "ideas", label: "Ideas" },
@@ -104,6 +105,8 @@ const ACTIONS: Record<string, string> = {
   review_denied: "denied review change",
   review_pending: "reset review change",
   review_publish: "published review changes for",
+  plan_pick: "picked a prompt for",
+  plan_posted: "posted the schedule to Discord:",
 };
 
 async function api<T>(path: string, body?: unknown): Promise<T> {
@@ -238,6 +241,7 @@ export function AdminPanel({ me }: { me: string }) {
       <main className={s.wrap}>
         {tab === "overview" && <OverviewTab overview={overview} live={live} log={log} onMore={() => go("team")} />}
         {tab === "growth" && <GrowthTab />}
+        {tab === "schedule" && <ScheduleTab />}
         {tab === "review" && <ReviewTab />}
         {tab === "answers" && <AnswersTab cats={cats} synced={synced} onChange={refresh} />}
         {tab === "ideas" && <Ideas ideas={ideas} onChange={refresh} />}
@@ -949,6 +953,111 @@ function editText(e: ReviewChangeRow["edits"][number]) {
   if (e.aliases?.length) parts.push(`spellings: ${e.aliases.join(", ")}`);
   parts.push(e.deep ? "deep tail" : `rating ${e.rating ?? 75}`);
   return parts.join(" · ");
+}
+
+interface PlanSlotView {
+  level: 1 | 2 | 3;
+  slug: string;
+  title: string;
+  group: string;
+  samples: string[];
+  picked: boolean;
+  options: { slug: string; title: string; group: string }[];
+}
+interface PlanDayView {
+  day: number;
+  opensAt: number;
+  locked: boolean;
+  slots: PlanSlotView[];
+}
+
+// The next few days' prompts. The same picks as the Discord post, for when Discord is down.
+function ScheduleTab() {
+  const [days, setDays] = useState<PlanDayView[] | null>(null);
+  const [discord, setDiscord] = useState(false);
+  const [err, setErr] = useState("");
+  const [msg, setMsg] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  const load = useCallback(async () => {
+    try {
+      const r = await api<{ days: PlanDayView[]; discord: boolean }>("/api/admin/schedule");
+      setDays(r.days);
+      setDiscord(r.discord);
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : "Couldn't load.");
+    }
+  }, []);
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  const send = async (body: unknown, done: string) => {
+    setBusy(true);
+    setErr("");
+    setMsg("");
+    try {
+      const r = await api<{ days: PlanDayView[]; discord: boolean }>("/api/admin/schedule", body);
+      setDays(r.days);
+      setDiscord(r.discord);
+      setMsg(done);
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : "Couldn't save.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <>
+      <section className={s.panel}>
+        <div className={s.head}>
+          <h3>Next {days?.length ?? 3} days</h3>
+          <button type="button" className={s.btn} disabled={busy || !discord} onClick={() => send({ action: "post" }, "Posted to Discord.")}>
+            Post to Discord now
+          </button>
+        </div>
+        <p className={s.hint}>
+          Each day&apos;s three prompts come from different groups. Changes lock 15 minutes before a day opens.
+          {discord ? " The Discord post goes out every morning." : " Discord isn't set up yet, so only this tab works."}
+        </p>
+      </section>
+      {err && <div className={s.error}>{err}</div>}
+      {msg && <div className={s.notice}>{msg}</div>}
+      {!days && !err && <div className={s.empty}>Loading…</div>}
+      {days?.map((d) => (
+        <section className={s.panel} key={d.day}>
+          <div className={s.head}>
+            <h3>
+              Digly #{String(d.day).padStart(3, "0")} · {new Date(d.opensAt).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" })}
+            </h3>
+            <span className={s.hint}>{d.locked ? "Locked" : `Opens ${new Date(d.opensAt).toLocaleString(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" })}`}</span>
+          </div>
+          {d.slots.map((sl) => (
+            <div className={s.field} key={sl.level}>
+              <label className={s.label} htmlFor={`adm-plan-${d.day}-${sl.level}`}>
+                Level {sl.level}
+                {sl.picked ? " · picked" : ""} · e.g. {sl.samples.join(", ")}
+              </label>
+              <select
+                id={`adm-plan-${d.day}-${sl.level}`}
+                className={s.input}
+                value={sl.slug}
+                disabled={busy || d.locked}
+                onChange={(e) => send({ action: "pick", day: d.day, level: sl.level, slug: e.target.value }, `Level ${sl.level} on #${d.day} changed.`)}
+              >
+                {sl.options.map((o) => (
+                  <option key={o.slug} value={o.slug}>
+                    {o.title} ({o.group})
+                  </option>
+                ))}
+              </select>
+            </div>
+          ))}
+        </section>
+      ))}
+    </>
+  );
 }
 
 function ReviewTab() {

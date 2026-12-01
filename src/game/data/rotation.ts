@@ -30,6 +30,11 @@ function pool(level: 1 | 2 | 3, cycleStart: number) {
   ).map((s) => s.slug);
 }
 
+// Every prompt that can be dug at a level on a day.
+export function poolOn(level: 1 | 2 | 3, day: number) {
+  return pool(level, day);
+}
+
 // Days whose category changed after people had started playing them.
 const PINNED: Record<number, Partial<Record<1 | 2 | 3, string>>> = {
   30: { 1: "jobs" },

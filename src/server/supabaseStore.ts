@@ -1,6 +1,6 @@
 import "server-only";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { StoreConflict, submitSteps, type Guess, type GuessOutcome, type NewAccount, type AttemptRow, type BoardTotal, type PlayerInfo, type Purchase, type Store, type Suggestion, type SuggestionStatus, type AdminStats, type AdminLogEntry, type AnswerEdit, type LiveAttempt, type GrowthRow, type PromptBaseline, type TopicSegment, type ReviewDecision } from "@/game/engine/store";
+import { StoreConflict, submitSteps, type Guess, type GuessOutcome, type NewAccount, type AttemptRow, type BoardTotal, type PlayerInfo, type Purchase, type Store, type Suggestion, type SuggestionStatus, type AdminStats, type AdminLogEntry, type AnswerEdit, type LiveAttempt, type GrowthRow, type PromptBaseline, type TopicSegment, type ReviewDecision, type PlanOverride } from "@/game/engine/store";
 import { GameError, type AttemptMode, type LevelNo } from "@/game/service/types";
 
 interface DbAttempt {
@@ -565,6 +565,26 @@ export class SupabaseStore implements Store {
       { onConflict: "change_id" },
     );
     if (this.no14(res.error)) throw new GameError("not_open", "Run supabase/migrations/0014_review.sql first.");
+    check(res);
+  }
+
+  async listPlanOverrides() {
+    const res = await this.db.from("plan_overrides").select("day, level, slug, actor, decided_at");
+    if (this.no14(res.error)) return [];
+    return (check(res) as { day: number; level: number; slug: string; actor: string; decided_at: string }[]).map((r) => ({
+      day: r.day,
+      level: r.level as 1 | 2 | 3,
+      slug: r.slug,
+      actor: r.actor,
+      at: Date.parse(r.decided_at),
+    }));
+  }
+
+  async putPlanOverride(o: PlanOverride) {
+    const res = await this.db
+      .from("plan_overrides")
+      .upsert({ day: o.day, level: o.level, slug: o.slug, actor: o.actor, decided_at: new Date(o.at).toISOString() }, { onConflict: "day,level" });
+    if (this.no14(res.error)) throw new GameError("not_open", "Run supabase/migrations/0015_plan.sql first.");
     check(res);
   }
 

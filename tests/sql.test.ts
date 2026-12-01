@@ -284,3 +284,16 @@ describe("migration 0014", () => {
     expect(d.rows).toEqual([{ published_at: null }]);
   });
 });
+
+describe("migration 0015", () => {
+  it("creates the plan overrides table, one pick per day and level", async () => {
+    const db = new PGlite();
+    const m = (n: string) => readFileSync(new URL(`../supabase/migrations/${n}`, import.meta.url), "utf8");
+    await db.exec(m("0015_plan.sql"));
+    await db.exec(m("0015_plan.sql"));
+    await db.query("insert into plan_overrides (day, level, slug, actor) values (46, 2, 'dances', 'caleb')");
+    await db.query("insert into plan_overrides (day, level, slug, actor) values (46, 2, 'cheeses', 'caleb') on conflict (day, level) do update set slug = excluded.slug");
+    expect((await db.query("select day, level, slug from plan_overrides")).rows).toEqual([{ day: 46, level: 2, slug: "cheeses" }]);
+    await expect(db.query("insert into plan_overrides (day, level, slug, actor) values (46, 4, 'x', 'y')")).rejects.toThrow();
+  });
+});

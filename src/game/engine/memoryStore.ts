@@ -1,5 +1,5 @@
 import type { AttemptMode } from "../service/types";
-import { StoreConflict, submitSteps, type Guess, type NewAccount, type AttemptRow, type BoardTotal, type PlayerInfo, type Purchase, type Store, type Suggestion, type SuggestionStatus, type AdminStats, type AdminLogEntry, type AnswerEdit, type LiveAttempt, type GrowthRow, type PromptBaseline, type TopicSegment, type ReviewDecision } from "./store";
+import { StoreConflict, submitSteps, type Guess, type NewAccount, type AttemptRow, type BoardTotal, type PlayerInfo, type Purchase, type Store, type Suggestion, type SuggestionStatus, type AdminStats, type AdminLogEntry, type AnswerEdit, type LiveAttempt, type GrowthRow, type PromptBaseline, type TopicSegment, type ReviewDecision, type PlanOverride } from "./store";
 
 export interface MemoryData {
   players: Record<
@@ -28,6 +28,7 @@ export interface MemoryData {
   adminLog?: AdminLogEntry[];
   answerEdits?: AnswerEdit[];
   reviews?: ReviewDecision[];
+  plan?: PlanOverride[];
 }
 
 const empty = (): MemoryData => ({ players: {}, attempts: {}, answers: {}, rejects: {} });
@@ -480,6 +481,15 @@ export class MemoryStore implements Store {
 
   async putReviewDecision(d: ReviewDecision) {
     this.data.reviews = [...(this.data.reviews ?? []).filter((x) => x.changeId !== d.changeId), { ...d }];
+    this.changed();
+  }
+
+  async listPlanOverrides() {
+    return (this.data.plan ?? []).map((o) => ({ ...o }));
+  }
+
+  async putPlanOverride(o: PlanOverride) {
+    this.data.plan = [...(this.data.plan ?? []).filter((x) => !(x.day === o.day && x.level === o.level)), { ...o }];
     this.changed();
   }
 
