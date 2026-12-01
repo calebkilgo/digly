@@ -15,9 +15,11 @@ export interface ChallengeSeed {
   level: 1 | 2 | 3; // which depth this category is dug at: deeper = harder
   theme: Theme;
   topic?: Topic; // for players' best topics; falls back to the theme
+  idPrefix?: string; // answer ids and play stats come from this prompt (a preview of another prompt's list)
   prompt: string;
   noun: string;
   rules: string[];
+  reject?: string[]; // close misses that never count and are never corrected to an answer
   scoringVersion: number;
   answers: string;
   since?: number; // first day number this category can be dug (default: any)

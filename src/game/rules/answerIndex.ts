@@ -95,8 +95,12 @@ export class AnswerIndex {
   private sortedTokens = new Map<string, AnswerRecord | null>();
   private sounds = new Map<string, AnswerRecord[]>();
   private firstWords = new Map<string, AnswerRecord | null>();
+  private never: Set<string>;
 
-  constructor(readonly answers: AnswerRecord[]) {
+  // never: close misses that don't count and must not be corrected into an
+  // answer ("potato" is not a typo for pitaya). A real answer always wins.
+  constructor(readonly answers: AnswerRecord[], never: string[] = []) {
+    this.never = new Set(never.map((w) => compact(normalize(w))).filter(Boolean));
     const ids = new Set<string>();
     for (const a of answers) {
       if (ids.has(a.id)) throw new Error(`Duplicate answer: ${a.canonical}`);
@@ -138,6 +142,7 @@ export class AnswerIndex {
 
     const direct = this.direct(key);
     if (direct) return direct;
+    if (this.never.has(key)) return null;
 
     // drop filler words: "beagle dog", "the country of chad"
     const words = n.split(" ");
@@ -155,6 +160,7 @@ export class AnswerIndex {
     }
 
     const coreKey = core.join("");
+    if (this.never.has(coreKey)) return null;
 
     // spelling slips, scaled to length, and only when one answer is closest
     const budget = typoBudget(coreKey.length);
@@ -246,7 +252,7 @@ export function answerKey(name: string) {
 
 // Lays admin edits over an answer block. An edit replaces the line with the same
 // key; "add" lines go on the end.
-export function applyAnswerEdits(block: string, edits: { key: string; action: "add" | "remove"; name: string; aliases: string[]; rating: number }[]) {
+export function applyAnswerEdits(block: string, edits: { key: string; action: "add" | "remove"; name: string; aliases: string[]; rating: number; deep?: boolean }[]) {
   if (!edits.length) return block;
   const touched = new Set(edits.map((e) => e.key));
   const lines = block.split("\n").filter((line) => {
@@ -255,7 +261,7 @@ export function applyAnswerEdits(block: string, edits: { key: string; action: "a
   });
   for (const e of edits) {
     if (e.action !== "add") continue;
-    lines.push(`${e.name}${e.aliases.length ? ` | ${e.aliases.join(", ")}` : ""} = ${e.rating}`);
+    lines.push(`${e.name}${e.aliases.length ? ` | ${e.aliases.join(", ")}` : ""} = ${e.deep ? "deep" : e.rating}`);
   }
   return lines.join("\n");
 }

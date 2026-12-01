@@ -1,0 +1,5214 @@
+{
+ "slug": "dinosaurs",
+ "title": "Dinosaurs",
+ "audited": "2026-11-19",
+ "summary": "A bulk import added groups of animals (Theropoda, Carnosauria), other reptiles (phytosaurs, pliosaurs, nothosaurs), mammal relatives (therapsids), and even a whale, a fish and a mammal. Most real genera were rated as if anyone would know them, so Bronze was full of obscure names.",
+ "findings": [
+  {
+   "check": "Category",
+   "result": "fixed",
+   "note": "49 entries that aren't dinosaur genera proposed for removal: groups, other reptiles, mammal relatives, a whale, a fish and a mammal."
+  },
+  {
+   "check": "Spelling",
+   "result": "fixed",
+   "note": "Misspelled genera merged into the correct spelling."
+  },
+  {
+   "check": "Up to date",
+   "result": "fixed",
+   "note": "The list stopped around 2012. 11 well-known newer genera join the core and 518 more are added as deep cuts."
+  },
+  {
+   "check": "Tiers",
+   "result": "fixed",
+   "note": "Bronze was full of obscure genera; new core below."
+  },
+  {
+   "check": "Rules",
+   "result": "pass",
+   "note": "Pterosaurs and sea reptiles are rejected (tested below)."
+  },
+  {
+   "check": "Sourced",
+   "result": "flag",
+   "note": "Checked against Wikipedia's list of dinosaur genera, which also lists genera once wrongly called dinosaurs. About 130 names in our list aren't on it; the clear non-dinosaurs are removed here, and the rest (mostly informal names and old misspellings) still need a second source, such as the Paleobiology Database, before anything else is removed."
+  }
+ ],
+ "tests": {
+  "accept": [
+   "T rex",
+   "Tyrannosaurus",
+   "Triceratops",
+   "Velociraptor",
+   "Stegosaurus",
+   "Brachiosaurus",
+   "Spinosaurus",
+   "Diplodocus",
+   "Allosaurus",
+   "Ankylosaurus",
+   "Parasaurolophus",
+   "Brontosaurus",
+   "Iguanodon",
+   "Pachycephalosaurus",
+   "Dilophosaurus",
+   "Giganotosaurus",
+   "Carnotaurus",
+   "Raptor",
+   "Archaeopteryx",
+   "Argentinosaurus"
+  ],
+  "reject": [
+   "Pterodactyl",
+   "Mosasaurus",
+   "Plesiosaurus",
+   "Dimetrodon",
+   "Theropoda",
+   "Archosaur",
+   "Megalodon",
+   "Woolly Mammoth"
+  ]
+ },
+ "changes": [
+  {
+   "id": "dinosaurs-001",
+   "kind": "remove",
+   "title": "Remove Coelurosauria",
+   "why": "Not a dinosaur genus: Coelurosauria is a group of dinosaurs, not a genus.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Coelurosauria",
+     "url": "https://en.wikipedia.org/wiki/Coelurosauria"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Coelurosauria"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-002",
+   "kind": "remove",
+   "title": "Remove Coelurosaur",
+   "why": "Not a dinosaur genus: Coelurosaur is a group, not a genus.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Coelurosaur",
+     "url": "https://en.wikipedia.org/wiki/Coelurosaur"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Coelurosaur"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-003",
+   "kind": "remove",
+   "title": "Remove Thyreophora",
+   "why": "Not a dinosaur genus: Thyreophora is a group, not a genus.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Thyreophora",
+     "url": "https://en.wikipedia.org/wiki/Thyreophora"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Thyreophora"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-004",
+   "kind": "remove",
+   "title": "Remove Theropoda",
+   "why": "Not a dinosaur genus: Theropoda is a group, not a genus.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Theropoda",
+     "url": "https://en.wikipedia.org/wiki/Theropoda"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Theropoda"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-005",
+   "kind": "remove",
+   "title": "Remove Carnosauria",
+   "why": "Not a dinosaur genus: Carnosauria is a group, not a genus.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Carnosauria",
+     "url": "https://en.wikipedia.org/wiki/Carnosauria"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Carnosauria"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-006",
+   "kind": "remove",
+   "title": "Remove Carnosaur",
+   "why": "Not a dinosaur genus: Carnosaur is a group, not a genus.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Carnosaur",
+     "url": "https://en.wikipedia.org/wiki/Carnosaur"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Carnosaur"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-007",
+   "kind": "remove",
+   "title": "Remove Ankylosauria",
+   "why": "Not a dinosaur genus: Ankylosauria is a group, not a genus.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Ankylosauria",
+     "url": "https://en.wikipedia.org/wiki/Ankylosauria"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Ankylosauria"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-008",
+   "kind": "remove",
+   "title": "Remove Tyrannosaurid",
+   "why": "Not a dinosaur genus: Tyrannosaurid is a family, not a genus.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Tyrannosaurid",
+     "url": "https://en.wikipedia.org/wiki/Tyrannosaurid"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Tyrannosaurid"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-009",
+   "kind": "remove",
+   "title": "Remove Spinosaurid",
+   "why": "Not a dinosaur genus: Spinosaurid is a family, not a genus.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Spinosaurid",
+     "url": "https://en.wikipedia.org/wiki/Spinosaurid"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Spinosaurid"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-010",
+   "kind": "remove",
+   "title": "Remove Dromaeosaur",
+   "why": "Not a dinosaur genus: Dromaeosaur is a family, not a genus.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Dromaeosaur",
+     "url": "https://en.wikipedia.org/wiki/Dromaeosaur"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Dromaeosaur"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-011",
+   "kind": "remove",
+   "title": "Remove Enantiornithine",
+   "why": "Not a dinosaur genus: Enantiornithine is a group of early birds.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Enantiornithine",
+     "url": "https://en.wikipedia.org/wiki/Enantiornithine"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Enantiornithine"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-012",
+   "kind": "remove",
+   "title": "Remove Avicephala",
+   "why": "Not a dinosaur genus: Avicephala is a proposed group, not a genus.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Avicephala",
+     "url": "https://en.wikipedia.org/wiki/Avicephala"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Avicephala"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-013",
+   "kind": "remove",
+   "title": "Remove Rhynchosaur",
+   "why": "Not a dinosaur genus: Rhynchosaur is a different group of reptiles.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Rhynchosaur",
+     "url": "https://en.wikipedia.org/wiki/Rhynchosaur"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Rhynchosaur"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-014",
+   "kind": "remove",
+   "title": "Remove Sphenodontia",
+   "why": "Not a dinosaur genus: Sphenodontia is the tuatara's group of reptiles.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Sphenodontia",
+     "url": "https://en.wikipedia.org/wiki/Sphenodontia"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Sphenodontia"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-015",
+   "kind": "remove",
+   "title": "Remove Pelycosaur",
+   "why": "Not a dinosaur genus: Pelycosaur is a group of early synapsids.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Pelycosaur",
+     "url": "https://en.wikipedia.org/wiki/Pelycosaur"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Pelycosaur"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-016",
+   "kind": "remove",
+   "title": "Remove Sphenosuchus",
+   "why": "Not a dinosaur genus: Sphenosuchus is an early crocodile relative.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Sphenosuchus",
+     "url": "https://en.wikipedia.org/wiki/Sphenosuchus"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Sphenosuchus"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-017",
+   "kind": "remove",
+   "title": "Remove Sphenosuchia",
+   "why": "Not a dinosaur genus: Sphenosuchia is early crocodile relatives.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Sphenosuchia",
+     "url": "https://en.wikipedia.org/wiki/Sphenosuchia"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Sphenosuchia"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-018",
+   "kind": "remove",
+   "title": "Remove Crocodilia",
+   "why": "Not a dinosaur genus: Crocodilia is crocodiles.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Crocodilia",
+     "url": "https://en.wikipedia.org/wiki/Crocodilia"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Crocodilia"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-019",
+   "kind": "remove",
+   "title": "Remove Crocodylomorph",
+   "why": "Not a dinosaur genus: Crocodylomorph is crocodiles and relatives.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Crocodylomorph",
+     "url": "https://en.wikipedia.org/wiki/Crocodylomorph"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Crocodylomorph"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-020",
+   "kind": "remove",
+   "title": "Remove Pseudosuchia",
+   "why": "Not a dinosaur genus: Pseudosuchia is the crocodile line of reptiles.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Pseudosuchia",
+     "url": "https://en.wikipedia.org/wiki/Pseudosuchia"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Pseudosuchia"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-021",
+   "kind": "remove",
+   "title": "Remove Rauisuchia",
+   "why": "Not a dinosaur genus: Rauisuchia is crocodile-line reptiles.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Rauisuchia",
+     "url": "https://en.wikipedia.org/wiki/Rauisuchia"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Rauisuchia"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-022",
+   "kind": "remove",
+   "title": "Remove Metriorhynchid",
+   "why": "Not a dinosaur genus: Metriorhynchid is marine crocodiles.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Metriorhynchid",
+     "url": "https://en.wikipedia.org/wiki/Metriorhynchid"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Metriorhynchid"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-023",
+   "kind": "remove",
+   "title": "Remove Machimosaurus",
+   "why": "Not a dinosaur genus: Machimosaurus is a marine crocodile.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Machimosaurus",
+     "url": "https://en.wikipedia.org/wiki/Machimosaurus"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Machimosaurus"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-024",
+   "kind": "remove",
+   "title": "Remove Nothosaur",
+   "why": "Not a dinosaur genus: Nothosaur is a sea reptile.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Nothosaur",
+     "url": "https://en.wikipedia.org/wiki/Nothosaur"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Nothosaur"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-025",
+   "kind": "remove",
+   "title": "Remove Pliosaur",
+   "why": "Not a dinosaur genus: Pliosaur is a sea reptile.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Pliosaur",
+     "url": "https://en.wikipedia.org/wiki/Pliosaur"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Pliosaur"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-026",
+   "kind": "remove",
+   "title": "Remove Lariosaurus",
+   "why": "Not a dinosaur genus: Lariosaurus is a sea reptile.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Lariosaurus",
+     "url": "https://en.wikipedia.org/wiki/Lariosaurus"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Lariosaurus"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-027",
+   "kind": "remove",
+   "title": "Remove Phytosaur",
+   "why": "Not a dinosaur genus: Phytosaur is a crocodile-like reptile.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Phytosaur",
+     "url": "https://en.wikipedia.org/wiki/Phytosaur"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Phytosaur"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-028",
+   "kind": "remove",
+   "title": "Remove Proterosuchid",
+   "why": "Not a dinosaur genus: Proterosuchid is an early archosaur group.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Proterosuchid",
+     "url": "https://en.wikipedia.org/wiki/Proterosuchid"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Proterosuchid"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-029",
+   "kind": "remove",
+   "title": "Remove Prolacertiform",
+   "why": "Not a dinosaur genus: Prolacertiform is a reptile group.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Prolacertiform",
+     "url": "https://en.wikipedia.org/wiki/Prolacertiform"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Prolacertiform"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-030",
+   "kind": "remove",
+   "title": "Remove Archosaur",
+   "why": "Not a dinosaur genus: Archosaur is the larger group dinosaurs belong to.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Archosaur",
+     "url": "https://en.wikipedia.org/wiki/Archosaur"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Archosaur"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-031",
+   "kind": "remove",
+   "title": "Remove Archosauriform",
+   "why": "Not a dinosaur genus: Archosauriform is a larger reptile group.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Archosauriform",
+     "url": "https://en.wikipedia.org/wiki/Archosauriform"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Archosauriform"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-032",
+   "kind": "remove",
+   "title": "Remove Archosauromorph",
+   "why": "Not a dinosaur genus: Archosauromorph is a larger reptile group.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Archosauromorph",
+     "url": "https://en.wikipedia.org/wiki/Archosauromorph"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Archosauromorph"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-033",
+   "kind": "remove",
+   "title": "Remove Avemetatarsalia",
+   "why": "Not a dinosaur genus: Avemetatarsalia is a larger reptile group.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Avemetatarsalia",
+     "url": "https://en.wikipedia.org/wiki/Avemetatarsalia"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Avemetatarsalia"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-034",
+   "kind": "remove",
+   "title": "Remove Dinosauromorph",
+   "why": "Not a dinosaur genus: Dinosauromorph is dinosaur relatives, not dinosaurs.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Dinosauromorph",
+     "url": "https://en.wikipedia.org/wiki/Dinosauromorph"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Dinosauromorph"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-035",
+   "kind": "remove",
+   "title": "Remove Dinosauriform",
+   "why": "Not a dinosaur genus: Dinosauriform is dinosaur relatives, not dinosaurs.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Dinosauriform",
+     "url": "https://en.wikipedia.org/wiki/Dinosauriform"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Dinosauriform"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-036",
+   "kind": "remove",
+   "title": "Remove Silesaurid",
+   "why": "Not a dinosaur genus: Silesaurid is dinosaur relatives, not dinosaurs.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Silesaurid",
+     "url": "https://en.wikipedia.org/wiki/Silesaurid"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Silesaurid"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-037",
+   "kind": "remove",
+   "title": "Remove Ctenosauriscid",
+   "why": "Not a dinosaur genus: Ctenosauriscid is a sail-backed archosaur.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Ctenosauriscid",
+     "url": "https://en.wikipedia.org/wiki/Ctenosauriscid"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Ctenosauriscid"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-038",
+   "kind": "remove",
+   "title": "Remove Diapsid",
+   "why": "Not a dinosaur genus: Diapsid is a huge reptile group.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Diapsid",
+     "url": "https://en.wikipedia.org/wiki/Diapsid"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Diapsid"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-039",
+   "kind": "remove",
+   "title": "Remove Synapsid",
+   "why": "Not a dinosaur genus: Synapsid is the mammal-line group.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Synapsid",
+     "url": "https://en.wikipedia.org/wiki/Synapsid"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Synapsid"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-040",
+   "kind": "remove",
+   "title": "Remove Therapsid",
+   "why": "Not a dinosaur genus: Therapsid is a mammal relative.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Therapsid",
+     "url": "https://en.wikipedia.org/wiki/Therapsid"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Therapsid"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-041",
+   "kind": "remove",
+   "title": "Remove Therapsida",
+   "why": "Not a dinosaur genus: Therapsida is mammal relatives.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Therapsida",
+     "url": "https://en.wikipedia.org/wiki/Therapsida"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Therapsida"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-042",
+   "kind": "remove",
+   "title": "Remove Pareiasaur",
+   "why": "Not a dinosaur genus: Pareiasaur is a different reptile group.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Pareiasaur",
+     "url": "https://en.wikipedia.org/wiki/Pareiasaur"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Pareiasaur"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-043",
+   "kind": "remove",
+   "title": "Remove Procolophonid",
+   "why": "Not a dinosaur genus: Procolophonid is a different reptile group.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Procolophonid",
+     "url": "https://en.wikipedia.org/wiki/Procolophonid"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Procolophonid"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-044",
+   "kind": "remove",
+   "title": "Remove Anthracothere",
+   "why": "Not a dinosaur genus: Anthracothere is an extinct mammal.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Anthracothere",
+     "url": "https://en.wikipedia.org/wiki/Anthracothere"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Anthracothere"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-045",
+   "kind": "remove",
+   "title": "Remove Chondrosteus",
+   "why": "Not a dinosaur genus: Chondrosteus is a fish.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Chondrosteus",
+     "url": "https://en.wikipedia.org/wiki/Chondrosteus"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Chondrosteus"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-046",
+   "kind": "remove",
+   "title": "Remove Squalodon",
+   "why": "Not a dinosaur genus: Squalodon is an extinct whale.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Squalodon",
+     "url": "https://en.wikipedia.org/wiki/Squalodon"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Squalodon"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-047",
+   "kind": "remove",
+   "title": "Remove Dinosaurus",
+   "why": "Not a dinosaur genus: Dinosaurus is a therapsid, despite the name.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Dinosaurus",
+     "url": "https://en.wikipedia.org/wiki/Dinosaurus"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Dinosaurus"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-048",
+   "kind": "remove",
+   "title": "Remove Galesaurus",
+   "why": "Not a dinosaur genus: Galesaurus is a cynodont, a mammal relative.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Galesaurus",
+     "url": "https://en.wikipedia.org/wiki/Galesaurus"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Galesaurus"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-049",
+   "kind": "remove",
+   "title": "Remove Tanystropheus",
+   "why": "Not a dinosaur genus: Tanystropheus is a long-necked reptile, not a dinosaur.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    },
+    {
+     "label": "Wikipedia: Tanystropheus",
+     "url": "https://en.wikipedia.org/wiki/Tanystropheus"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Tanystropheus"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-050",
+   "kind": "rule",
+   "title": "Close misses never count: Pterodactyl, Pterodactylus, Pteranodon, Quetzalcoatlus, Mosasaurus, Mosasaur, Plesiosaurus, Plesiosaur, Ichthyosaurus, Ichthyosaur, Elasmosaurus, Dimetrodon, Megalodon, Smilodon, Mammoth, Woolly Mammoth",
+   "why": "The usual not-a-dinosaur answers. Some were being spell-corrected into real genera (Plesiosaurus into Paleosaurus, Megalodon into Magulodon).",
+   "check": "close misses",
+   "sources": [],
+   "edits": [],
+   "reject": [
+    "Pterodactyl",
+    "Pterodactylus",
+    "Pteranodon",
+    "Quetzalcoatlus",
+    "Mosasaurus",
+    "Mosasaur",
+    "Plesiosaurus",
+    "Plesiosaur",
+    "Ichthyosaurus",
+    "Ichthyosaur",
+    "Elasmosaurus",
+    "Dimetrodon",
+    "Megalodon",
+    "Smilodon",
+    "Mammoth",
+    "Woolly Mammoth"
+   ],
+   "rule": {
+    "before": [],
+    "after": [
+     "Dimetrodon, mammoths and Megalodon don't count either."
+    ]
+   }
+  },
+  {
+   "id": "dinosaurs-051",
+   "kind": "merge",
+   "title": "Futalongkosaurus counts as Futalognkosaurus",
+   "why": "Futalongkosaurus is a misspelling of Futalognkosaurus.",
+   "check": "spelling",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Futalongkosaurus"
+    },
+    {
+     "action": "add",
+     "name": "Futalognkosaurus",
+     "aliases": [
+      "futalongkosaurus"
+     ],
+     "rating": 96
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-052",
+   "kind": "merge",
+   "title": "Ricardoestesia counts as Richardoestesia",
+   "why": "Ricardoestesia is a misspelling of Richardoestesia.",
+   "check": "spelling",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Ricardoestesia"
+    },
+    {
+     "action": "add",
+     "name": "Richardoestesia",
+     "aliases": [
+      "ricardoestesia"
+     ],
+     "rating": 94
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-053",
+   "kind": "merge",
+   "title": "Erlicosaurus counts as Erlikosaurus",
+   "why": "Erlicosaurus is a misspelling of Erlikosaurus.",
+   "check": "spelling",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Erlicosaurus"
+    },
+    {
+     "action": "add",
+     "name": "Erlikosaurus",
+     "aliases": [
+      "erlicosaurus"
+     ],
+     "rating": 68
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-054",
+   "kind": "merge",
+   "title": "Gripposaurus counts as Gryposaurus",
+   "why": "Gripposaurus is a misspelling of Gryposaurus.",
+   "check": "spelling",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Gripposaurus"
+    },
+    {
+     "action": "add",
+     "name": "Gryposaurus",
+     "aliases": [
+      "gripposaurus"
+     ],
+     "rating": 60
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-055",
+   "kind": "merge",
+   "title": "Nanotyrannosaurus counts as Nanotyrannus",
+   "why": "Nanotyrannosaurus is a misspelling of Nanotyrannus.",
+   "check": "spelling",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Nanotyrannosaurus"
+    },
+    {
+     "action": "add",
+     "name": "Nanotyrannus",
+     "aliases": [
+      "nanotyrannosaurus"
+     ],
+     "rating": 71
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-056",
+   "kind": "merge",
+   "title": "Vitaridrinda counts as Vitakridrinda",
+   "why": "Vitaridrinda is a misspelling of Vitakridrinda.",
+   "check": "spelling",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Vitaridrinda"
+    },
+    {
+     "action": "add",
+     "name": "Vitakridrinda",
+     "aliases": [
+      "vitaridrinda"
+     ],
+     "rating": 85
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-057",
+   "kind": "merge",
+   "title": "Sulaimansaurus counts as Sulaimanisaurus",
+   "why": "Sulaimansaurus is a misspelling of Sulaimanisaurus.",
+   "check": "spelling",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Sulaimansaurus"
+    },
+    {
+     "action": "add",
+     "name": "Sulaimanisaurus",
+     "aliases": [
+      "sulaimansaurus"
+     ],
+     "rating": 94
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-058",
+   "kind": "merge",
+   "title": "Yaxartosaurus counts as Jaxartosaurus",
+   "why": "Yaxartosaurus is a misspelling of Jaxartosaurus.",
+   "check": "spelling",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Yaxartosaurus"
+    },
+    {
+     "action": "add",
+     "name": "Jaxartosaurus",
+     "aliases": [
+      "yaxartosaurus"
+     ],
+     "rating": 80
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-059",
+   "kind": "merge",
+   "title": "Lancangjiangosaurus counts as Lancanjiangosaurus",
+   "why": "Lancangjiangosaurus is a misspelling of Lancanjiangosaurus.",
+   "check": "spelling",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Lancangjiangosaurus"
+    },
+    {
+     "action": "add",
+     "name": "Lancanjiangosaurus",
+     "aliases": [
+      "lancangjiangosaurus"
+     ],
+     "rating": 99
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-060",
+   "kind": "merge",
+   "title": "Khateranisaurus counts as Khetranisaurus",
+   "why": "Khateranisaurus is a misspelling of Khetranisaurus.",
+   "check": "spelling",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Khateranisaurus"
+    },
+    {
+     "action": "add",
+     "name": "Khetranisaurus",
+     "aliases": [
+      "khateranisaurus"
+     ],
+     "rating": 88
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-061",
+   "kind": "merge",
+   "title": "Dachungosaurus counts as Dachongosaurus",
+   "why": "Dachungosaurus is a misspelling of Dachongosaurus.",
+   "check": "spelling",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Dachungosaurus"
+    },
+    {
+     "action": "add",
+     "name": "Dachongosaurus",
+     "aliases": [
+      "dachungosaurus"
+     ],
+     "rating": 86
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-062",
+   "kind": "merge",
+   "title": "Changtusaurus counts as Changdusaurus",
+   "why": "Changtusaurus is a misspelling of Changdusaurus.",
+   "check": "spelling",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Changtusaurus"
+    },
+    {
+     "action": "add",
+     "name": "Changdusaurus",
+     "aliases": [
+      "changtusaurus"
+     ],
+     "rating": 77
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-063",
+   "kind": "merge",
+   "title": "Empaterias counts as Epanterias",
+   "why": "Empaterias is a misspelling of Epanterias.",
+   "check": "spelling",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Empaterias"
+    },
+    {
+     "action": "add",
+     "name": "Epanterias",
+     "aliases": [
+      "empaterias"
+     ],
+     "rating": 52
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-064",
+   "kind": "merge",
+   "title": "Nuoersaurus counts as Nuoerosaurus",
+   "why": "Nuoersaurus is a misspelling of Nuoerosaurus.",
+   "check": "spelling",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Nuoersaurus"
+    },
+    {
+     "action": "add",
+     "name": "Nuoerosaurus",
+     "aliases": [
+      "nuoersaurus"
+     ],
+     "rating": 71
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-065",
+   "kind": "merge",
+   "title": "Nouerosaurus counts as Nuoerosaurus",
+   "why": "Nouerosaurus is a misspelling of Nuoerosaurus.",
+   "check": "spelling",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Nouerosaurus"
+    },
+    {
+     "action": "add",
+     "name": "Nuoerosaurus",
+     "aliases": [
+      "nouerosaurus"
+     ],
+     "rating": 71
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "dinosaurs-066",
+   "kind": "add",
+   "title": "Add Dreadnoughtus",
+   "why": "Missing. A giant titanosaur named in 2014, widely covered.",
+   "check": "up to date",
+   "sources": [
+    {
+     "label": "Wikipedia: Dreadnoughtus",
+     "url": "https://en.wikipedia.org/wiki/Dreadnoughtus"
+    }
+   ],
+   "edits": [
+    {
+     "action": "add",
+     "name": "Dreadnoughtus",
+     "aliases": [],
+     "rating": 45
+    }
+   ]
+  },
+  {
+   "id": "dinosaurs-067",
+   "kind": "add",
+   "title": "Add Patagotitan",
+   "why": "Missing. One of the largest known dinosaurs (2017), on display in several museums.",
+   "check": "up to date",
+   "sources": [
+    {
+     "label": "Wikipedia: Patagotitan",
+     "url": "https://en.wikipedia.org/wiki/Patagotitan"
+    }
+   ],
+   "edits": [
+    {
+     "action": "add",
+     "name": "Patagotitan",
+     "aliases": [],
+     "rating": 40
+    }
+   ]
+  },
+  {
+   "id": "dinosaurs-068",
+   "kind": "add",
+   "title": "Add Minmi",
+   "why": "Missing. Australia's best-known ankylosaur.",
+   "check": "up to date",
+   "sources": [
+    {
+     "label": "Wikipedia: Minmi",
+     "url": "https://en.wikipedia.org/wiki/Minmi"
+    }
+   ],
+   "edits": [
+    {
+     "action": "add",
+     "name": "Minmi",
+     "aliases": [],
+     "rating": 55
+    }
+   ]
+  },
+  {
+   "id": "dinosaurs-069",
+   "kind": "add",
+   "title": "Add Borealopelta",
+   "why": "Missing. The famous mummified nodosaur (2017).",
+   "check": "up to date",
+   "sources": [
+    {
+     "label": "Wikipedia: Borealopelta",
+     "url": "https://en.wikipedia.org/wiki/Borealopelta"
+    }
+   ],
+   "edits": [
+    {
+     "action": "add",
+     "name": "Borealopelta",
+     "aliases": [],
+     "rating": 50
+    }
+   ]
+  },
+  {
+   "id": "dinosaurs-070",
+   "kind": "add",
+   "title": "Add Zuul",
+   "why": "Missing. Ankylosaur named after the Ghostbusters monster (2017).",
+   "check": "up to date",
+   "sources": [
+    {
+     "label": "Wikipedia: Zuul",
+     "url": "https://en.wikipedia.org/wiki/Zuul"
+    }
+   ],
+   "edits": [
+    {
+     "action": "add",
+     "name": "Zuul",
+     "aliases": [],
+     "rating": 45
+    }
+   ]
+  },
+  {
+   "id": "dinosaurs-071",
+   "kind": "add",
+   "title": "Add Miragaia",
+   "why": "Missing. A long-necked stegosaur.",
+   "check": "up to date",
+   "sources": [
+    {
+     "label": "Wikipedia: Miragaia",
+     "url": "https://en.wikipedia.org/wiki/Miragaia"
+    }
+   ],
+   "edits": [
+    {
+     "action": "add",
+     "name": "Miragaia",
+     "aliases": [],
+     "rating": 55
+    }
+   ]
+  },
+  {
+   "id": "dinosaurs-072",
+   "kind": "add",
+   "title": "Add Dakotaraptor",
+   "why": "Missing. A large raptor from Hell Creek (2015).",
+   "check": "up to date",
+   "sources": [
+    {
+     "label": "Wikipedia: Dakotaraptor",
+     "url": "https://en.wikipedia.org/wiki/Dakotaraptor"
+    }
+   ],
+   "edits": [
+    {
+     "action": "add",
+     "name": "Dakotaraptor",
+     "aliases": [],
+     "rating": 50
+    }
+   ]
+  },
+  {
+   "id": "dinosaurs-073",
+   "kind": "add",
+   "title": "Add Halszkaraptor",
+   "why": "Missing. A swimming raptor relative (2017).",
+   "check": "up to date",
+   "sources": [
+    {
+     "label": "Wikipedia: Halszkaraptor",
+     "url": "https://en.wikipedia.org/wiki/Halszkaraptor"
+    }
+   ],
+   "edits": [
+    {
+     "action": "add",
+     "name": "Halszkaraptor",
+     "aliases": [],
+     "rating": 55
+    }
+   ]
+  },
+  {
+   "id": "dinosaurs-074",
+   "kind": "add",
+   "title": "Add Balaur",
+   "why": "Missing. A raptor with two sickle claws on each foot (2010).",
+   "check": "up to date",
+   "sources": [
+    {
+     "label": "Wikipedia: Balaur",
+     "url": "https://en.wikipedia.org/wiki/Balaur"
+    }
+   ],
+   "edits": [
+    {
+     "action": "add",
+     "name": "Balaur",
+     "aliases": [],
+     "rating": 55
+    }
+   ]
+  },
+  {
+   "id": "dinosaurs-075",
+   "kind": "add",
+   "title": "Add Anzu",
+   "why": "Missing. The \"chicken from hell\" oviraptorosaur (2014).",
+   "check": "up to date",
+   "sources": [
+    {
+     "label": "Wikipedia: Anzu",
+     "url": "https://en.wikipedia.org/wiki/Anzu"
+    }
+   ],
+   "edits": [
+    {
+     "action": "add",
+     "name": "Anzu",
+     "aliases": [],
+     "rating": 50
+    }
+   ]
+  },
+  {
+   "id": "dinosaurs-076",
+   "kind": "add",
+   "title": "Add Qianzhousaurus",
+   "why": "Missing. \"Pinocchio rex\", a long-snouted tyrannosaur (2014).",
+   "check": "up to date",
+   "sources": [
+    {
+     "label": "Wikipedia: Qianzhousaurus",
+     "url": "https://en.wikipedia.org/wiki/Qianzhousaurus"
+    }
+   ],
+   "edits": [
+    {
+     "action": "add",
+     "name": "Qianzhousaurus",
+     "aliases": [
+      "pinocchio rex"
+     ],
+     "rating": 55
+    }
+   ]
+  },
+  {
+   "id": "dinosaurs-077",
+   "kind": "add",
+   "title": "Add 518 genera named in the last 15 years or so, as deep cuts",
+   "why": "The list stops around 2012, so genera named since then (and a few older ones it missed) never counted. They're added as deep cuts, so they can't land in Bronze. A few names on the page that aren't dinosaurs (silesaurids, a mosasaur, Smilodon) are left out.",
+   "check": "up to date",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dinosaur genera",
+     "url": "https://en.wikipedia.org/wiki/List_of_dinosaur_genera"
+    }
+   ],
+   "edits": [
+    {
+     "action": "add",
+     "name": "Abdarainurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Abditosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Acantholipan",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Acheroraptor",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Adelolophus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Adratiklit",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Adynomosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Aepyornithomimus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Afromimus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Ahshislesaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Ahvaytum",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Ajancingenia",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Ajnabia",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Akainacephalus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Alamotyrannus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Albertavenator",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Alcovasaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Almas",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Alpkarakush",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Amanasaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Amanzia",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Amargastegos",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Ambopteryx",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Ampelognathus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Analong",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Andhrasaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Angustungui",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Anhuilong",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Anomalipes",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Anteavis",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Aoniraptor",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Apatoraptor",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Aquilarhinus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Aquilops",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Arackar",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Aratasaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Archaeocursor",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Arcovenator",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Ardetosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Arrudatitan",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Asfaltovenator",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Asiatyrannus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Astigmasaura",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Astrodonius",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Astrodontaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Athenar",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Augustynolophus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Australotitan",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Austroposeidon",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Avalonia",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Baalsaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Bagualia",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Bagualosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Baiyinosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Bajadasaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Bannykus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Bashanosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Bashunosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Bayannurosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Beg",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Beibeilong",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Beipiaognathus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Berthasaura",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Bicharracosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Biscoveosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Bisticeratops",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Bonapartesaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Boreonykus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Bravasaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Brighstoneus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Brontotholus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Burianosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Buriolestes",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Bustingorrytitan",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Caieiria",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Caihong",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Caletodraco",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Calvarius",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Campananeyen",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Cariocecus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Ceratocaudia",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Ceratosuchops",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Chadititan",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Chakisaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Changmiania",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Changyuraptor",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Changzhousaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Chenanisaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Chienkosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Chilesaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Choconsaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Choyrodon",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Chuanqilong",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Chucarosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Cienciargentina",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Citipes",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Coahuilasaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Coloradia",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Comptonatus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Convolosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Corythoraptor",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Crichtonpelta",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Crittendenceratops",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Cryptarcus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Daliansaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Dasosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Datai",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Datanglong",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Datonglong",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Daurlong",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Daurosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Diceratops",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Dilong",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Diluvicursor",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Dineobellator",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Dinevenator",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Diuqin",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Doolysaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Dornraptor",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Dracoraptor",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Duonychus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Duranteceratops",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Dynamoterror",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Dzharacursor",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Dzharaonyx",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Dzharatitanis",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Echizensaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Elemgasem",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Emiliasaura",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Enigmacursor",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Eoneophron",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Eopinacosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Eoplophysis",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Eotrachodon",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Eousdryosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Erythrovenator",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Europatitan",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Europelta",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Fendusaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Ferenceratops",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Ferganastegos",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Ferrisaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Ferropectis",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Fona",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Foraminacephale",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Foskeia",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Fosterovenator",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Fostoria",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Francoposeidon",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Fujianvenator",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Fukuivenator",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Furcatoceratops",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Fushanosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Fylax",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Galeamopus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Galleonosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Galtonia",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Gamatavus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Gandititan",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Garrigatitan",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Garumbatitan",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Gastonia",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Gilmoretyrannus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Gnathovorax",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Gobihadros",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Gobiraptor",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Gobivenator",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Godzillasaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Gondwanax",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Gongpoquansaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Gongshuilong",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Gonkoken",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Gremlin",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Gspsaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Gualicho",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Guemesia",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Haestasaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Hamititan",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Haolong",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Harenadraco",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Haya",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Helopus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Hesperonyx",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Hesperornithoides",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Horshamosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Huadanosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Hualianceratops",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Huallasaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Huanansaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Huangshanlong",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Huashanosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Huaxiazhoulong",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Huayracursor",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Huinculsaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Hypnovenator",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Hypsirhophus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Iani",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Iberospinus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Ibirania",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Igai",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Ikqaumishan",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Imperobator",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Imrankhanhero",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Imrankhanshaheen",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Inawentu",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Infernogallus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Ingentia",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Invictarx",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Invictibellatrix",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Irisosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Isaberrysaura",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Isasicursor",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Ischioceratops",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Issi",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Istiorachis",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Itapeuasaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Iyuku",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Jaculinykus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Jakapil",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Jeholraptor",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Jian",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Jiangxititan",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Jianianhualong",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Jinbeisaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Jinchuanloong",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Jindipelta",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Jingia",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Jingiella",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Jinyunpelta",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Joaquinraptor",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Julieraptor",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Kaijutitan",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Kamuysaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Kank",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Kansaignathus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Katepensaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Kayrasaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Kelumapusaura",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Khankhuuluu",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Kholumolumo",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Khulsanurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Kiyacursor",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Kol",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Koleken",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Koreanosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Koshisaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Kryptohadros",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Kulindadromeus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Kulindapteryx",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Kunbarrasaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Kuru",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Kurupi",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Kyacursor",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Laelaps",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Laiyangosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Lajasvenator",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Laquintasaura",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Larsonvenator",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Latenivenatrix",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Lavocatisaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Ledumahadi",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Leinkupal",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Lepidocheirosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Lepidus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Leptorhynchos",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Liaoningotitan",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Liaoningvenator",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Lingwulong",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Lingyuanosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Lishulong",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Llukalkan",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Lohuecotitan",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Lokiceratops",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Lopasaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Lucianovenator",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Lusovenator",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Lythronax",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Machairoceratops",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Macrocollum",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Magnamanus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Mahakala",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Mahuidacursor",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Maip",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Malefica",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Maleriraptor",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Maltaceratops",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Manipulonyx",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Mansourasaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Maojandino",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Maraapunisaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Matheronodon",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Mbiresaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Mei",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Menefeeceratops",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Menucocelsior",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Meraxes",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Mercuriceratops",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Meroktenos",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Mesetasaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Mexidracon",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Mierasaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Migmanychion",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Minimocursor",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Minqaria",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Mnyamawamtuka",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Mongolostegus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Morelladon",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Moros",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Morrosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Mosaiceratops",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Murusraptor",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Musango",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Musankwa",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Nagatitan",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Nankangia",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Nanuqsaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Napaisaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Narindasaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Natovenator",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Natronasaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Navajoceratops",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Nemegtonykus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Neosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Nevadadromeus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Ngwevu",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Nhandumirim",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Nicksaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Niebla",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Ninjatitan",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Nipponopelta",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Norellraptor",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Normanniasaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Notatesseraeraptor",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Notocolossus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Nullotitan",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Obelignathus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Oblitosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Oceanotitan",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Oksoko",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Ondogurvel",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Orinosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Ornatops",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Ostromia",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Overoraptor",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Padillasaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Paludohadros",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Pandoravenator",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Panguraptor",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Papiliovenator",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Paralitherizinosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Paraxenisaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Pareisactus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Patagopelta",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Paulodon",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Peltosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Pendraig",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Perijasaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Petrustitan",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Phosphatotitan",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Phuwiangvenator",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Pilmatueia",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Platypelta",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Platytholus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Plesiohadros",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Plesiolophus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Podischion",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Portellsaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Powellvenator",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Proa",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Probrachylophosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Protathlitis",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Ptychotherates",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Pulanesaura",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Pulaosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Punatitan",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Qaikshaheen",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Qianjiangsaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Qianlong",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Rativates",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Regaliceratops",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Rewasaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Rhinorex",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Rhomaleopakhus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Riabininohadros",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Rinconraptor",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Riojavenatrix",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Riparovenator",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Ronaldoraptor",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Rugocaudia",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Ruixinia",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Rukwatitan",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Sabinosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Saldamosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Saltillomimus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Saltriovenator",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Sanxiasaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Saraikimasoom",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Saraikisaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Sarmientosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Sasayamagnomus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Saturnalia",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Saurechinodon",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Savannasaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Schleitheimia",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Sefapanosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Sektensaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Serikornis",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Shingopana",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Shishugounykus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Shri",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Shuangbaisaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Siamodracon",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Siamraptor",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Siats",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Sibirosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Sibirotitan",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Sidersaura",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Sidormimus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Sierraceratops",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Silutitan",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Sinankylosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Sinocephale",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Sinopelta",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Sinopeltosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Sirindhorna",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Skaladromeus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Smitanosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Smok",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Soriatitan",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Soumyasaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Spectrovenator",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Spiclypeus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Spicomellus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Stegotitanus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Stegouros",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Stellasaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Suciasaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Suskityrannus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Syntarsus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Taleta",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Talos",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Tamarro",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Tambatitanis",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Tameryraptor",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Taohelong",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Taurovenator",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Tawa",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Teihivenator",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Tengrisaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Terminocavus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Thanatotheristes",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Thanos",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Tharosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Thyreosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Tiamat",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Tianchiasaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Tietasaura",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Timurlengia",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Titanomachya",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Tlatolophus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Tongnanlong",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Tongtianlong",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Tototlmimus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Tralkasaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Transylvanosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Tratayenia",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Trierarchuncus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Triunfosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Tuebingosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Tyrannomimus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Ubirajara",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Udelartitan",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Ugrunaaluk",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Ulughbegsaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Uragasaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Uriash",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Utetitan",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Vahiny",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Vallibonavenatrix",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Vayuraptor",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Vectaerovenator",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Vectidromeus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Vectipelta",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Vectiraptor",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Vectispinus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Vespersaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Viavenator",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Vitosaura",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Volgatitan",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Vouivria",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Wamweracaudia",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Weewarrasaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Wendiceratops",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Wiehenvenator",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Wudingloong",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Wulatesaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Wulong",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Xenovenator",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Xiangyunloong",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Yamanasaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Yamatosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Yanbeilong",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Yantaloong",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Yehuecauhceratops",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Yeneen",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Yi",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Zanabazar",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Zaraapelta",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Zavacephale",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Zby",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Zhanghenglong",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Zhenyuanlong",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Zhongjianosaurus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Zhongornis",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Zhuchengtitan",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Ziapelta",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Zunityrannus",
+     "aliases": [],
+     "deep": true
+    },
+    {
+     "action": "add",
+     "name": "Zuoyunlong",
+     "aliases": [],
+     "deep": true
+    }
+   ]
+  },
+  {
+   "id": "dinosaurs-078",
+   "kind": "tier",
+   "title": "New core of 141 answers sets the tiers; the other 1759 become deep cuts",
+   "why": "Bronze now holds the dinosaurs people actually name (T. rex, Triceratops, Velociraptor). The other 1,200 real genera become deep cuts: still accepted, worth Ruby plus the Deep cut bonus. Platinum is Nqwebasaurus, a real South African theropod.",
+   "check": "tiers",
+   "sources": [],
+   "edits": [],
+   "retier": {
+    "core": [
+     "Tyrannosaurus",
+     "Triceratops",
+     "Velociraptor",
+     "Stegosaurus",
+     "Brachiosaurus",
+     "Spinosaurus",
+     "Diplodocus",
+     "Allosaurus",
+     "Ankylosaurus",
+     "Parasaurolophus",
+     "Brontosaurus",
+     "Apatosaurus",
+     "Iguanodon",
+     "Pachycephalosaurus",
+     "Dilophosaurus",
+     "Gallimimus",
+     "Compsognathus",
+     "Archaeopteryx",
+     "Giganotosaurus",
+     "Carnotaurus",
+     "Deinonychus",
+     "Argentinosaurus",
+     "Utahraptor",
+     "Baryonyx",
+     "Oviraptor",
+     "Protoceratops",
+     "Styracosaurus",
+     "Edmontosaurus",
+     "Microraptor",
+     "Therizinosaurus",
+     "Maiasaura",
+     "Albertosaurus",
+     "Carcharodontosaurus",
+     "Coelophysis",
+     "Megalosaurus",
+     "Ceratosaurus",
+     "Corythosaurus",
+     "Lambeosaurus",
+     "Hadrosaurus",
+     "Plateosaurus",
+     "Psittacosaurus",
+     "Troodon",
+     "Kentrosaurus",
+     "Amargasaurus",
+     "Suchomimus",
+     "Mamenchisaurus",
+     "Camarasaurus",
+     "Supersaurus",
+     "Dreadnoughtus",
+     "Patagotitan",
+     "Titanosaurus",
+     "Saltasaurus",
+     "Sauroposeidon",
+     "Giraffatitan",
+     "Herrerasaurus",
+     "Eoraptor",
+     "Ornithomimus",
+     "Struthiomimus",
+     "Deinocheirus",
+     "Dracorex",
+     "Stygimoloch",
+     "Nodosaurus",
+     "Euoplocephalus",
+     "Edmontonia",
+     "Minmi",
+     "Ouranosaurus",
+     "Tenontosaurus",
+     "Hypsilophodon",
+     "Leaellynasaura",
+     "Majungasaurus",
+     "Abelisaurus",
+     "Cryolophosaurus",
+     "Monolophosaurus",
+     "Guanlong",
+     "Yutyrannus",
+     "Tarbosaurus",
+     "Gorgosaurus",
+     "Daspletosaurus",
+     "Nanotyrannus",
+     "Acrocanthosaurus",
+     "Mapusaurus",
+     "Torvosaurus",
+     "Sinraptor",
+     "Concavenator",
+     "Sinosauropteryx",
+     "Caudipteryx",
+     "Citipati",
+     "Mononykus",
+     "Pachyrhinosaurus",
+     "Centrosaurus",
+     "Chasmosaurus",
+     "Pentaceratops",
+     "Kosmoceratops",
+     "Torosaurus",
+     "Einiosaurus",
+     "Saurolophus",
+     "Shantungosaurus",
+     "Hypacrosaurus",
+     "Gryposaurus",
+     "Brachylophosaurus",
+     "Scelidosaurus",
+     "Heterodontosaurus",
+     "Massospondylus",
+     "Mussaurus",
+     "Barosaurus",
+     "Shunosaurus",
+     "Nigersaurus",
+     "Europasaurus",
+     "Alamosaurus",
+     "Futalognkosaurus",
+     "Paralititan",
+     "Polacanthus",
+     "Sauropelta",
+     "Borealopelta",
+     "Zuul",
+     "Miragaia",
+     "Dromaeosaurus",
+     "Bambiraptor",
+     "Sinornithosaurus",
+     "Austroraptor",
+     "Rahonavis",
+     "Dakotaraptor",
+     "Halszkaraptor",
+     "Balaur",
+     "Anzu",
+     "Gigantoraptor",
+     "Beipiaosaurus",
+     "Falcarius",
+     "Alvarezsaurus",
+     "Masiakasaurus",
+     "Limusaurus",
+     "Ornitholestes",
+     "Scipionyx",
+     "Pelecanimimus",
+     "Anchiornis",
+     "Yinlong",
+     "Qianzhousaurus",
+     "Irritator",
+     "Rapetosaurus",
+     "Muttaburrasaurus",
+     "Olorotitan"
+    ],
+    "platinum": "Nqwebasaurus"
+   }
+  }
+ ]
+}

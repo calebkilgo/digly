@@ -393,7 +393,8 @@ describe("all answers", () => {
     expect(all.length).toBeGreaterThan(100);
     expect(all.find((a) => a.name === "Oak")?.found).toBe(true);
     expect(all.filter((a) => a.found)).toHaveLength(1);
-    expect(all[0].tier).toBe("platinum");
+    expect(all[0].tier).toBe("copper");
+    expect(all.filter((a) => !a.deep).at(-1)?.tier).toBe("platinum");
     expect(await code(eng.allAnswers("someone-else", st.attemptId))).toBe("forbidden");
   });
 });
@@ -593,5 +594,42 @@ describe("deep cuts", () => {
     expect(r.top[0].name).toBe("Whalers");
     expect(r.rarest.some((a) => a.deep)).toBe(false);
     expect(r.score).toBe(r.top.reduce((s, a) => s + pointsOf(a), 0));
+  });
+});
+
+describe("past digs and answer order", () => {
+  const RANK: Record<string, number> = { copper: 0, gold: 1, diamond: 2, ruby: 3, platinum: 4 };
+
+  it("every past day can be replayed in practice, and lists run Bronze to Platinum then deep cuts", async () => {
+    const today = 45;
+    clock = dayStart(today) + 3_600_000;
+    for (let day = 1; day < today; day++) {
+      for (const level of [1, 2, 3] as const) {
+        const st = await eng.start("p1", day, level, "practice", { unlimited: true });
+        clock += (st.challenge.seconds + 10) * 1000;
+        const res = await eng.finish("p1", st.attemptId);
+        clock += 1000;
+        // rarest list: Platinum first, never easier than what follows
+        const rare = res.rarest.map((a) => RANK[a.tier!]);
+        expect(rare[0], `${day}:${level} rarest`).toBe(4);
+        expect(rare.every((t, i) => !i || t <= rare[i - 1]), `${day}:${level} rarest order`).toBe(true);
+        if (level === 1) {
+          const all = await eng.allAnswers("p1", st.attemptId);
+          const core = all.filter((a) => !a.deep).map((a) => RANK[a.tier!]);
+          expect(core[0], `${day} starts at Bronze`).toBe(0);
+          expect(core.every((t, i) => !i || t >= core[i - 1]), `${day} all order`).toBe(true);
+          expect(all.findIndex((a) => a.deep), `${day} deep cuts last`).toBeGreaterThanOrEqual(-1);
+          const firstDeep = all.findIndex((a) => a.deep);
+          if (firstDeep >= 0) expect(all.slice(firstDeep).every((a) => a.deep)).toBe(true);
+        }
+      }
+    }
+  });
+
+  it("free players get the last three days only", async () => {
+    clock = dayStart(45) + 3_600_000;
+    expect(await code(eng.start("p2", 44, 1, "practice"))).toBe("ok");
+    expect(await code(eng.start("p2", 42, 1, "practice"))).toBe("ok");
+    expect(await code(eng.start("p2", 41, 1, "practice"))).toBe("locked");
   });
 });

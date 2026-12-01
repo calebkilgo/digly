@@ -1,0 +1,2203 @@
+{
+ "slug": "cheeses",
+ "title": "Cheeses",
+ "audited": "2026-11-19",
+ "summary": "The list is 1,947 names from a bulk import, so tiers came from rank across all of them and obscure cheeses landed in Bronze next to Cheddar.",
+ "findings": [
+  {
+   "check": "Category",
+   "result": "fixed",
+   "note": "109 yogurts, creams, butters, ghee, desserts and plain words removed."
+  },
+  {
+   "check": "Duplicates",
+   "result": "fixed",
+   "note": "Cheeses listed twice (Swiss and Swiss cheese, Gouda and Goudse kaas, Halloumi and Hellim) merged, so they can't score twice."
+  },
+  {
+   "check": "Tiers",
+   "result": "fixed",
+   "note": "Core of the cheeses people name; everything else is a deep cut."
+  },
+  {
+   "check": "Category",
+   "result": "flag",
+   "note": "The rest of the imported names haven't each been confirmed as a cheese by two sources yet. Until they are, they stay accepted as deep cuts. Skyr, kashk and qurut are cheese by some definitions and not others; they stay."
+  },
+  {
+   "check": "Sourced",
+   "result": "flag",
+   "note": "Second-source pass still to do for the deep tail."
+  }
+ ],
+ "tests": {
+  "accept": [
+   "cheddar",
+   "mozzarella",
+   "parmesan",
+   "swiss",
+   "brie",
+   "american",
+   "gouda",
+   "feta",
+   "cream cheese",
+   "provolone",
+   "blue cheese",
+   "monterey jack",
+   "camembert",
+   "ricotta",
+   "cottage cheese",
+   "colby",
+   "pepper jack",
+   "goat cheese",
+   "string cheese",
+   "gorgonzola"
+  ],
+  "reject": [
+   "butter",
+   "yogurt",
+   "milk",
+   "tofu",
+   "cheesecake",
+   "kefir",
+   "sour cream",
+   "ghee"
+  ]
+ },
+ "changes": [
+  {
+   "id": "cheeses-001",
+   "kind": "merge",
+   "title": "Nökkelost counts as Nøkkelost",
+   "why": "Same cheese, two spellings.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Nökkelost"
+    },
+    {
+     "action": "add",
+     "name": "Nøkkelost",
+     "aliases": [],
+     "rating": 80
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-002",
+   "kind": "remove",
+   "title": "Remove 109 entries that aren't cheeses",
+   "why": "The bulk import pulled in yogurts, fermented milk drinks, sour creams, clotted creams, butter and ghee, a few desserts and dishes, plain words like Cheese and Formaggio, and Kwaito (a music genre). Butter and kefir were even Bronze.",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of dairy products",
+     "url": "https://en.wikipedia.org/wiki/List_of_dairy_products"
+    },
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Airag"
+    },
+    {
+     "action": "remove",
+     "name": "Amasi"
+    },
+    {
+     "action": "remove",
+     "name": "Bainne Clábair"
+    },
+    {
+     "action": "remove",
+     "name": "Bonny Clabber"
+    },
+    {
+     "action": "remove",
+     "name": "Clabber"
+    },
+    {
+     "action": "remove",
+     "name": "Chal"
+    },
+    {
+     "action": "remove",
+     "name": "Dahi"
+    },
+    {
+     "action": "remove",
+     "name": "Dhahi"
+    },
+    {
+     "action": "remove",
+     "name": "Dohi"
+    },
+    {
+     "action": "remove",
+     "name": "Doi"
+    },
+    {
+     "action": "remove",
+     "name": "Dickmilch"
+    },
+    {
+     "action": "remove",
+     "name": "Filbunke"
+    },
+    {
+     "action": "remove",
+     "name": "Filmjolk"
+    },
+    {
+     "action": "remove",
+     "name": "Fil"
+    },
+    {
+     "action": "remove",
+     "name": "Greek Yogurt"
+    },
+    {
+     "action": "remove",
+     "name": "Joghurt"
+    },
+    {
+     "action": "remove",
+     "name": "Kamats Matzoon"
+    },
+    {
+     "action": "remove",
+     "name": "Katik"
+    },
+    {
+     "action": "remove",
+     "name": "Kefir"
+    },
+    {
+     "action": "remove",
+     "name": "Keefir"
+    },
+    {
+     "action": "remove",
+     "name": "Kephir"
+    },
+    {
+     "action": "remove",
+     "name": "Kermaviili"
+    },
+    {
+     "action": "remove",
+     "name": "Kimis"
+    },
+    {
+     "action": "remove",
+     "name": "Kimiz"
+    },
+    {
+     "action": "remove",
+     "name": "Koumis"
+    },
+    {
+     "action": "remove",
+     "name": "Kumis"
+    },
+    {
+     "action": "remove",
+     "name": "Qimiz"
+    },
+    {
+     "action": "remove",
+     "name": "Kiselo Mlyako"
+    },
+    {
+     "action": "remove",
+     "name": "Kuru Yoğurt"
+    },
+    {
+     "action": "remove",
+     "name": "Mâst Chekide"
+    },
+    {
+     "action": "remove",
+     "name": "Matsoni"
+    },
+    {
+     "action": "remove",
+     "name": "Matzoon"
+    },
+    {
+     "action": "remove",
+     "name": "Mursik"
+    },
+    {
+     "action": "remove",
+     "name": "Perugu"
+    },
+    {
+     "action": "remove",
+     "name": "Qatiq"
+    },
+    {
+     "action": "remove",
+     "name": "Rahmjoghurt"
+    },
+    {
+     "action": "remove",
+     "name": "Shubat"
+    },
+    {
+     "action": "remove",
+     "name": "Straggistó Giaoúrti"
+    },
+    {
+     "action": "remove",
+     "name": "Strained Yogurt"
+    },
+    {
+     "action": "remove",
+     "name": "Suzme"
+    },
+    {
+     "action": "remove",
+     "name": "Taş Yoğurt"
+    },
+    {
+     "action": "remove",
+     "name": "Thayir"
+    },
+    {
+     "action": "remove",
+     "name": "Thayiru"
+    },
+    {
+     "action": "remove",
+     "name": "Villi"
+    },
+    {
+     "action": "remove",
+     "name": "Ymer"
+    },
+    {
+     "action": "remove",
+     "name": "Zabadi"
+    },
+    {
+     "action": "remove",
+     "name": "Zabedi"
+    },
+    {
+     "action": "remove",
+     "name": "Xianniunai"
+    },
+    {
+     "action": "remove",
+     "name": "Butter"
+    },
+    {
+     "action": "remove",
+     "name": "Clotted Cream"
+    },
+    {
+     "action": "remove",
+     "name": "Crème fraîche"
+    },
+    {
+     "action": "remove",
+     "name": "Gräddfil"
+    },
+    {
+     "action": "remove",
+     "name": "Grietinė"
+    },
+    {
+     "action": "remove",
+     "name": "Kisela Pavlaka"
+    },
+    {
+     "action": "remove",
+     "name": "Kiselo Vrhnje"
+    },
+    {
+     "action": "remove",
+     "name": "Rømme"
+    },
+    {
+     "action": "remove",
+     "name": "Smântână"
+    },
+    {
+     "action": "remove",
+     "name": "Smetana"
+    },
+    {
+     "action": "remove",
+     "name": "Sour Cream"
+    },
+    {
+     "action": "remove",
+     "name": "Sýrður Rjómi"
+    },
+    {
+     "action": "remove",
+     "name": "Tejföl"
+    },
+    {
+     "action": "remove",
+     "name": "Kaimak"
+    },
+    {
+     "action": "remove",
+     "name": "Kajmak"
+    },
+    {
+     "action": "remove",
+     "name": "Kaymak"
+    },
+    {
+     "action": "remove",
+     "name": "Keimach"
+    },
+    {
+     "action": "remove",
+     "name": "Geymar"
+    },
+    {
+     "action": "remove",
+     "name": "Gaimar"
+    },
+    {
+     "action": "remove",
+     "name": "Qeymağ"
+    },
+    {
+     "action": "remove",
+     "name": "Skorup"
+    },
+    {
+     "action": "remove",
+     "name": "Malai"
+    },
+    {
+     "action": "remove",
+     "name": "Milk Skin"
+    },
+    {
+     "action": "remove",
+     "name": "Messmör"
+    },
+    {
+     "action": "remove",
+     "name": "Ghee"
+    },
+    {
+     "action": "remove",
+     "name": "Ghi"
+    },
+    {
+     "action": "remove",
+     "name": "Ghrta"
+    },
+    {
+     "action": "remove",
+     "name": "Ghyu"
+    },
+    {
+     "action": "remove",
+     "name": "Ney"
+    },
+    {
+     "action": "remove",
+     "name": "Neyy"
+    },
+    {
+     "action": "remove",
+     "name": "Neyyi"
+    },
+    {
+     "action": "remove",
+     "name": "Samna"
+    },
+    {
+     "action": "remove",
+     "name": "Minyak Samin"
+    },
+    {
+     "action": "remove",
+     "name": "Minyak Sapi"
+    },
+    {
+     "action": "remove",
+     "name": "Roghan-e Heiwâni"
+    },
+    {
+     "action": "remove",
+     "name": "Daigo"
+    },
+    {
+     "action": "remove",
+     "name": "Daigo-mi"
+    },
+    {
+     "action": "remove",
+     "name": "Khoa"
+    },
+    {
+     "action": "remove",
+     "name": "Bhuna Khoa"
+    },
+    {
+     "action": "remove",
+     "name": "Gelato"
+    },
+    {
+     "action": "remove",
+     "name": "Kulfi"
+    },
+    {
+     "action": "remove",
+     "name": "Junket"
+    },
+    {
+     "action": "remove",
+     "name": "Ras malai"
+    },
+    {
+     "action": "remove",
+     "name": "Rosh malai"
+    },
+    {
+     "action": "remove",
+     "name": "Shrikhand"
+    },
+    {
+     "action": "remove",
+     "name": "Fonduta"
+    },
+    {
+     "action": "remove",
+     "name": "Fonduta savoiarda"
+    },
+    {
+     "action": "remove",
+     "name": "Frico balacia - Friuli Venezia Giulia"
+    },
+    {
+     "action": "remove",
+     "name": "Kwaito"
+    },
+    {
+     "action": "remove",
+     "name": "Cheese"
+    },
+    {
+     "action": "remove",
+     "name": "Cheese Product"
+    },
+    {
+     "action": "remove",
+     "name": "Formaggio"
+    },
+    {
+     "action": "remove",
+     "name": "Ser"
+    },
+    {
+     "action": "remove",
+     "name": "Syr"
+    },
+    {
+     "action": "remove",
+     "name": "Tipo"
+    },
+    {
+     "action": "remove",
+     "name": "Pecora"
+    },
+    {
+     "action": "remove",
+     "name": "Smoked cheese"
+    },
+    {
+     "action": "remove",
+     "name": "Smear-ripened cheese"
+    },
+    {
+     "action": "remove",
+     "name": "Washed-rind cheese"
+    },
+    {
+     "action": "remove",
+     "name": "Pasta filata"
+    },
+    {
+     "action": "remove",
+     "name": "Stretched curd"
+    }
+   ]
+  },
+  {
+   "id": "cheeses-003",
+   "kind": "merge",
+   "title": "Swiss cheese counts as Swiss",
+   "why": "Swiss cheese is the same cheese as Swiss.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Swiss cheese"
+    },
+    {
+     "action": "add",
+     "name": "Swiss",
+     "aliases": [
+      "emmental",
+      "emmentaler",
+      "swiss cheese"
+     ],
+     "rating": 5
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-004",
+   "kind": "merge",
+   "title": "Oaxaca cheese counts as Oaxaca",
+   "why": "Oaxaca cheese is the same cheese as Oaxaca.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Oaxaca cheese"
+    },
+    {
+     "action": "add",
+     "name": "Oaxaca",
+     "aliases": [
+      "oaxaca cheese"
+     ],
+     "rating": 62
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-005",
+   "kind": "merge",
+   "title": "Cotija cheese counts as Cotija",
+   "why": "Cotija cheese is the same cheese as Cotija.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Cotija cheese"
+    },
+    {
+     "action": "add",
+     "name": "Cotija",
+     "aliases": [
+      "cotija cheese"
+     ],
+     "rating": 56
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-006",
+   "kind": "merge",
+   "title": "Circassian Cheese counts as Circassian",
+   "why": "Circassian Cheese is the same cheese as Circassian.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Circassian Cheese"
+    },
+    {
+     "action": "add",
+     "name": "Circassian",
+     "aliases": [
+      "circassian cheese"
+     ],
+     "rating": 40
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-007",
+   "kind": "merge",
+   "title": "Criollo cheese counts as Criollo",
+   "why": "Criollo cheese is the same cheese as Criollo.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Criollo cheese"
+    },
+    {
+     "action": "add",
+     "name": "Criollo",
+     "aliases": [
+      "criollo cheese"
+     ],
+     "rating": 40
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-008",
+   "kind": "merge",
+   "title": "Beacon Fell traditional Lancashire counts as Beacon Fell Traditional Lancashire Cheese",
+   "why": "Beacon Fell traditional Lancashire is the same cheese as Beacon Fell Traditional Lancashire Cheese.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Beacon Fell traditional Lancashire"
+    },
+    {
+     "action": "add",
+     "name": "Beacon Fell Traditional Lancashire Cheese",
+     "aliases": [
+      "beacon fell traditional lancashire"
+     ],
+     "rating": 40
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-009",
+   "kind": "merge",
+   "title": "Gotland Blau counts as Gotland Blue",
+   "why": "Gotland Blau is the same cheese as Gotland Blue.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Gotland Blau"
+    },
+    {
+     "action": "add",
+     "name": "Gotland Blue",
+     "aliases": [
+      "gotland blau"
+     ],
+     "rating": 40
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-010",
+   "kind": "merge",
+   "title": "Blå Gotland counts as Gotland Blue",
+   "why": "Blå Gotland is the same cheese as Gotland Blue.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Blå Gotland"
+    },
+    {
+     "action": "add",
+     "name": "Gotland Blue",
+     "aliases": [
+      "blå gotland"
+     ],
+     "rating": 40
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-011",
+   "kind": "merge",
+   "title": "Goudse kaas counts as Gouda",
+   "why": "Goudse kaas is the same cheese as Gouda.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Goudse kaas"
+    },
+    {
+     "action": "add",
+     "name": "Gouda",
+     "aliases": [
+      "goudse kaas"
+     ],
+     "rating": 6
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-012",
+   "kind": "merge",
+   "title": "Guda counts as Gouda",
+   "why": "Guda is the same cheese as Gouda.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Guda"
+    },
+    {
+     "action": "add",
+     "name": "Gouda",
+     "aliases": [
+      "guda"
+     ],
+     "rating": 6
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-013",
+   "kind": "merge",
+   "title": "Gauda counts as Gouda",
+   "why": "Gauda is the same cheese as Gouda.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Gauda"
+    },
+    {
+     "action": "add",
+     "name": "Gouda",
+     "aliases": [
+      "gauda"
+     ],
+     "rating": 6
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-014",
+   "kind": "merge",
+   "title": "Leidse kaas counts as Leyden",
+   "why": "Leidse kaas is the same cheese as Leyden.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Leidse kaas"
+    },
+    {
+     "action": "add",
+     "name": "Leyden",
+     "aliases": [
+      "leidse kaas"
+     ],
+     "rating": 46
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-015",
+   "kind": "merge",
+   "title": "Greyerzer counts as Gruyere",
+   "why": "Greyerzer is the same cheese as Gruyere.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Greyerzer"
+    },
+    {
+     "action": "add",
+     "name": "Gruyere",
+     "aliases": [
+      "greyerzer"
+     ],
+     "rating": 28
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-016",
+   "kind": "merge",
+   "title": "Mozzarella di bufala campana counts as Buffalo Mozzarella",
+   "why": "Mozzarella di bufala campana is the same cheese as Buffalo Mozzarella.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Mozzarella di bufala campana"
+    },
+    {
+     "action": "add",
+     "name": "Buffalo Mozzarella",
+     "aliases": [
+      "mozzarella di bufala campana"
+     ],
+     "rating": 40
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-017",
+   "kind": "merge",
+   "title": "Époisses de Bourgogne counts as Epoisses",
+   "why": "Époisses de Bourgogne is the same cheese as Epoisses.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Époisses de Bourgogne"
+    },
+    {
+     "action": "add",
+     "name": "Epoisses",
+     "aliases": [
+      "époisses de bourgogne"
+     ],
+     "rating": 84
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-018",
+   "kind": "merge",
+   "title": "Chaorce counts as Chaource",
+   "why": "Chaorce is the same cheese as Chaource.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Chaorce"
+    },
+    {
+     "action": "add",
+     "name": "Chaource",
+     "aliases": [
+      "chaorce"
+     ],
+     "rating": 80
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-019",
+   "kind": "merge",
+   "title": "Ackawi counts as Akkawi",
+   "why": "Ackawi is the same cheese as Akkawi.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Ackawi"
+    },
+    {
+     "action": "add",
+     "name": "Akkawi",
+     "aliases": [
+      "ackawi"
+     ],
+     "rating": 80
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-020",
+   "kind": "merge",
+   "title": "Akawi counts as Akkawi",
+   "why": "Akawi is the same cheese as Akkawi.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Akawi"
+    },
+    {
+     "action": "add",
+     "name": "Akkawi",
+     "aliases": [
+      "akawi"
+     ],
+     "rating": 80
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-021",
+   "kind": "merge",
+   "title": "Akawieh counts as Akkawi",
+   "why": "Akawieh is the same cheese as Akkawi.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Akawieh"
+    },
+    {
+     "action": "add",
+     "name": "Akkawi",
+     "aliases": [
+      "akawieh"
+     ],
+     "rating": 80
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-022",
+   "kind": "merge",
+   "title": "Kefalotiri counts as Kefalotyri",
+   "why": "Kefalotiri is the same cheese as Kefalotyri.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Kefalotiri"
+    },
+    {
+     "action": "add",
+     "name": "Kefalotyri",
+     "aliases": [
+      "kefalotiri"
+     ],
+     "rating": 81
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-023",
+   "kind": "merge",
+   "title": "Myzithra counts as Mizithra",
+   "why": "Myzithra is the same cheese as Mizithra.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Myzithra"
+    },
+    {
+     "action": "add",
+     "name": "Mizithra",
+     "aliases": [
+      "myzithra"
+     ],
+     "rating": 88
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-024",
+   "kind": "merge",
+   "title": "Kaşkaval counts as Kashkaval",
+   "why": "Kaşkaval is the same cheese as Kashkaval.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Kaşkaval"
+    },
+    {
+     "action": "add",
+     "name": "Kashkaval",
+     "aliases": [
+      "kaşkaval"
+     ],
+     "rating": 80
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-025",
+   "kind": "merge",
+   "title": "Hellim counts as Halloumi",
+   "why": "Hellim is the same cheese as Halloumi.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Hellim"
+    },
+    {
+     "action": "add",
+     "name": "Halloumi",
+     "aliases": [
+      "hellim"
+     ],
+     "rating": 38
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-026",
+   "kind": "merge",
+   "title": "Hâlûmi counts as Halloumi",
+   "why": "Hâlûmi is the same cheese as Halloumi.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Hâlûmi"
+    },
+    {
+     "action": "add",
+     "name": "Halloumi",
+     "aliases": [
+      "hâlûmi"
+     ],
+     "rating": 38
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-027",
+   "kind": "merge",
+   "title": "Labnah counts as Labneh",
+   "why": "Labnah is the same cheese as Labneh.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Labnah"
+    },
+    {
+     "action": "add",
+     "name": "Labneh",
+     "aliases": [
+      "labnah"
+     ],
+     "rating": 76
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-028",
+   "kind": "merge",
+   "title": "Labne counts as Labneh",
+   "why": "Labne is the same cheese as Labneh.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Labne"
+    },
+    {
+     "action": "add",
+     "name": "Labneh",
+     "aliases": [
+      "labne"
+     ],
+     "rating": 76
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-029",
+   "kind": "merge",
+   "title": "Tvarog counts as Tvorog",
+   "why": "Tvarog is the same cheese as Tvorog.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Tvarog"
+    },
+    {
+     "action": "add",
+     "name": "Tvorog",
+     "aliases": [
+      "tvarog"
+     ],
+     "rating": 80
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-030",
+   "kind": "merge",
+   "title": "Tvoro counts as Tvorog",
+   "why": "Tvoro is the same cheese as Tvorog.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Tvoro"
+    },
+    {
+     "action": "add",
+     "name": "Tvorog",
+     "aliases": [
+      "tvoro"
+     ],
+     "rating": 80
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-031",
+   "kind": "merge",
+   "title": "Oszczypek counts as Oscypek",
+   "why": "Oszczypek is the same cheese as Oscypek.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Oszczypek"
+    },
+    {
+     "action": "add",
+     "name": "Oscypek",
+     "aliases": [
+      "oszczypek"
+     ],
+     "rating": 94
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-032",
+   "kind": "merge",
+   "title": "Myseost counts as Mysost",
+   "why": "Myseost is the same cheese as Mysost.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Myseost"
+    },
+    {
+     "action": "add",
+     "name": "Mysost",
+     "aliases": [
+      "myseost"
+     ],
+     "rating": 80
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-033",
+   "kind": "merge",
+   "title": "Geitost counts as Gjetost",
+   "why": "Geitost is the same cheese as Gjetost.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Geitost"
+    },
+    {
+     "action": "add",
+     "name": "Gjetost",
+     "aliases": [
+      "brunost",
+      "geitost"
+     ],
+     "rating": 82
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-034",
+   "kind": "merge",
+   "title": "Raveggiolo counts as Raviggiolo",
+   "why": "Raveggiolo is the same cheese as Raviggiolo.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Raveggiolo"
+    },
+    {
+     "action": "add",
+     "name": "Raviggiolo",
+     "aliases": [
+      "raveggiolo"
+     ],
+     "rating": 81
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-035",
+   "kind": "merge",
+   "title": "Raviggiolu counts as Raviggiolo",
+   "why": "Raviggiolu is the same cheese as Raviggiolo.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Raviggiolu"
+    },
+    {
+     "action": "add",
+     "name": "Raviggiolo",
+     "aliases": [
+      "raviggiolu"
+     ],
+     "rating": 81
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-036",
+   "kind": "merge",
+   "title": "Languiole counts as Laguiole",
+   "why": "Languiole is the same cheese as Laguiole.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Languiole"
+    },
+    {
+     "action": "add",
+     "name": "Laguiole",
+     "aliases": [
+      "languiole"
+     ],
+     "rating": 86
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-037",
+   "kind": "merge",
+   "title": "Marolles counts as Maroilles",
+   "why": "Marolles is the same cheese as Maroilles.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Marolles"
+    },
+    {
+     "action": "add",
+     "name": "Maroilles",
+     "aliases": [
+      "marolles"
+     ],
+     "rating": 80
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-038",
+   "kind": "merge",
+   "title": "Pojna enfumegada counts as Poina enfumegada",
+   "why": "Pojna enfumegada is the same cheese as Poina enfumegada.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Pojna enfumegada"
+    },
+    {
+     "action": "add",
+     "name": "Poina enfumegada",
+     "aliases": [
+      "pojna enfumegada"
+     ],
+     "rating": 81
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-039",
+   "kind": "merge",
+   "title": "Xynotyro counts as Xynotyri",
+   "why": "Xynotyro is the same cheese as Xynotyri.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Xynotyro"
+    },
+    {
+     "action": "add",
+     "name": "Xynotyri",
+     "aliases": [
+      "xynotyro"
+     ],
+     "rating": 80
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-040",
+   "kind": "merge",
+   "title": "Kvarg counts as Quark",
+   "why": "Kvarg is the same cheese as Quark.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Kvarg"
+    },
+    {
+     "action": "add",
+     "name": "Quark",
+     "aliases": [
+      "kvarg"
+     ],
+     "rating": 74
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-041",
+   "kind": "merge",
+   "title": "Kvark counts as Quark",
+   "why": "Kvark is the same cheese as Quark.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Kvark"
+    },
+    {
+     "action": "add",
+     "name": "Quark",
+     "aliases": [
+      "kvark"
+     ],
+     "rating": 74
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-042",
+   "kind": "merge",
+   "title": "Kwark counts as Quark",
+   "why": "Kwark is the same cheese as Quark.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Kwark"
+    },
+    {
+     "action": "add",
+     "name": "Quark",
+     "aliases": [
+      "kwark"
+     ],
+     "rating": 74
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-043",
+   "kind": "merge",
+   "title": "Maggot cheese counts as Casu marzu",
+   "why": "Maggot cheese is the same cheese as Casu marzu.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Maggot cheese"
+    },
+    {
+     "action": "add",
+     "name": "Casu marzu",
+     "aliases": [
+      "maggot cheese"
+     ],
+     "rating": 81
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-044",
+   "kind": "merge",
+   "title": "Formaggio coi vermi counts as Casu marzu",
+   "why": "Formaggio coi vermi is the same cheese as Casu marzu.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Formaggio coi vermi"
+    },
+    {
+     "action": "add",
+     "name": "Casu marzu",
+     "aliases": [
+      "formaggio coi vermi"
+     ],
+     "rating": 81
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-045",
+   "kind": "merge",
+   "title": "Domyaṭi counts as Domiati",
+   "why": "Domyaṭi is the same cheese as Domiati.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Domyaṭi"
+    },
+    {
+     "action": "add",
+     "name": "Domiati",
+     "aliases": [
+      "domyaṭi"
+     ],
+     "rating": 80
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-046",
+   "kind": "merge",
+   "title": "Pasteurized Process Cheese counts as Processed Cheese",
+   "why": "Pasteurized Process Cheese is the same cheese as Processed Cheese.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Pasteurized Process Cheese"
+    },
+    {
+     "action": "add",
+     "name": "Processed Cheese",
+     "aliases": [
+      "pasteurized process cheese"
+     ],
+     "rating": 40
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-047",
+   "kind": "merge",
+   "title": "Chabicou du Poitou counts as Chabichou de Pitou",
+   "why": "Chabicou du Poitou is the same cheese as Chabichou de Pitou.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of cheeses",
+     "url": "https://en.wikipedia.org/wiki/List_of_cheeses"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Chabicou du Poitou"
+    },
+    {
+     "action": "add",
+     "name": "Chabichou de Pitou",
+     "aliases": [
+      "chabicou du poitou"
+     ],
+     "rating": 81
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-048",
+   "kind": "rule",
+   "title": "Close misses never count: butter, yogurt, yoghurt, milk, cream, kefir, ghee, sour cream",
+   "why": "Other dairy, not cheese. \"Butter\" was being spell-corrected into Butirro.",
+   "check": "close misses",
+   "sources": [],
+   "edits": [],
+   "reject": [
+    "butter",
+    "yogurt",
+    "yoghurt",
+    "milk",
+    "cream",
+    "kefir",
+    "ghee",
+    "sour cream"
+   ],
+   "rule": {
+    "before": [],
+    "after": [
+     "Other dairy like butter, yogurt or kefir doesn't count."
+    ]
+   }
+  },
+  {
+   "id": "cheeses-049",
+   "kind": "rename",
+   "title": "Chabichou de Pitou becomes Chabichou du Poitou",
+   "why": "Misspelled.",
+   "check": "spelling",
+   "sources": [],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Chabichou de Pitou"
+    },
+    {
+     "action": "add",
+     "name": "Chabichou du Poitou",
+     "aliases": [
+      "chabichou de pitou"
+     ],
+     "rating": 81
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-050",
+   "kind": "alias",
+   "title": "Sulguni: also accept suluguni",
+   "why": "Common spelling.",
+   "check": "spelling",
+   "sources": [],
+   "edits": [
+    {
+     "action": "add",
+     "name": "Sulguni",
+     "aliases": [
+      "suluguni"
+     ],
+     "rating": 80
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-051",
+   "kind": "alias",
+   "title": "Leipäjuusto: also accept juustoleipä, bread cheese",
+   "why": "Common names for it.",
+   "check": "aliases",
+   "sources": [],
+   "edits": [
+    {
+     "action": "add",
+     "name": "Leipäjuusto",
+     "aliases": [
+      "juustoleipä",
+      "bread cheese"
+     ],
+     "rating": 81
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-052",
+   "kind": "alias",
+   "title": "Añejo cheese: also accept queso anejo, queso añejo",
+   "why": "How it's usually written.",
+   "check": "aliases",
+   "sources": [],
+   "edits": [
+    {
+     "action": "add",
+     "name": "Añejo cheese",
+     "aliases": [
+      "queso anejo",
+      "queso añejo"
+     ],
+     "rating": 56
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-053",
+   "kind": "alias",
+   "title": "Buffalo Mozzarella: also accept mozzarella di bufala, bufala",
+   "why": "The Italian name.",
+   "check": "aliases",
+   "sources": [],
+   "edits": [
+    {
+     "action": "add",
+     "name": "Buffalo Mozzarella",
+     "aliases": [
+      "mozzarella di bufala",
+      "bufala"
+     ],
+     "rating": 40
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "cheeses-054",
+   "kind": "add",
+   "title": "Add Boursault",
+   "why": "Missing. French triple-cream cheese.",
+   "check": "missing answer",
+   "sources": [
+    {
+     "label": "Wikipedia: Boursault",
+     "url": "https://en.wikipedia.org/wiki/Boursault"
+    }
+   ],
+   "edits": [
+    {
+     "action": "add",
+     "name": "Boursault",
+     "aliases": [],
+     "rating": 70
+    }
+   ]
+  },
+  {
+   "id": "cheeses-055",
+   "kind": "add",
+   "title": "Add Stracciatella",
+   "why": "Missing. The creamy filling of burrata, sold on its own.",
+   "check": "missing answer",
+   "sources": [
+    {
+     "label": "Wikipedia: Stracciatella",
+     "url": "https://en.wikipedia.org/wiki/Stracciatella"
+    }
+   ],
+   "edits": [
+    {
+     "action": "add",
+     "name": "Stracciatella",
+     "aliases": [],
+     "rating": 55
+    }
+   ]
+  },
+  {
+   "id": "cheeses-056",
+   "kind": "add",
+   "title": "Add Nabulsi",
+   "why": "Missing. Levantine white brined cheese.",
+   "check": "missing answer",
+   "sources": [
+    {
+     "label": "Wikipedia: Nabulsi",
+     "url": "https://en.wikipedia.org/wiki/Nabulsi"
+    }
+   ],
+   "edits": [
+    {
+     "action": "add",
+     "name": "Nabulsi",
+     "aliases": [
+      "nabulsi cheese",
+      "jibneh nabulsieh"
+     ],
+     "rating": 75
+    }
+   ]
+  },
+  {
+   "id": "cheeses-057",
+   "kind": "add",
+   "title": "Add Provel",
+   "why": "Missing. St. Louis processed cheese.",
+   "check": "missing answer",
+   "sources": [
+    {
+     "label": "Wikipedia: Provel",
+     "url": "https://en.wikipedia.org/wiki/Provel"
+    }
+   ],
+   "edits": [
+    {
+     "action": "add",
+     "name": "Provel",
+     "aliases": [],
+     "rating": 70
+    }
+   ]
+  },
+  {
+   "id": "cheeses-058",
+   "kind": "add",
+   "title": "Add Dry Jack",
+   "why": "Missing. Aged Monterey Jack.",
+   "check": "missing answer",
+   "sources": [
+    {
+     "label": "Wikipedia: Dry Jack",
+     "url": "https://en.wikipedia.org/wiki/Dry_Jack"
+    }
+   ],
+   "edits": [
+    {
+     "action": "add",
+     "name": "Dry Jack",
+     "aliases": [],
+     "rating": 70
+    }
+   ]
+  },
+  {
+   "id": "cheeses-059",
+   "kind": "tier",
+   "title": "New core of 141 answers sets the tiers; the other 1655 become deep cuts",
+   "why": "Bronze now holds what people say first (Cheddar, Mozzarella, Parmesan). The other 1800 cheeses become deep cuts: still accepted, worth Ruby plus the Deep cut bonus. Little Derby and the like leave Bronze. Platinum is Bitto, a protected Alpine cheese from Valtellina.",
+   "check": "tiers",
+   "sources": [],
+   "edits": [],
+   "retier": {
+    "core": [
+     "Cheddar",
+     "Mozzarella",
+     "Parmesan",
+     "Swiss",
+     "Brie",
+     "American",
+     "Gouda",
+     "Feta",
+     "Cream Cheese",
+     "Provolone",
+     "Blue Cheese",
+     "Monterey Jack",
+     "Camembert",
+     "Ricotta",
+     "Cottage Cheese",
+     "Colby",
+     "Pepper Jack",
+     "Goat Cheese",
+     "String Cheese",
+     "Gorgonzola",
+     "Muenster",
+     "Havarti",
+     "Pecorino",
+     "Asiago",
+     "Gruyere",
+     "Roquefort",
+     "Stilton",
+     "Manchego",
+     "Halloumi",
+     "Mascarpone",
+     "Edam",
+     "Burrata",
+     "Velveeta",
+     "Colby Jack",
+     "Paneer",
+     "Queso Fresco",
+     "Fontina",
+     "Jarlsberg",
+     "Limburger",
+     "Babybel",
+     "Boursin",
+     "Taleggio",
+     "Comte",
+     "Raclette",
+     "Wensleydale",
+     "Red Leicester",
+     "Double Gloucester",
+     "Cheshire",
+     "Grana Padano",
+     "Cotija",
+     "Oaxaca",
+     "Chihuahua cheese",
+     "Queso blanco",
+     "Port Salut",
+     "Reblochon",
+     "Neufchatel",
+     "Cheese curds",
+     "Leerdammer",
+     "Maasdam",
+     "Danish Blue",
+     "Cambozola",
+     "Caerphilly",
+     "Lancashire",
+     "Saint Agur",
+     "Mimolette",
+     "Morbier",
+     "Epoisses",
+     "Pont l Eveque",
+     "Tomme de Savoie",
+     "Beaufort",
+     "Saint-Nectaire",
+     "Cantal",
+     "Fourme d'Ambert",
+     "Bleu d'Auvergne",
+     "Brillat Savarin",
+     "Boursault",
+     "Valençay",
+     "Crottin de Chavignol",
+     "Banon",
+     "Ossau-Iraty",
+     "Scamorza",
+     "Stracchino",
+     "Robiola",
+     "Caciocavallo",
+     "Montasio",
+     "Bel Paese",
+     "Stracciatella",
+     "Castelmagno",
+     "Ricotta salata",
+     "Idiazabal",
+     "Mahon",
+     "Tetilla",
+     "Cabrales",
+     "Torta del Casar",
+     "Zamorano cheese",
+     "Graviera",
+     "Kefalotyri",
+     "Kasseri",
+     "Mizithra",
+     "Manouri",
+     "Akkawi",
+     "Nabulsi",
+     "Kashkaval",
+     "Sirene",
+     "Bryndza",
+     "Oscypek",
+     "Quark",
+     "Tilsit",
+     "Butterkäse",
+     "Appenzeller",
+     "Tête de Moine",
+     "Sbrinz",
+     "Vacherin",
+     "Gjetost",
+     "Gamalost",
+     "Nøkkelost",
+     "Västerbottensost",
+     "Leipäjuusto",
+     "Brick cheese",
+     "Provel",
+     "Teleme",
+     "Dry Jack",
+     "Shropshire Blue",
+     "Stinking Bishop",
+     "Cornish Yarg",
+     "Lincolnshire Poacher",
+     "Sage Derby",
+     "Derby",
+     "Cashel Blue",
+     "Dubliner",
+     "Gubbeen",
+     "Sulguni",
+     "Labneh",
+     "Queso Panela",
+     "Asadero cheese",
+     "Añejo cheese",
+     "Kaşar",
+     "Lor",
+     "Tulum",
+     "Buffalo Mozzarella",
+     "Fior di latte"
+    ],
+    "platinum": "Bitto"
+   }
+  }
+ ]
+}

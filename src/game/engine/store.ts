@@ -130,6 +130,10 @@ export interface Store {
   // returns the idea's text, or null if there's no such idea
   setSuggestionStatus(id: number, status: SuggestionStatus, by: string, at: number): Promise<string | null>;
   adminStats(day: number): Promise<AdminStats>;
+  // the Review tab (migration 0014)
+  listReviewDecisions(slug?: string): Promise<ReviewDecision[]>;
+  putReviewDecision(d: ReviewDecision): Promise<void>;
+  deleteReviewDecision(changeId: string): Promise<void>;
   // players per game day, new players and how many came back (migration 0013)
   growth(launchMs: number, fromDay: number, toDay: number): Promise<GrowthRow[]>;
   // average points per prompt and level across every finished attempt
@@ -160,6 +164,19 @@ export interface AnswerEdit {
   rating: number;
   actor: string;
   at: number;
+  from?: number; // first game day it applies (approved review changes wait for the next day); none = now
+  deep?: boolean; // goes in the deep tail (rating ignored)
+}
+
+// A reviewed change from the admin Review tab (migration 0014). No row = still waiting.
+export interface ReviewDecision {
+  changeId: string;
+  slug: string;
+  status: "approved" | "denied";
+  note: string | null;
+  actor: string;
+  at: number;
+  publishedAt: number | null;
 }
 
 export type SuggestionStatus = "new" | "planned" | "added" | "dismissed";

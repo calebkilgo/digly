@@ -1448,6 +1448,11 @@ input {
   gap: 14px;
 }
 
+.tier-head {
+  margin: 14px 0 6px;
+  color: #8a7fa6;
+}
+
 .finds {
   list-style: none;
   margin: 0;

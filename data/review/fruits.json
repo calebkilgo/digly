@@ -1,0 +1,302 @@
+{
+ "slug": "fruits",
+ "title": "Fruits",
+ "audited": "2026-11-19",
+ "summary": "The rule allowed botanical fruits but also said vegetables don't count, so tomato and cucumber broke one rule or the other. Several entries were duplicates, a typo or not fruit at all.",
+ "findings": [
+  {
+   "check": "Rules",
+   "result": "fixed",
+   "note": "Rule no longer contradicts itself; botanical fruits like tomato count, and that's written down."
+  },
+  {
+   "check": "Spelling",
+   "result": "fixed",
+   "note": "Mandarine renamed Mandarin."
+  },
+  {
+   "check": "Duplicates",
+   "result": "fixed",
+   "note": "Purple Mangosteen merged into Mangosteen."
+  },
+  {
+   "check": "Missing answers",
+   "result": "pass",
+   "note": "All 20 typical answers count."
+  },
+  {
+   "check": "Sourced",
+   "result": "flag",
+   "note": "Fruit names checked against Wikipedia's list of culinary fruits; a second source still to do."
+  }
+ ],
+ "tests": {
+  "accept": [
+   "apple",
+   "banana",
+   "orange",
+   "strawberry",
+   "grapes",
+   "watermelon",
+   "pineapple",
+   "mango",
+   "peach",
+   "pear",
+   "cherry",
+   "blueberries",
+   "lemon",
+   "kiwi",
+   "raspberry",
+   "tomato",
+   "avocado",
+   "coconut",
+   "mandarin",
+   "dragonfruit"
+  ],
+  "reject": [
+   "carrot",
+   "lettuce",
+   "almond",
+   "peanut",
+   "potato"
+  ]
+ },
+ "changes": [
+  {
+   "id": "fruits-001",
+   "kind": "rule",
+   "title": "One clear rule for fruit that's eaten as a vegetable",
+   "why": "Botanically, tomato, cucumber, peppers, eggplant, olive and avocado are fruits. The more trusted source (botany) wins, so they stay, and the rule now says so instead of contradicting itself.",
+   "check": "rules",
+   "sources": [
+    {
+     "label": "Wikipedia: List of culinary fruits",
+     "url": "https://en.wikipedia.org/wiki/List_of_culinary_fruits"
+    },
+    {
+     "label": "Wikipedia: Fruit",
+     "url": "https://en.wikipedia.org/wiki/Fruit"
+    }
+   ],
+   "edits": [],
+   "rule": {
+    "before": [
+     "Culinary or botanical fruits.",
+     "Nuts and vegetables don't count."
+    ],
+    "after": [
+     "Culinary or botanical fruits, so tomato and cucumber count.",
+     "Nuts, grains and plain vegetables like carrot or lettuce don't count."
+    ]
+   }
+  },
+  {
+   "id": "fruits-002",
+   "kind": "rename",
+   "title": "Mandarine becomes Mandarin",
+   "why": "Misspelled. Mandarin is the English name; mandarine still counts.",
+   "check": "spelling",
+   "sources": [
+    {
+     "label": "Wikipedia: Mandarin orange",
+     "url": "https://en.wikipedia.org/wiki/Mandarin_orange"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Mandarine"
+    },
+    {
+     "action": "add",
+     "name": "Mandarin",
+     "aliases": [
+      "mandarine",
+      "mandarin orange"
+     ],
+     "rating": 81
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "fruits-003",
+   "kind": "merge",
+   "title": "Purple Mangosteen counts as Mangosteen",
+   "why": "Same fruit.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: Mangosteen",
+     "url": "https://en.wikipedia.org/wiki/Mangosteen"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Purple Mangosteen"
+    },
+    {
+     "action": "add",
+     "name": "Mangosteen",
+     "aliases": [
+      "purple mangosteen"
+     ],
+     "rating": 64
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "fruits-004",
+   "kind": "remove",
+   "title": "Remove Nut",
+   "why": "Not a fruit for this prompt, and the rule says nuts don't count.",
+   "check": "rules",
+   "sources": [],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Nut"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "fruits-005",
+   "kind": "alias",
+   "title": "Raisin: also accept raisins",
+   "why": "Kept: a dried grape is a fruit.",
+   "check": "rules",
+   "sources": [],
+   "edits": [
+    {
+     "action": "add",
+     "name": "Raisin",
+     "aliases": [
+      "raisins"
+     ],
+     "rating": 40
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "fruits-006",
+   "kind": "rule",
+   "title": "Close misses never count: potato",
+   "why": "The spelling fixer was turning \"potato\" into pitaya, so it counted as Dragon Fruit.",
+   "check": "close misses",
+   "sources": [],
+   "edits": [],
+   "reject": [
+    "potato"
+   ]
+  },
+  {
+   "id": "fruits-007",
+   "kind": "tier",
+   "title": "New core of 91 answers sets the tiers; the other 10 become deep cuts",
+   "why": "Bronze is what nearly everyone says first; the rare tropical fruits become deep cuts. Platinum is cupuaçu, a real Amazonian fruit that's easy to check.",
+   "check": "tiers",
+   "sources": [],
+   "edits": [],
+   "retier": {
+    "core": [
+     "Apple",
+     "Banana",
+     "Orange",
+     "Strawberry",
+     "Grape",
+     "Watermelon",
+     "Pineapple",
+     "Mango",
+     "Peach",
+     "Pear",
+     "Cherry",
+     "Blueberry",
+     "Lemon",
+     "Kiwi",
+     "Raspberry",
+     "Lime",
+     "Plum",
+     "Coconut",
+     "Blackberry",
+     "Cantaloupe",
+     "Grapefruit",
+     "Papaya",
+     "Pomegranate",
+     "Apricot",
+     "Avocado",
+     "Tangerine",
+     "Honeydew",
+     "Nectarine",
+     "Cranberry",
+     "Fig",
+     "Clementine",
+     "Tomato",
+     "Dragon Fruit",
+     "Passion Fruit",
+     "Lychee",
+     "Guava",
+     "Date",
+     "Mandarin",
+     "Jackfruit",
+     "Blood Orange",
+     "Persimmon",
+     "Starfruit",
+     "Durian",
+     "Kumquat",
+     "Plantain",
+     "Mulberry",
+     "Currant",
+     "Olive",
+     "Acai",
+     "Rambutan",
+     "Gooseberry",
+     "Mangosteen",
+     "Elderberry",
+     "Pomelo",
+     "Goji Berry",
+     "Quince",
+     "Cucumber",
+     "Bell Pepper",
+     "Satsuma",
+     "Raisin",
+     "Boysenberry",
+     "Huckleberry",
+     "Tamarind",
+     "Prickly Pear",
+     "Yuzu",
+     "Damson",
+     "Eggplant",
+     "Chili Pepper",
+     "Loquat",
+     "Soursop",
+     "Breadfruit",
+     "Longan",
+     "Lingonberry",
+     "Pawpaw",
+     "Bilberry",
+     "Cherimoya",
+     "Jujube",
+     "Calamansi",
+     "Feijoa",
+     "Ackee",
+     "Physalis",
+     "Ugli Fruit",
+     "Buddhas Hand",
+     "Sapodilla",
+     "Marionberry",
+     "Miracle Fruit",
+     "Cloudberry",
+     "Finger Lime",
+     "Kiwano",
+     "Canary Melon",
+     "Tamarillo"
+    ],
+    "platinum": "Cupuacu"
+   }
+  }
+ ]
+}

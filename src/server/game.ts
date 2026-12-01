@@ -7,6 +7,7 @@ import { MemoryStore } from "@/game/engine/memoryStore";
 import { GameError } from "@/game/service/types";
 import { SupabaseStore } from "./supabaseStore";
 import { newToken, tokenHash } from "./auth";
+import { installPreview } from "./review";
 
 export type Backend = "supabase" | "memory";
 
@@ -34,6 +35,7 @@ export function getEngine() {
       engine = new DigEngine(new MemoryStore(undefined, devAdmins));
       backend = "memory";
     }
+    installPreview(engine);
     g.__digly = { engine, backend };
   }
   return g.__digly;

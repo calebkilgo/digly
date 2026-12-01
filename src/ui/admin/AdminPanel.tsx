@@ -12,7 +12,7 @@ const s = new Proxy({} as Record<string, string>, { get: (_, k) => `adm-${String
 // seconds and right after any change.
 
 type Status = "new" | "planned" | "added" | "dismissed";
-type Tab = "overview" | "growth" | "answers" | "ideas" | "team";
+type Tab = "overview" | "growth" | "review" | "answers" | "ideas" | "team";
 
 interface Idea {
   id: number;
@@ -82,6 +82,7 @@ const REFRESH_MS = 60_000;
 const TABS: { id: Tab; label: string }[] = [
   { id: "overview", label: "Overview" },
   { id: "growth", label: "Growth" },
+  { id: "review", label: "Review" },
   { id: "answers", label: "Answers" },
   { id: "ideas", label: "Ideas" },
   { id: "team", label: "Team" },
@@ -99,6 +100,10 @@ const ACTIONS: Record<string, string> = {
   answer_add: "saved answer",
   answer_remove: "removed answer",
   answer_undo: "undid the change to",
+  review_approved: "approved review change",
+  review_denied: "denied review change",
+  review_pending: "reset review change",
+  review_publish: "published review changes for",
 };
 
 async function api<T>(path: string, body?: unknown): Promise<T> {
@@ -233,6 +238,7 @@ export function AdminPanel({ me }: { me: string }) {
       <main className={s.wrap}>
         {tab === "overview" && <OverviewTab overview={overview} live={live} log={log} onMore={() => go("team")} />}
         {tab === "growth" && <GrowthTab />}
+        {tab === "review" && <ReviewTab />}
         {tab === "answers" && <AnswersTab cats={cats} synced={synced} onChange={refresh} />}
         {tab === "ideas" && <Ideas ideas={ideas} onChange={refresh} />}
         {tab === "team" && (
@@ -865,6 +871,447 @@ function GrowthTab() {
           <p className={s.dim}>A player&apos;s strongest topic is the one where they beat the average score by the most, counting topics with 3 or more plays.</p>
         </section>
       </div>
+    </>
+  );
+}
+
+// ---- review ----------------------------------------------------------------
+
+type ChangeStatus = "pending" | "approved" | "denied" | "published";
+interface ReviewChangeRow {
+  id: string;
+  kind: string;
+  title: string;
+  why: string;
+  check: string;
+  sources: { label: string; url: string }[];
+  safe?: boolean;
+  edits: { action: "add" | "remove"; name: string; aliases?: string[]; rating?: number; replaces?: string; deep?: boolean }[];
+  rule?: { before: string[]; after: string[] };
+  reject?: string[];
+  status: ChangeStatus;
+  note: string | null;
+  by: string | null;
+}
+interface Ladder {
+  total: number;
+  count: Record<string, number>;
+  platinum: string;
+  easiest: string[];
+}
+interface ReviewSetView {
+  slug: string;
+  title: string;
+  level: number | null;
+  audited: string;
+  summary: string;
+  findings: { check: string; result: "pass" | "fixed" | "flag"; note: string }[];
+  tests: { accept: string[]; reject: string[] };
+  changes: ReviewChangeRow[];
+  before: Ladder;
+  after: Ladder | null;
+  afterError: string | null;
+}
+interface ReviewOverviewRow {
+  slug: string;
+  title: string;
+  audited: string;
+  level: number | null;
+  total: number;
+  pending: number;
+  approved: number;
+  denied: number;
+  published: number;
+}
+type Hit = { name: string; tier: string; deep: boolean; points: number; how: string } | null;
+
+const KIND_NAMES: Record<string, string> = {
+  add: "Add",
+  remove: "Remove",
+  rename: "Rename",
+  merge: "Merge",
+  alias: "Spellings",
+  tier: "Tier",
+  deep: "Deep tail",
+  rule: "Rule",
+};
+const LADDER_KEYS = ["copper", "gold", "diamond", "ruby", "deep", "platinum"] as const;
+const LADDER_NAMES: Record<string, string> = { ...TIER_NAMES, deep: "Deep cut" };
+
+function hitText(h: Hit) {
+  if (!h) return "doesn't count";
+  return `${h.name} · ${h.deep ? "Deep cut" : TIER_NAMES[h.tier] ?? h.tier} · ${h.points}`;
+}
+
+function editText(e: ReviewChangeRow["edits"][number]) {
+  if (e.action === "remove") return `remove ${e.name}`;
+  const parts = [`${e.replaces ? "replace with" : "add"} ${e.name}`];
+  if (e.aliases?.length) parts.push(`spellings: ${e.aliases.join(", ")}`);
+  parts.push(e.deep ? "deep tail" : `rating ${e.rating ?? 75}`);
+  return parts.join(" · ");
+}
+
+function ReviewTab() {
+  const [sets, setSets] = useState<ReviewOverviewRow[] | null>(null);
+  const [slug, setSlug] = useState("");
+  const [set, setSet] = useState<ReviewSetView | null>(null);
+  const [err, setErr] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [show, setShow] = useState<ChangeStatus | "all">("pending");
+  const [notes, setNotes] = useState<Record<string, string>>({});
+  const [msg, setMsg] = useState("");
+  const [tryText, setTryText] = useState("");
+  const [tried, setTried] = useState<{ text: string; now: Hit; next: Hit }[] | null>(null);
+
+  const loadSets = useCallback(async () => {
+    try {
+      setSets((await api<{ sets: ReviewOverviewRow[] }>("/api/admin/review")).sets);
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : "Couldn't load.");
+    }
+  }, []);
+  useEffect(() => {
+    void loadSets();
+  }, [loadSets]);
+
+  useEffect(() => {
+    if (!slug) return;
+    let live = true;
+    setSet(null);
+    setTried(null);
+    setMsg("");
+    setErr("");
+    api<ReviewSetView>(`/api/admin/review?slug=${encodeURIComponent(slug)}`).then(
+      (v) => {
+        if (!live) return;
+        setSet(v);
+        setTryText([...v.tests.accept, ...v.tests.reject].join("\n"));
+      },
+      (e) => live && setErr(e instanceof Error ? e.message : "Couldn't load."),
+    );
+    return () => {
+      live = false;
+    };
+  }, [slug]);
+
+  const decideIds = async (ids: string[], status: "approved" | "denied" | "pending") => {
+    if (!set || !ids.length) return;
+    setBusy(true);
+    setErr("");
+    try {
+      const note = ids.length === 1 ? notes[ids[0]] : undefined;
+      setSet(await api<ReviewSetView>("/api/admin/review", { action: "decide", slug: set.slug, ids, status, note }));
+      setTried(null);
+      void loadSets();
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : "Couldn't save.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const runTry = async () => {
+    if (!set) return;
+    const texts = tryText
+      .split("\n")
+      .map((t) => t.trim())
+      .filter(Boolean);
+    if (!texts.length) return;
+    setBusy(true);
+    try {
+      setTried((await api<{ results: { text: string; now: Hit; next: Hit }[] }>("/api/admin/review", { action: "try", slug: set.slug, texts })).results);
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : "Couldn't check.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const doPublish = async () => {
+    if (!set) return;
+    const n = set.changes.filter((c) => c.status === "approved").length;
+    if (!window.confirm(`Publish ${n} approved change${n === 1 ? "" : "s"} for ${set.title}? They start on the next game day; today's list doesn't change.`)) return;
+    setBusy(true);
+    setErr("");
+    try {
+      const r = await api<{ published: string[]; skipped: { id: string; why: string }[]; from: number; set: ReviewSetView }>("/api/admin/review", { action: "publish", slug: set.slug });
+      setSet(r.set);
+      setMsg(
+        `${r.published.length} published, starting day #${r.from}.` +
+          (r.skipped.length ? ` Not published: ${r.skipped.map((x) => `${x.id} (${x.why})`).join("; ")}` : ""),
+      );
+      void loadSets();
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : "Couldn't publish.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const count = (st: ChangeStatus) => set?.changes.filter((c) => c.status === st).length ?? 0;
+  const shown = (set?.changes ?? []).filter((c) => show === "all" || c.status === show);
+  const safePending = (set?.changes ?? []).filter((c) => c.safe && c.status === "pending").map((c) => c.id);
+
+  return (
+    <>
+      <section className={s.panel}>
+        <div className={s.pickRow}>
+          <div className={s.field}>
+            <label className={s.label} htmlFor="adm-review">
+              Prompt
+            </label>
+            <select id="adm-review" className={s.input} value={slug} onChange={(e) => setSlug(e.target.value)}>
+              <option value="">Choose a prompt to review</option>
+              {(sets ?? []).map((r) => (
+                <option key={r.slug} value={r.slug}>
+                  {r.level ? `L${r.level} · ` : ""}
+                  {r.title} · {r.pending} waiting
+                  {r.approved ? ` · ${r.approved} approved` : ""}
+                </option>
+              ))}
+            </select>
+          </div>
+          {set && (
+            <div className={s.cells}>
+              <div className={s.cell}>
+                <div className={s.label}>Waiting</div>
+                <div className={s.num}>{count("pending")}</div>
+              </div>
+              <div className={s.cell}>
+                <div className={s.label}>Approved</div>
+                <div className={s.num}>{count("approved")}</div>
+              </div>
+              <div className={s.cell}>
+                <div className={s.label}>Denied</div>
+                <div className={s.num}>{count("denied")}</div>
+              </div>
+              <div className={s.cell}>
+                <div className={s.label}>Published</div>
+                <div className={s.num}>{count("published")}</div>
+              </div>
+            </div>
+          )}
+        </div>
+        {sets && sets.length === 0 && <p className={s.hint}>No audited prompts yet.</p>}
+      </section>
+
+      {err && <div className={s.error}>{err}</div>}
+      {msg && <div className={s.notice}>{msg}</div>}
+      {slug && !set && !err && <div className={s.empty}>Loading…</div>}
+
+      {set && (
+        <>
+          <section className={s.panel}>
+            <div className={s.head}>
+              <h2>{set.title}</h2>
+              <div className={s.reviewActions}>
+                <a className={s.btn} href={`/?preview=${encodeURIComponent(set.slug)}`} target="_blank" rel="noreferrer">
+                  Play preview
+                </a>
+                <button className={`${s.btn} ${s.primary}`} disabled={busy || !count("approved")} onClick={() => void doPublish()}>
+                  Publish {count("approved")} approved
+                </button>
+              </div>
+            </div>
+            <p className={s.dim} style={{ marginTop: 0 }}>
+              Audited {set.audited}. {set.summary}
+            </p>
+            <p className={s.hint}>
+              The preview and Try it use every change that isn&apos;t denied. Published changes start on the next game day, so the day being played never
+              changes. Rule changes ship with the next update.
+            </p>
+            {set.findings.length > 0 && (
+              <table className={s.table}>
+                <thead>
+                  <tr>
+                    <th>Check</th>
+                    <th>Result</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {set.findings.map((f, i) => (
+                    <tr key={i}>
+                      <td>{f.check}</td>
+                      <td className={f.result === "flag" ? "" : s.dim} style={f.result === "flag" ? { color: "var(--bad)" } : undefined}>{f.result === "pass" ? "Pass" : f.result === "fixed" ? "Fixed below" : "Needs a look"}</td>
+                      <td>{f.note}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </section>
+
+          <div className={s.split}>
+            <section className={s.panel}>
+              <div className={s.head}>
+                <h2>Try it</h2>
+                <button className={s.textBtn} disabled={busy} onClick={() => void runTry()}>
+                  {busy ? "Checking…" : "Check"}
+                </button>
+              </div>
+              <textarea
+                className={s.input}
+                style={{ width: "100%", minHeight: 120, fontFamily: "inherit" }}
+                value={tryText}
+                onChange={(e) => setTryText(e.target.value)}
+                aria-label="Answers to try, one per line"
+              />
+              <p className={s.hint}>One answer per line. Starts with what 20 typical players would type, then the near misses that shouldn&apos;t count.</p>
+              {tried && (
+                <table className={s.table}>
+                  <thead>
+                    <tr>
+                      <th>Typed</th>
+                      <th>Today</th>
+                      <th>With the changes</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {tried.map((t, i) => {
+                      const same = hitText(t.now) === hitText(t.next);
+                      return (
+                        <tr key={i}>
+                          <td>{t.text}</td>
+                          <td className={t.now ? "" : s.dim}>{hitText(t.now)}</td>
+                          <td className={same ? s.dim : ""} style={same ? undefined : { fontWeight: 700 }}>
+                            {hitText(t.next)}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              )}
+            </section>
+            <section className={s.panel}>
+              <div className={s.head}>
+                <h2>Tiers</h2>
+              </div>
+              {set.afterError && <div className={s.error}>The changes don&apos;t fit together: {set.afterError}</div>}
+              <table className={s.table}>
+                <thead>
+                  <tr>
+                    <th>Tier</th>
+                    <th className={s.r}>Today</th>
+                    <th className={s.r}>With the changes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {LADDER_KEYS.map((k) => (
+                    <tr key={k}>
+                      <td>{LADDER_NAMES[k] ?? k}</td>
+                      <td className={s.r}>{fmt(set.before.count[k] ?? 0)}</td>
+                      <td className={s.r}>{set.after ? fmt(set.after.count[k] ?? 0) : "—"}</td>
+                    </tr>
+                  ))}
+                  <tr>
+                    <td>Total</td>
+                    <td className={s.r}>{fmt(set.before.total)}</td>
+                    <td className={s.r}>{set.after ? fmt(set.after.total) : "—"}</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p className={s.hint}>
+                Platinum today: {set.before.platinum || "—"}. With the changes: {set.after?.platinum || "—"}.
+              </p>
+              <p className={s.hint}>Easiest today: {set.before.easiest.join(", ")}</p>
+              {set.after && <p className={s.hint}>Easiest with the changes: {set.after.easiest.join(", ")}</p>}
+            </section>
+          </div>
+
+          <section className={s.panel}>
+            <div className={s.toolbar}>
+              <div className={s.seg}>
+                {(["pending", "approved", "denied", "published", "all"] as const).map((st) => (
+                  <button key={st} className={show === st ? s.segOn : ""} onClick={() => setShow(st)}>
+                    {st === "pending" ? "Waiting" : st[0].toUpperCase() + st.slice(1)} {st === "all" ? set.changes.length : count(st)}
+                  </button>
+                ))}
+              </div>
+              {safePending.length > 0 && (
+                <button className={s.btn} disabled={busy} onClick={() => void decideIds(safePending, "approved")}>
+                  Approve {safePending.length} safe fixes
+                </button>
+              )}
+            </div>
+            {shown.length === 0 && <div className={s.empty}>Nothing here.</div>}
+            <ul className={s.rows}>
+              {shown.map((c) => (
+                <li key={c.id} className={s.rowItem} style={{ flexDirection: "column", alignItems: "stretch", gap: 6 }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
+                    <span>
+                      <b>{c.title}</b>
+                      <span className={s.tag}>{KIND_NAMES[c.kind] ?? c.kind}</span>
+                      {c.safe && <span className={s.tag}>safe</span>}
+                    </span>
+                    <span className={s.status}>
+                      {c.status === "pending" ? "waiting" : c.status}
+                      {c.by && c.status !== "pending" ? ` · ${c.by}` : ""}
+                    </span>
+                  </div>
+                  <div className={s.dim}>
+                    {c.why} <span className={s.hint}>({c.check})</span>
+                  </div>
+                  {c.edits.length > 0 && (
+                    <div className={s.hint}>
+                      {c.edits.slice(0, 40).map(editText).join("; ")}
+                      {c.edits.length > 40 ? `; and ${c.edits.length - 40} more` : ""}
+                    </div>
+                  )}
+                  {c.reject && c.reject.length > 0 && <div className={s.hint}>Never counts: {c.reject.join(", ")}</div>}
+                  {c.rule && (
+                    <div className={s.hint}>
+                      Rule {c.rule.before.length ? `"${c.rule.before.join(" ")}" ` : ""}→ &quot;{c.rule.after.join(" ")}&quot;
+                    </div>
+                  )}
+                  {c.sources.length > 0 && (
+                    <div className={s.hint}>
+                      Sources:{" "}
+                      {c.sources.map((src, i) => (
+                        <span key={i}>
+                          {i > 0 && ", "}
+                          <a href={src.url} target="_blank" rel="noreferrer">
+                            {src.label}
+                          </a>
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                  {c.note && <div className={s.hint}>Note: {c.note}</div>}
+                  {c.status !== "published" && (
+                    <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
+                      <input
+                        className={s.input}
+                        style={{ flex: "1 1 200px" }}
+                        placeholder="Note (optional)"
+                        value={notes[c.id] ?? ""}
+                        onChange={(e) => setNotes({ ...notes, [c.id]: e.target.value })}
+                        aria-label={`Note for ${c.title}`}
+                      />
+                      {c.status !== "approved" && (
+                        <button className={`${s.btn} ${s.primary}`} disabled={busy} onClick={() => void decideIds([c.id], "approved")}>
+                          Approve
+                        </button>
+                      )}
+                      {c.status !== "denied" && (
+                        <button className={s.btn} disabled={busy} onClick={() => void decideIds([c.id], "denied")}>
+                          Deny
+                        </button>
+                      )}
+                      {c.status !== "pending" && (
+                        <button className={s.textBtn} disabled={busy} onClick={() => void decideIds([c.id], "pending")}>
+                          Reset
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        </>
+      )}
     </>
   );
 }

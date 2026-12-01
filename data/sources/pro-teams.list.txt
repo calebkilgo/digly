@@ -53,7 +53,7 @@ Falcons | Atlanta Falcons
 Buccaneers | Tampa Bay Buccaneers, Bucs
 Jaguars | Jacksonville Jaguars, Jags
 Panthers | Carolina Panthers, Florida Panthers
-Commanders | Washington Commanders, Washington Football Team
+Commanders | Washington Commanders, Washington Football Team, Redskins, Washington Redskins
 Astros | Houston Astros
 Braves | Atlanta Braves, Milwaukee Braves, Boston Braves, Buffalo Braves
 Phillies | Philadelphia Phillies
@@ -72,9 +72,9 @@ Marlins | Miami Marlins, Florida Marlins
 Rays | Tampa Bay Rays, Tampa Bay Devil Rays, Devil Rays
 Blue Jays | Toronto Blue Jays, Jays
 Nationals | Washington Nationals, Nats, Syracuse Nationals
-Angels | Los Angeles Angels, LA Angels, Anaheim Angels, California Angels
+Angels | Los Angeles Angels, LA Angels, Anaheim Angels, California Angels, Los Angeles Angels of Anaheim
 Diamondbacks | Arizona Diamondbacks, D-backs, Dbacks
-Guardians | Cleveland Guardians
+Guardians | Cleveland Guardians, Indians, Cleveland Indians
 Athletics | A's, Oakland Athletics, Oakland A's, Philadelphia Athletics, Kansas City Athletics, Sacramento Athletics, Las Vegas Athletics
 Mavericks | Dallas Mavericks, Mavs
 Suns | Phoenix Suns

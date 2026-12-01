@@ -141,7 +141,7 @@ export interface ChallengeService {
   start(day: number, level: LevelNo, mode: AttemptMode, opts?: { slug?: string; vault?: number }): Promise<AttemptStart>;
   submit(attemptId: string, text: string): Promise<SubmitResult>;
   finish(attemptId: string): Promise<AttemptResult>;
-  allAnswers(attemptId: string): Promise<FullAnswer[]>; // every answer for a finished level, rarest first
+  allAnswers(attemptId: string): Promise<FullAnswer[]>; // every answer for a finished level, Bronze up to Platinum, then deep cuts A to Z
   board(day: number): Promise<Board>;
   history(): Promise<PlayerHistory>;
   topics(): Promise<PlayerTopic[]>; // best topics, strongest first

@@ -49,7 +49,7 @@ function Row({ a, cls }: { a: RevealedAnswer; cls?: string }) {
 
 function LevelAnswers({ result }: { result: AttemptResult }) {
   const rarest = result.rarest ?? [];
-  const mine = [...result.accepted].sort((a, b) => b.rarity - a.rarity);
+  const mine = [...result.accepted].sort((a, b) => Number(tierOf(b).key === "platinum") - Number(tierOf(a).key === "platinum") || (b.z ?? b.rarity) - (a.z ?? a.rarity));
   return (
     <>
       <div>
@@ -82,7 +82,7 @@ function LevelAnswers({ result }: { result: AttemptResult }) {
   );
 }
 
-// Every answer in a level's list, rarest first, loaded when asked for.
+// Every answer in a level's list, Bronze up to Platinum then the deep cuts, loaded when asked for.
 function AllAnswers({ attemptId, load }: { attemptId: string; load: (id: string) => Promise<FullAnswer[]> }) {
   const [list, setList] = useState<FullAnswer[] | null>(null);
   const [err, setErr] = useState("");
@@ -103,17 +103,31 @@ function AllAnswers({ attemptId, load }: { attemptId: string; load: (id: string)
   if (!list) return <p className="fine">Loading every answer…</p>;
   const needle = q.trim().toLowerCase();
   const shown = needle ? list.filter((a) => a.name.toLowerCase().includes(needle)) : list;
+  // the server sends them in order; split into one section per tier
+  const groups: { title: string; items: FullAnswer[] }[] = [];
+  for (const a of shown) {
+    const title = a.deep ? "Deep cuts" : tierOf(a).label;
+    if (groups[groups.length - 1]?.title !== title) groups.push({ title, items: [] });
+    groups[groups.length - 1].items.push(a);
+  }
   return (
     <div>
       <h3>
         All {list.length} answers · you found {list.filter((a) => a.found).length}
       </h3>
       <input className="all-search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search the list" aria-label="Search the answers" />
-      <ul className="finds">
-        {shown.map((a) => (
-          <Row key={a.name} a={a} cls={a.found ? "yours" : "locked"} />
-        ))}
-      </ul>
+      {groups.map((g) => (
+        <div key={g.title}>
+          <p className="label tier-head">
+            {g.title} · {g.items.length}
+          </p>
+          <ul className="finds">
+            {g.items.map((a) => (
+              <Row key={a.name} a={a} cls={a.found ? "yours" : "locked"} />
+            ))}
+          </ul>
+        </div>
+      ))}
     </div>
   );
 }

@@ -1,0 +1,510 @@
+{
+ "slug": "instruments",
+ "title": "Musical instruments",
+ "audited": "2026-11-19",
+ "summary": "A typo and a singular/plural pair were counted as separate answers, one brand name broke the rules, piano types were separate answers, and a few everyday instruments were missing.",
+ "findings": [
+  {
+   "check": "Spelling",
+   "result": "fixed",
+   "note": "Saxaphone and Mellotran fixed; Saxaphone was scoring as a second saxophone."
+  },
+  {
+   "check": "Duplicates",
+   "result": "fixed",
+   "note": "Bagpipe/Bagpipes and piano types merged."
+  },
+  {
+   "check": "Rules",
+   "result": "fixed",
+   "note": "Dobro (a brand) becomes resonator guitar; air horn removed."
+  },
+  {
+   "check": "Missing answers",
+   "result": "fixed",
+   "note": "Bells, tubular bells, harmonium, steel guitar and electric piano added."
+  },
+  {
+   "check": "Sourced",
+   "result": "flag",
+   "note": "Checked against Wikipedia's list of musical instruments; a second source still to do."
+  }
+ ],
+ "tests": {
+  "accept": [
+   "piano",
+   "guitar",
+   "drums",
+   "violin",
+   "flute",
+   "trumpet",
+   "saxophone",
+   "bass",
+   "cello",
+   "clarinet",
+   "harp",
+   "trombone",
+   "ukulele",
+   "harmonica",
+   "tuba",
+   "xylophone",
+   "keyboard",
+   "banjo",
+   "bells",
+   "synthesizer"
+  ],
+  "reject": [
+   "brass",
+   "strings",
+   "percussion",
+   "woodwind",
+   "fender"
+  ]
+ },
+ "changes": [
+  {
+   "id": "instruments-001",
+   "kind": "merge",
+   "title": "Saxaphone counts as Saxophone",
+   "why": "Misspelling of saxophone counted as a separate answer.",
+   "check": "spelling",
+   "sources": [
+    {
+     "label": "Wikipedia: Saxophone",
+     "url": "https://en.wikipedia.org/wiki/Saxophone"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Saxaphone"
+    },
+    {
+     "action": "add",
+     "name": "Saxophone",
+     "aliases": [
+      "sax",
+      "saxaphone"
+     ],
+     "rating": 5
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "instruments-002",
+   "kind": "merge",
+   "title": "Bagpipe counts as Bagpipes",
+   "why": "Same instrument, singular and plural.",
+   "check": "duplicate",
+   "sources": [],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Bagpipe"
+    },
+    {
+     "action": "add",
+     "name": "Bagpipes",
+     "aliases": [],
+     "rating": 28
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "instruments-003",
+   "kind": "merge",
+   "title": "Grand Piano counts as Piano",
+   "why": "A grand piano is a piano; it shouldn't score twice.",
+   "check": "duplicate",
+   "sources": [],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Grand Piano"
+    },
+    {
+     "action": "add",
+     "name": "Piano",
+     "aliases": [
+      "pianoforte",
+      "grand piano"
+     ],
+     "rating": 1
+    }
+   ]
+  },
+  {
+   "id": "instruments-004",
+   "kind": "merge",
+   "title": "Baby Grand Piano counts as Piano",
+   "why": "A baby grand is a piano; it shouldn't score twice.",
+   "check": "duplicate",
+   "sources": [],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Baby Grand Piano"
+    },
+    {
+     "action": "add",
+     "name": "Piano",
+     "aliases": [
+      "pianoforte",
+      "baby grand piano"
+     ],
+     "rating": 1
+    }
+   ]
+  },
+  {
+   "id": "instruments-005",
+   "kind": "rename",
+   "title": "Mellotran becomes Mellotron",
+   "why": "Misspelled.",
+   "check": "spelling",
+   "sources": [
+    {
+     "label": "Wikipedia: Mellotron",
+     "url": "https://en.wikipedia.org/wiki/Mellotron"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Mellotran"
+    },
+    {
+     "action": "add",
+     "name": "Mellotron",
+     "aliases": [
+      "mellotran"
+     ],
+     "rating": 95
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "instruments-006",
+   "kind": "rename",
+   "title": "Dobro becomes Resonator Guitar",
+   "why": "Dobro is a brand, and the rule says brands don't count. The instrument is the resonator guitar; dobro still counts.",
+   "check": "rules",
+   "sources": [
+    {
+     "label": "Wikipedia: Resonator guitar",
+     "url": "https://en.wikipedia.org/wiki/Resonator_guitar"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Dobro"
+    },
+    {
+     "action": "add",
+     "name": "Resonator Guitar",
+     "aliases": [
+      "dobro"
+     ],
+     "rating": 67
+    }
+   ]
+  },
+  {
+   "id": "instruments-007",
+   "kind": "rename",
+   "title": "Kick Drum becomes Bass Drum",
+   "why": "The instrument is the bass drum; kick drum still counts.",
+   "check": "name",
+   "sources": [
+    {
+     "label": "Wikipedia: Bass drum",
+     "url": "https://en.wikipedia.org/wiki/Bass_drum"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Kick Drum"
+    },
+    {
+     "action": "add",
+     "name": "Bass Drum",
+     "aliases": [
+      "kick drum"
+     ],
+     "rating": 40
+    }
+   ]
+  },
+  {
+   "id": "instruments-008",
+   "kind": "rule",
+   "title": "Close misses never count: brass, strings, percussion, woodwind, woodwinds",
+   "why": "The rule already says families don't count, but \"brass\" was being read as bass and counted as Bass Guitar.",
+   "check": "close misses",
+   "sources": [],
+   "edits": [],
+   "reject": [
+    "brass",
+    "strings",
+    "percussion",
+    "woodwind",
+    "woodwinds"
+   ]
+  },
+  {
+   "id": "instruments-009",
+   "kind": "remove",
+   "title": "Remove Air Horn",
+   "why": "A signalling device, not a musical instrument.",
+   "check": "category",
+   "sources": [],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Air Horn"
+    }
+   ]
+  },
+  {
+   "id": "instruments-010",
+   "kind": "add",
+   "title": "Add Bells",
+   "why": "Players type it; handbells and church bells are instruments.",
+   "check": "missing answer",
+   "sources": [
+    {
+     "label": "Wikipedia: Handbell",
+     "url": "https://en.wikipedia.org/wiki/Handbell"
+    }
+   ],
+   "edits": [
+    {
+     "action": "add",
+     "name": "Bells",
+     "aliases": [
+      "bell",
+      "handbells",
+      "handbell"
+     ],
+     "rating": 30
+    }
+   ]
+  },
+  {
+   "id": "instruments-011",
+   "kind": "add",
+   "title": "Add Tubular Bells",
+   "why": "A standard orchestral instrument that was missing.",
+   "check": "missing answer",
+   "sources": [
+    {
+     "label": "Wikipedia: Tubular bells",
+     "url": "https://en.wikipedia.org/wiki/Tubular_bells"
+    }
+   ],
+   "edits": [
+    {
+     "action": "add",
+     "name": "Tubular Bells",
+     "aliases": [
+      "chimes"
+     ],
+     "rating": 60
+    }
+   ]
+  },
+  {
+   "id": "instruments-012",
+   "kind": "add",
+   "title": "Add Harmonium",
+   "why": "A common instrument that was missing.",
+   "check": "missing answer",
+   "sources": [
+    {
+     "label": "Wikipedia: Harmonium",
+     "url": "https://en.wikipedia.org/wiki/Harmonium"
+    }
+   ],
+   "edits": [
+    {
+     "action": "add",
+     "name": "Harmonium",
+     "aliases": [
+      "pump organ",
+      "reed organ"
+     ],
+     "rating": 62
+    }
+   ]
+  },
+  {
+   "id": "instruments-013",
+   "kind": "add",
+   "title": "Add Steel Guitar",
+   "why": "A common instrument that was missing.",
+   "check": "missing answer",
+   "sources": [
+    {
+     "label": "Wikipedia: Steel guitar",
+     "url": "https://en.wikipedia.org/wiki/Steel_guitar"
+    }
+   ],
+   "edits": [
+    {
+     "action": "add",
+     "name": "Steel Guitar",
+     "aliases": [
+      "pedal steel",
+      "pedal steel guitar",
+      "lap steel"
+     ],
+     "rating": 64
+    }
+   ]
+  },
+  {
+   "id": "instruments-014",
+   "kind": "add",
+   "title": "Add Electric Piano",
+   "why": "Players type it.",
+   "check": "missing answer",
+   "sources": [
+    {
+     "label": "Wikipedia: Electric piano",
+     "url": "https://en.wikipedia.org/wiki/Electric_piano"
+    }
+   ],
+   "edits": [
+    {
+     "action": "add",
+     "name": "Electric Piano",
+     "aliases": [
+      "rhodes",
+      "keytar"
+     ],
+     "rating": 55
+    }
+   ]
+  },
+  {
+   "id": "instruments-015",
+   "kind": "tier",
+   "title": "New core of 101 answers sets the tiers; the other 5 become deep cuts",
+   "why": "Bronze stays the instruments everyone knows. Platinum stays the crwth, a Welsh bowed lyre that's real and checkable.",
+   "check": "tiers",
+   "sources": [],
+   "edits": [],
+   "retier": {
+    "core": [
+     "Piano",
+     "Guitar",
+     "Drums",
+     "Violin",
+     "Flute",
+     "Trumpet",
+     "Saxophone",
+     "Bass Guitar",
+     "Cello",
+     "Electric Guitar",
+     "Clarinet",
+     "Harp",
+     "Trombone",
+     "Ukulele",
+     "Harmonica",
+     "Tuba",
+     "Xylophone",
+     "Keyboard",
+     "Banjo",
+     "Accordion",
+     "Tambourine",
+     "French Horn",
+     "Viola",
+     "Oboe",
+     "Triangle",
+     "Double Bass",
+     "Organ",
+     "Bagpipes",
+     "Maracas",
+     "Recorder",
+     "Cymbal",
+     "Bongos",
+     "Bassoon",
+     "Mandolin",
+     "Harpsichord",
+     "Glockenspiel",
+     "Piccolo",
+     "Kazoo",
+     "Cowbell",
+     "Marimba",
+     "Sitar",
+     "Bugle",
+     "Didgeridoo",
+     "Snare Drum",
+     "Steel Drum",
+     "Timpani",
+     "Conga",
+     "Vibraphone",
+     "Lute",
+     "Castanets",
+     "Djembe",
+     "Euphonium",
+     "Cornet",
+     "Pan Flute",
+     "Ocarina",
+     "Lyre",
+     "Gong",
+     "Tabla",
+     "Theremin",
+     "Melodica",
+     "Kalimba",
+     "Flugelhorn",
+     "Celesta",
+     "Dulcimer",
+     "Zither",
+     "Shamisen",
+     "Koto",
+     "Erhu",
+     "Bodhran",
+     "Balalaika",
+     "Tin Whistle",
+     "Sousaphone",
+     "English Horn",
+     "Hurdy Gurdy",
+     "Guiro",
+     "Contrabassoon",
+     "Oud",
+     "Cajon",
+     "Clavichord",
+     "Shakuhachi",
+     "Hang",
+     "Pipa",
+     "Guzheng",
+     "Duduk",
+     "Bouzouki",
+     "Charango",
+     "Kora",
+     "Concertina",
+     "Fife",
+     "Calliope",
+     "Vuvuzela",
+     "Washtub Bass",
+     "Mellotron",
+     "Bass Drum",
+     "Resonator Guitar",
+     "Cimbalom",
+     "Sarangi",
+     "Mridangam",
+     "Ondes Martenot",
+     "Nyckelharpa",
+     "Serpent"
+    ],
+    "platinum": "Crwth"
+   }
+  }
+ ]
+}

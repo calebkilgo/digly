@@ -1,0 +1,656 @@
+{
+ "slug": "norse-myth",
+ "title": "Norse mythology",
+ "audited": "2026-11-19",
+ "summary": "Eight gods were in the list twice, once in English and once in Old Norse spelling, so a player could score both. Several continental Germanic and Anglo-Saxon goddesses aren't Norse. Some obscure names sat in Bronze.",
+ "findings": [
+  {
+   "check": "Duplicates",
+   "result": "fixed",
+   "note": "9 gods listed twice under English and Old Norse spellings are merged."
+  },
+  {
+   "check": "Rules",
+   "result": "fixed",
+   "note": "Continental and Anglo-Saxon deities removed; heroes added to the rule."
+  },
+  {
+   "check": "Tiers",
+   "result": "fixed",
+   "note": "Bronze held obscure names; new core below."
+  },
+  {
+   "check": "Sourced",
+   "result": "flag",
+   "note": "Names checked against Wikipedia's list of Germanic deities and Norse mythology articles. A second, non-Wikipedia source (the Prose Edda index) is still to do."
+  }
+ ],
+ "tests": {
+  "accept": [
+   "Odin",
+   "Thor",
+   "Loki",
+   "Freya",
+   "Frigg",
+   "Baldur",
+   "Heimdall",
+   "Tyr",
+   "Fenrir",
+   "Valhalla",
+   "Asgard",
+   "Midgard",
+   "Yggdrasil",
+   "Ragnarok",
+   "Mjolnir",
+   "Valkyries",
+   "Hel",
+   "Bifrost",
+   "Sleipnir",
+   "Jormungandr"
+  ],
+  "reject": [
+   "Zeus",
+   "Anubis",
+   "Beowulf",
+   "Grendel",
+   "Eostre"
+  ]
+ },
+ "changes": [
+  {
+   "id": "norse-myth-001",
+   "kind": "merge",
+   "title": "Hermóðr counts as Hermod",
+   "why": "Same god: Hermóðr is the Old Norse spelling of Hermod. One answer, both spellings count.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of Germanic deities",
+     "url": "https://en.wikipedia.org/wiki/List_of_Germanic_deities"
+    },
+    {
+     "label": "Wikipedia: Norse mythology",
+     "url": "https://en.wikipedia.org/wiki/Norse_mythology"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Hermóðr"
+    },
+    {
+     "action": "add",
+     "name": "Hermod",
+     "aliases": [
+      "hermodr",
+      "hermóðr"
+     ],
+     "rating": 85
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "norse-myth-002",
+   "kind": "merge",
+   "title": "Höðr counts as Hodr",
+   "why": "Same god: Höðr is the Old Norse spelling of Hodr. One answer, both spellings count.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of Germanic deities",
+     "url": "https://en.wikipedia.org/wiki/List_of_Germanic_deities"
+    },
+    {
+     "label": "Wikipedia: Norse mythology",
+     "url": "https://en.wikipedia.org/wiki/Norse_mythology"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Höðr"
+    },
+    {
+     "action": "add",
+     "name": "Hodr",
+     "aliases": [
+      "hod",
+      "hoder"
+     ],
+     "rating": 80
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "norse-myth-003",
+   "kind": "merge",
+   "title": "Hœnir counts as Hoenir",
+   "why": "Same god: Hœnir is the Old Norse spelling of Hoenir. One answer, both spellings count.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of Germanic deities",
+     "url": "https://en.wikipedia.org/wiki/List_of_Germanic_deities"
+    },
+    {
+     "label": "Wikipedia: Norse mythology",
+     "url": "https://en.wikipedia.org/wiki/Norse_mythology"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Hœnir"
+    },
+    {
+     "action": "add",
+     "name": "Hoenir",
+     "aliases": [],
+     "rating": 86
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "norse-myth-004",
+   "kind": "merge",
+   "title": "Njörðr counts as Njord",
+   "why": "Same god: Njörðr is the Old Norse spelling of Njord. One answer, both spellings count.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of Germanic deities",
+     "url": "https://en.wikipedia.org/wiki/List_of_Germanic_deities"
+    },
+    {
+     "label": "Wikipedia: Norse mythology",
+     "url": "https://en.wikipedia.org/wiki/Norse_mythology"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Njörðr"
+    },
+    {
+     "action": "add",
+     "name": "Njord",
+     "aliases": [
+      "njordr",
+      "njorthr",
+      "njörðr"
+     ],
+     "rating": 72
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "norse-myth-005",
+   "kind": "merge",
+   "title": "Viðarr counts as Vidar",
+   "why": "Same god: Viðarr is the Old Norse spelling of Vidar. One answer, both spellings count.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of Germanic deities",
+     "url": "https://en.wikipedia.org/wiki/List_of_Germanic_deities"
+    },
+    {
+     "label": "Wikipedia: Norse mythology",
+     "url": "https://en.wikipedia.org/wiki/Norse_mythology"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Viðarr"
+    },
+    {
+     "action": "add",
+     "name": "Vidar",
+     "aliases": [
+      "vidarr",
+      "viðarr"
+     ],
+     "rating": 60
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "norse-myth-006",
+   "kind": "merge",
+   "title": "Gerðr counts as Gerd",
+   "why": "Same god: Gerðr is the Old Norse spelling of Gerd. One answer, both spellings count.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of Germanic deities",
+     "url": "https://en.wikipedia.org/wiki/List_of_Germanic_deities"
+    },
+    {
+     "label": "Wikipedia: Norse mythology",
+     "url": "https://en.wikipedia.org/wiki/Norse_mythology"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Gerðr"
+    },
+    {
+     "action": "add",
+     "name": "Gerd",
+     "aliases": [
+      "gerdr",
+      "gerðr"
+     ],
+     "rating": 51
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "norse-myth-007",
+   "kind": "merge",
+   "title": "Iðunn counts as Idun",
+   "why": "Same god: Iðunn is the Old Norse spelling of Idun. One answer, both spellings count.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of Germanic deities",
+     "url": "https://en.wikipedia.org/wiki/List_of_Germanic_deities"
+    },
+    {
+     "label": "Wikipedia: Norse mythology",
+     "url": "https://en.wikipedia.org/wiki/Norse_mythology"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Iðunn"
+    },
+    {
+     "action": "add",
+     "name": "Idun",
+     "aliases": [
+      "idunn",
+      "iduna",
+      "iðunn"
+     ],
+     "rating": 73
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "norse-myth-008",
+   "kind": "merge",
+   "title": "Skaði counts as Skadi",
+   "why": "Same god: Skaði is the Old Norse spelling of Skadi. One answer, both spellings count.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of Germanic deities",
+     "url": "https://en.wikipedia.org/wiki/List_of_Germanic_deities"
+    },
+    {
+     "label": "Wikipedia: Norse mythology",
+     "url": "https://en.wikipedia.org/wiki/Norse_mythology"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Skaði"
+    },
+    {
+     "action": "add",
+     "name": "Skadi",
+     "aliases": [],
+     "rating": 69
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "norse-myth-009",
+   "kind": "merge",
+   "title": "Þrúðr counts as Thrud",
+   "why": "Same god: Þrúðr is the Old Norse spelling of Thrud. One answer, both spellings count.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of Germanic deities",
+     "url": "https://en.wikipedia.org/wiki/List_of_Germanic_deities"
+    },
+    {
+     "label": "Wikipedia: Norse mythology",
+     "url": "https://en.wikipedia.org/wiki/Norse_mythology"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Þrúðr"
+    },
+    {
+     "action": "add",
+     "name": "Thrud",
+     "aliases": [
+      "þrúðr"
+     ],
+     "rating": 84
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "norse-myth-010",
+   "kind": "remove",
+   "title": "Remove Saxnōt",
+   "why": "Saxnōt is an Old Saxon god, known from outside Norse sources. Not Norse mythology.",
+   "check": "rules",
+   "sources": [
+    {
+     "label": "Wikipedia: List of Germanic deities",
+     "url": "https://en.wikipedia.org/wiki/List_of_Germanic_deities"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Saxnōt"
+    }
+   ]
+  },
+  {
+   "id": "norse-myth-011",
+   "kind": "remove",
+   "title": "Remove Baduhenna",
+   "why": "Baduhenna is a Frisian goddess, known from outside Norse sources. Not Norse mythology.",
+   "check": "rules",
+   "sources": [
+    {
+     "label": "Wikipedia: List of Germanic deities",
+     "url": "https://en.wikipedia.org/wiki/List_of_Germanic_deities"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Baduhenna"
+    }
+   ]
+  },
+  {
+   "id": "norse-myth-012",
+   "kind": "remove",
+   "title": "Remove Hariasa",
+   "why": "Hariasa is a continental Germanic goddess, known from outside Norse sources. Not Norse mythology.",
+   "check": "rules",
+   "sources": [
+    {
+     "label": "Wikipedia: List of Germanic deities",
+     "url": "https://en.wikipedia.org/wiki/List_of_Germanic_deities"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Hariasa"
+    }
+   ]
+  },
+  {
+   "id": "norse-myth-013",
+   "kind": "remove",
+   "title": "Remove Sandraudiga",
+   "why": "Sandraudiga is a continental Germanic goddess, known from outside Norse sources. Not Norse mythology.",
+   "check": "rules",
+   "sources": [
+    {
+     "label": "Wikipedia: List of Germanic deities",
+     "url": "https://en.wikipedia.org/wiki/List_of_Germanic_deities"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Sandraudiga"
+    }
+   ]
+  },
+  {
+   "id": "norse-myth-014",
+   "kind": "remove",
+   "title": "Remove Tanfana",
+   "why": "Tanfana is a continental Germanic goddess, known from outside Norse sources. Not Norse mythology.",
+   "check": "rules",
+   "sources": [
+    {
+     "label": "Wikipedia: List of Germanic deities",
+     "url": "https://en.wikipedia.org/wiki/List_of_Germanic_deities"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Tanfana"
+    }
+   ]
+  },
+  {
+   "id": "norse-myth-015",
+   "kind": "remove",
+   "title": "Remove Zisa",
+   "why": "Zisa is a Swabian goddess, known from outside Norse sources. Not Norse mythology.",
+   "check": "rules",
+   "sources": [
+    {
+     "label": "Wikipedia: List of Germanic deities",
+     "url": "https://en.wikipedia.org/wiki/List_of_Germanic_deities"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Zisa"
+    }
+   ]
+  },
+  {
+   "id": "norse-myth-016",
+   "kind": "remove",
+   "title": "Remove Ēostre",
+   "why": "Ēostre is an Anglo-Saxon goddess, known from outside Norse sources. Not Norse mythology.",
+   "check": "rules",
+   "sources": [
+    {
+     "label": "Wikipedia: List of Germanic deities",
+     "url": "https://en.wikipedia.org/wiki/List_of_Germanic_deities"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Ēostre"
+    }
+   ]
+  },
+  {
+   "id": "norse-myth-017",
+   "kind": "remove",
+   "title": "Remove Hretha",
+   "why": "Hretha is an Anglo-Saxon goddess, known from outside Norse sources. Not Norse mythology.",
+   "check": "rules",
+   "sources": [
+    {
+     "label": "Wikipedia: List of Germanic deities",
+     "url": "https://en.wikipedia.org/wiki/List_of_Germanic_deities"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Hretha"
+    }
+   ]
+  },
+  {
+   "id": "norse-myth-018",
+   "kind": "remove",
+   "title": "Remove Sinthgunt",
+   "why": "Sinthgunt is a goddess from the Old High German Merseburg charms, known from outside Norse sources. Not Norse mythology.",
+   "check": "rules",
+   "sources": [
+    {
+     "label": "Wikipedia: List of Germanic deities",
+     "url": "https://en.wikipedia.org/wiki/List_of_Germanic_deities"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Sinthgunt"
+    }
+   ]
+  },
+  {
+   "id": "norse-myth-019",
+   "kind": "rule",
+   "title": "Say heroes count",
+   "why": "Sigurd and Brunhilde are in the list but the rule only names gods, giants, creatures, realms and treasures.",
+   "check": "rules",
+   "sources": [],
+   "edits": [],
+   "rule": {
+    "before": [
+     "Gods, giants, creatures, realms and treasures."
+    ],
+    "after": [
+     "Gods, giants, heroes, creatures, realms and treasures from Norse myth.",
+     "Both English and Old Norse spellings count, once."
+    ]
+   }
+  },
+  {
+   "id": "norse-myth-020",
+   "kind": "tier",
+   "title": "New core of 100 answers sets the tiers; the other 23 become deep cuts",
+   "why": "Bronze now holds what people say first (Odin, Thor, Loki, Valhalla). Obscure names like Sága, Vár and Óðr were Bronze before. Minor goddesses known from one line of the Prose Edda become deep cuts. Platinum is Tanngnjóstr, one of Thor's two goats: real and easy to check, but only experts name it.",
+   "check": "tiers",
+   "sources": [],
+   "edits": [],
+   "retier": {
+    "core": [
+     "Odin",
+     "Thor",
+     "Loki",
+     "Valhalla",
+     "Freya",
+     "Asgard",
+     "Ragnarok",
+     "Valkyrie",
+     "Mjolnir",
+     "Yggdrasil",
+     "Frigg",
+     "Fenrir",
+     "Baldr",
+     "Heimdallr",
+     "Tyr",
+     "Hel",
+     "Midgard",
+     "Jormungandr",
+     "Bifrost",
+     "Sleipnir",
+     "Freyr",
+     "Jotunheim",
+     "Ymir",
+     "Niflheim",
+     "Muspelheim",
+     "Helheim",
+     "Alfheim",
+     "Vanaheim",
+     "Svartalfheim",
+     "Jotun",
+     "Aesir",
+     "Vanir",
+     "Norns",
+     "Sif",
+     "Bragi",
+     "Idun",
+     "Njord",
+     "Vidar",
+     "Vali",
+     "Hodr",
+     "Hermod",
+     "Ullr",
+     "Forseti",
+     "Skadi",
+     "Surtr",
+     "Hugin",
+     "Munin",
+     "Gungnir",
+     "Gjallarhorn",
+     "Fafnir",
+     "Sigurd",
+     "Brunhilde",
+     "Mimir",
+     "Kvasir",
+     "Aegir",
+     "Ran",
+     "Nidhogg",
+     "Ratatoskr",
+     "Audhumla",
+     "Urd",
+     "Verdandi",
+     "Skuld",
+     "Einherjar",
+     "Berserker",
+     "Draugr",
+     "Dwarves",
+     "Elves",
+     "Magni",
+     "Modi",
+     "Thrud",
+     "Nanna",
+     "Sigyn",
+     "Angrboda",
+     "Gerd",
+     "Skirnir",
+     "Sol",
+     "Mani",
+     "Nott",
+     "Dagr",
+     "Hati",
+     "Skoll",
+     "Garmr",
+     "Draupnir",
+     "Tanngrisnir",
+     "Utgard-Loki",
+     "Thrym",
+     "Hrungnir",
+     "Ginnungagap",
+     "Andvari",
+     "Brokkr",
+     "Eitri",
+     "Sindri",
+     "Hoenir",
+     "Vili",
+     "Vé",
+     "Eir",
+     "Fulla",
+     "Gefjun",
+     "Nerthus",
+     "Gullveig"
+    ],
+    "platinum": "Tanngnjostr"
+   }
+  }
+ ]
+}

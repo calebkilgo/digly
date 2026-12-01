@@ -1,0 +1,575 @@
+{
+ "slug": "herbs-spices",
+ "title": "Herbs & spices",
+ "audited": "2026-11-19",
+ "summary": "Repeats under a second name, Latin names as the main answer, a few things that aren't herbs or spices, and obscure entries in Bronze.",
+ "findings": [
+  {
+   "check": "Duplicates",
+   "result": "fixed",
+   "note": "6 spices listed twice under two names merged."
+  },
+  {
+   "check": "Names",
+   "result": "fixed",
+   "note": "Three Latin names replaced by common names; Latin still counts."
+  },
+  {
+   "check": "Rules",
+   "result": "fixed",
+   "note": "Salt, MSG, cocoa and a sauce proposed for removal; salt is flagged as your call."
+  },
+  {
+   "check": "Tiers",
+   "result": "fixed",
+   "note": "Rose and other obscure entries out of Bronze."
+  },
+  {
+   "check": "Sourced",
+   "result": "flag",
+   "note": "Checked against Wikipedia's list of culinary herbs and spices; a second source still to do."
+  }
+ ],
+ "tests": {
+  "accept": [
+   "basil",
+   "oregano",
+   "cinnamon",
+   "pepper",
+   "paprika",
+   "thyme",
+   "rosemary",
+   "parsley",
+   "cumin",
+   "ginger",
+   "nutmeg",
+   "mint",
+   "turmeric",
+   "bay leaf",
+   "cilantro",
+   "dill",
+   "sage",
+   "garlic powder",
+   "cloves",
+   "chili powder"
+  ],
+  "reject": [
+   "sugar",
+   "flour",
+   "ketchup",
+   "vinegar",
+   "msg"
+  ]
+ },
+ "changes": [
+  {
+   "id": "herbs-spices-001",
+   "kind": "merge",
+   "title": "Black Peppercorn counts as Black Pepper",
+   "why": "Black Peppercorn is the same spice as Black Pepper.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of culinary herbs and spices",
+     "url": "https://en.wikipedia.org/wiki/List_of_culinary_herbs_and_spices"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Black Peppercorn"
+    },
+    {
+     "action": "add",
+     "name": "Black Pepper",
+     "aliases": [
+      "pepper",
+      "peppercorn",
+      "black peppercorn"
+     ],
+     "rating": 4
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "herbs-spices-002",
+   "kind": "merge",
+   "title": "White Peppercorn counts as White Pepper",
+   "why": "White Peppercorn is the same spice as White Pepper.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of culinary herbs and spices",
+     "url": "https://en.wikipedia.org/wiki/List_of_culinary_herbs_and_spices"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "White Peppercorn"
+    },
+    {
+     "action": "add",
+     "name": "White Pepper",
+     "aliases": [
+      "white peppercorn"
+     ],
+     "rating": 42
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "herbs-spices-003",
+   "kind": "merge",
+   "title": "Coriander seed counts as Coriander",
+   "why": "Coriander seed is the same spice as Coriander.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of culinary herbs and spices",
+     "url": "https://en.wikipedia.org/wiki/List_of_culinary_herbs_and_spices"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Coriander seed"
+    },
+    {
+     "action": "add",
+     "name": "Coriander",
+     "aliases": [
+      "coriander seed"
+     ],
+     "rating": 64
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "herbs-spices-004",
+   "kind": "merge",
+   "title": "Nigella sativa counts as Nigella",
+   "why": "Nigella sativa is the same spice as Nigella.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of culinary herbs and spices",
+     "url": "https://en.wikipedia.org/wiki/List_of_culinary_herbs_and_spices"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Nigella sativa"
+    },
+    {
+     "action": "add",
+     "name": "Nigella",
+     "aliases": [
+      "kalonji",
+      "black cumin",
+      "nigella sativa"
+     ],
+     "rating": 76
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "herbs-spices-005",
+   "kind": "merge",
+   "title": "Greater Galangal counts as Galangal",
+   "why": "Greater Galangal is the same spice as Galangal.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of culinary herbs and spices",
+     "url": "https://en.wikipedia.org/wiki/List_of_culinary_herbs_and_spices"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Greater Galangal"
+    },
+    {
+     "action": "add",
+     "name": "Galangal",
+     "aliases": [
+      "greater galangal"
+     ],
+     "rating": 85
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "herbs-spices-006",
+   "kind": "merge",
+   "title": "Dried Lime counts as Black Lime",
+   "why": "Dried Lime is the same spice as Black Lime.",
+   "check": "duplicate",
+   "sources": [
+    {
+     "label": "Wikipedia: List of culinary herbs and spices",
+     "url": "https://en.wikipedia.org/wiki/List_of_culinary_herbs_and_spices"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Dried Lime"
+    },
+    {
+     "action": "add",
+     "name": "Black Lime",
+     "aliases": [
+      "loomi",
+      "dried lime"
+     ],
+     "rating": 44
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "herbs-spices-007",
+   "kind": "rename",
+   "title": "Limnophila aromatica becomes Rice Paddy Herb",
+   "why": "Latin name as the main answer; the common name is what people type. The Latin name still counts.",
+   "check": "name",
+   "sources": [
+    {
+     "label": "Wikipedia: Limnophila aromatica",
+     "url": "https://en.wikipedia.org/wiki/Limnophila_aromatica"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Limnophila aromatica"
+    },
+    {
+     "action": "add",
+     "name": "Rice Paddy Herb",
+     "aliases": [
+      "limnophila aromatica",
+      "ngo om"
+     ],
+     "rating": 99
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "herbs-spices-008",
+   "kind": "rename",
+   "title": "Houttuynia cordata becomes Fish Mint",
+   "why": "Same: common name first, Latin name still counts.",
+   "check": "name",
+   "sources": [
+    {
+     "label": "Wikipedia: Houttuynia cordata",
+     "url": "https://en.wikipedia.org/wiki/Houttuynia_cordata"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Houttuynia cordata"
+    },
+    {
+     "action": "add",
+     "name": "Fish Mint",
+     "aliases": [
+      "houttuynia cordata",
+      "houttuynia",
+      "chameleon plant"
+     ],
+     "rating": 99
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "herbs-spices-009",
+   "kind": "rename",
+   "title": "Litsea cubeba becomes May Chang",
+   "why": "Same: common name first, Latin name still counts.",
+   "check": "name",
+   "sources": [
+    {
+     "label": "Wikipedia: Litsea cubeba",
+     "url": "https://en.wikipedia.org/wiki/Litsea_cubeba"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Litsea cubeba"
+    },
+    {
+     "action": "add",
+     "name": "May Chang",
+     "aliases": [
+      "litsea cubeba",
+      "litsea"
+     ],
+     "rating": 98
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "herbs-spices-010",
+   "kind": "rename",
+   "title": "Rose becomes Rose Petals",
+   "why": "Rose petals and rosewater are a real spice in Persian, Indian and Middle Eastern cooking, but \"Rose\" alone was rated Bronze, as if everyone says it first.",
+   "check": "tiers",
+   "sources": [
+    {
+     "label": "Wikipedia: Rose water",
+     "url": "https://en.wikipedia.org/wiki/Rose_water"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Rose"
+    },
+    {
+     "action": "add",
+     "name": "Rose Petals",
+     "aliases": [
+      "rose",
+      "rosebuds",
+      "rose buds"
+     ],
+     "rating": 40
+    }
+   ]
+  },
+  {
+   "id": "herbs-spices-011",
+   "kind": "remove",
+   "title": "Remove East Asian Pepper",
+   "why": "Not a spice name anyone uses; Sichuan pepper is already in the list.",
+   "check": "category",
+   "sources": [],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "East Asian Pepper"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "herbs-spices-012",
+   "kind": "remove",
+   "title": "Remove Chimichurri",
+   "why": "A sauce, not a herb, spice or dry blend.",
+   "check": "rules",
+   "sources": [],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Chimichurri"
+    }
+   ]
+  },
+  {
+   "id": "herbs-spices-013",
+   "kind": "remove",
+   "title": "Remove Msg",
+   "why": "MSG is a flavour enhancer, not a herb, spice or blend.",
+   "check": "rules",
+   "sources": [],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Msg"
+    }
+   ]
+  },
+  {
+   "id": "herbs-spices-014",
+   "kind": "remove",
+   "title": "Remove Cocoa",
+   "why": "Not a herb or spice.",
+   "check": "rules",
+   "sources": [],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Cocoa"
+    }
+   ]
+  },
+  {
+   "id": "herbs-spices-015",
+   "kind": "remove",
+   "title": "Remove Salt",
+   "why": "Salt is a mineral, not a herb or spice. People will type it, so this one is your call.",
+   "check": "rules",
+   "sources": [],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Salt"
+    }
+   ]
+  },
+  {
+   "id": "herbs-spices-016",
+   "kind": "remove",
+   "title": "Remove Smoked Salt",
+   "why": "Salt, not a herb or spice.",
+   "check": "rules",
+   "sources": [],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Smoked Salt"
+    }
+   ]
+  },
+  {
+   "id": "herbs-spices-017",
+   "kind": "rule",
+   "title": "Close misses never count: salt, msg, sugar",
+   "why": "Goes with removing salt and MSG: they stop counting and aren't guessed as something close.",
+   "check": "close misses",
+   "sources": [],
+   "edits": [],
+   "reject": [
+    "salt",
+    "msg",
+    "sugar"
+   ],
+   "rule": {
+    "before": [],
+    "after": [
+     "Salt, sugar and MSG don't count."
+    ]
+   }
+  },
+  {
+   "id": "herbs-spices-018",
+   "kind": "tier",
+   "title": "New core of 100 answers sets the tiers; the other 61 become deep cuts",
+   "why": "Bronze is now the everyday spice rack. Long pepper, black lime and smoked salt were Bronze before. Platinum is voatsiperifery, a wild Madagascan pepper: real, checkable, expert-only.",
+   "check": "tiers",
+   "sources": [],
+   "edits": [],
+   "retier": {
+    "core": [
+     "Basil",
+     "Oregano",
+     "Cinnamon",
+     "Black Pepper",
+     "Paprika",
+     "Thyme",
+     "Rosemary",
+     "Parsley",
+     "Garlic Powder",
+     "Cumin",
+     "Ginger",
+     "Nutmeg",
+     "Mint",
+     "Turmeric",
+     "Bay Leaf",
+     "Cilantro",
+     "Coriander",
+     "Dill",
+     "Sage",
+     "Vanilla",
+     "Clove",
+     "Chili Powder",
+     "Cayenne",
+     "Chili Flakes",
+     "Saffron",
+     "Cardamom",
+     "Chives",
+     "Tarragon",
+     "Curry Powder",
+     "Onion Powder",
+     "Allspice",
+     "Star Anise",
+     "Anise",
+     "Fennel Seed",
+     "Mustard Seed",
+     "Sesame",
+     "Poppy Seed",
+     "Caraway",
+     "Fenugreek",
+     "Sumac",
+     "Lemongrass",
+     "Marjoram",
+     "Lavender",
+     "Garam Masala",
+     "Five Spice",
+     "Italian Seasoning",
+     "Za'atar",
+     "Herbes de Provence",
+     "Old Bay",
+     "Cajun Seasoning",
+     "Jerk Seasoning",
+     "Lemon Pepper",
+     "White Pepper",
+     "Juniper",
+     "Mace",
+     "Sichuan Pepper",
+     "Pink Peppercorn",
+     "Celery Seed",
+     "Dill Seed",
+     "Horseradish",
+     "Wasabi",
+     "Tamarind",
+     "Licorice Root",
+     "Savory",
+     "Chervil",
+     "Lovage",
+     "Borage",
+     "Sorrel",
+     "Shiso",
+     "Kaffir Lime Leaf",
+     "Curry Leaf",
+     "Asafoetida",
+     "Ajwain",
+     "Nigella",
+     "Galangal",
+     "Annatto",
+     "Amchur",
+     "Black Lime",
+     "Mahlab",
+     "Ras el Hanout",
+     "Berbere",
+     "Harissa",
+     "Dukkah",
+     "Baharat",
+     "Chaat Masala",
+     "Tandoori Masala",
+     "Togarashi",
+     "Panch Phoron",
+     "Epazote",
+     "Grains of Paradise",
+     "Long Pepper",
+     "Thai Basil",
+     "Holy Basil",
+     "Lemon balm",
+     "Lemon verbena",
+     "Stevia",
+     "Vanilla Bean",
+     "Black Cardamom",
+     "Cassia",
+     "Rose Petals"
+    ],
+    "platinum": "Voatsiperifery"
+   }
+  }
+ ]
+}

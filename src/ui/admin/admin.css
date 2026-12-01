@@ -610,3 +610,13 @@ select.adm-input {
   height: 100%;
   background: var(--text);
 }
+.adm-reviewActions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+a.adm-btn {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}

@@ -1,0 +1,488 @@
+{
+ "slug": "mlb-teams",
+ "title": "MLB teams",
+ "audited": "2026-11-19",
+ "summary": "Checked against MLB's own team list. Three teams were listed under old names, one short spelling counted for two teams, and the tiers had the Diamondbacks as Platinum. This prompt leaves the rotation on day 34, when the merged teams prompt starts.",
+ "findings": [
+  {
+   "check": "Sourced",
+   "result": "fixed",
+   "note": "All 30 teams match MLB.com's team list, after the three renames."
+  },
+  {
+   "check": "Up to date",
+   "result": "fixed",
+   "note": "Guardians, Athletics and Los Angeles Angels are now the main names; old names are aliases."
+  },
+  {
+   "check": "Duplicates",
+   "result": "pass",
+   "note": "None."
+  },
+  {
+   "check": "Aliases",
+   "result": "fixed",
+   "note": "\"sox\" no longer counts for one team only. Old club names (Expos, Brooklyn Dodgers, Devil Rays) now count, the same way Indians does."
+  },
+  {
+   "check": "Size and level",
+   "result": "flag",
+   "note": "30 answers is under the Level 2 minimum of 80. The merged MLB, NBA, NHL or NFL teams prompt replaces this one from day 34."
+  }
+ ],
+ "tests": {
+  "accept": [
+   "Yankees",
+   "Red Sox",
+   "Dodgers",
+   "Cubs",
+   "Mets",
+   "Giants",
+   "Braves",
+   "Astros",
+   "Phillies",
+   "Cardinals",
+   "Guardians",
+   "Indians",
+   "Cleveland Indians",
+   "A's",
+   "Oakland Athletics",
+   "Angels",
+   "White Sox",
+   "Blue Jays",
+   "Rays",
+   "Diamondbacks",
+   "Montreal Expos",
+   "Brooklyn Dodgers",
+   "Devil Rays"
+  ],
+  "reject": [
+   "Sox",
+   "Raptors",
+   "Patriots",
+   "Lakers",
+   "Maple Leafs"
+  ]
+ },
+ "changes": [
+  {
+   "id": "mlb-teams-001",
+   "kind": "rename",
+   "title": "Cleveland Indians becomes Cleveland Guardians",
+   "why": "The team has been the Guardians since the 2022 season. Indians still counts, as the old name.",
+   "check": "name",
+   "sources": [
+    {
+     "label": "MLB.com: Teams",
+     "url": "https://www.mlb.com/team"
+    },
+    {
+     "label": "Wikipedia: Cleveland Guardians",
+     "url": "https://en.wikipedia.org/wiki/Cleveland_Guardians"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Cleveland Indians"
+    },
+    {
+     "action": "add",
+     "name": "Cleveland Guardians",
+     "aliases": [
+      "indians",
+      "cleveland indians",
+      "guardians"
+     ],
+     "rating": 44
+    }
+   ]
+  },
+  {
+   "id": "mlb-teams-002",
+   "kind": "rename",
+   "title": "Oakland Athletics becomes Athletics",
+   "why": "The club left Oakland after 2024 and now goes by Athletics. Oakland Athletics and A's still count.",
+   "check": "name",
+   "sources": [
+    {
+     "label": "MLB.com: Teams",
+     "url": "https://www.mlb.com/team"
+    },
+    {
+     "label": "Wikipedia: Athletics (baseball)",
+     "url": "https://en.wikipedia.org/wiki/Athletics_(baseball)"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Oakland Athletics"
+    },
+    {
+     "action": "add",
+     "name": "Athletics",
+     "aliases": [
+      "oakland athletics",
+      "oakland as",
+      "as",
+      "sacramento athletics",
+      "las vegas athletics"
+     ],
+     "rating": 75
+    }
+   ]
+  },
+  {
+   "id": "mlb-teams-003",
+   "kind": "rename",
+   "title": "Los Angeles Angels of Anaheim becomes Los Angeles Angels",
+   "why": "The club dropped \"of Anaheim\" in 2016 (MLB.com's team page still shows the long name). Every old form still counts.",
+   "check": "name",
+   "sources": [
+    {
+     "label": "MLB.com: Teams",
+     "url": "https://www.mlb.com/team"
+    },
+    {
+     "label": "Wikipedia: Los Angeles Angels",
+     "url": "https://en.wikipedia.org/wiki/Los_Angeles_Angels"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Los Angeles Angels of Anaheim"
+    },
+    {
+     "action": "add",
+     "name": "Los Angeles Angels",
+     "aliases": [
+      "anaheim",
+      "los angeles angels of anaheim",
+      "angels",
+      "la angels",
+      "anaheim angels",
+      "california angels"
+     ],
+     "rating": 85
+    }
+   ]
+  },
+  {
+   "id": "mlb-teams-004",
+   "kind": "alias",
+   "title": "Boston Red Sox: also accept red sox; drop sox",
+   "why": "\"Sox\" alone matched only Boston, so a player meaning the White Sox got the Red Sox.",
+   "check": "alias collision",
+   "sources": [],
+   "edits": [
+    {
+     "action": "add",
+     "name": "Boston Red Sox",
+     "aliases": [
+      "red sox"
+     ],
+     "rating": 3
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "mlb-teams-005",
+   "kind": "alias",
+   "title": "Chicago White Sox: also accept white sox",
+   "why": "White Sox had no short form, unlike every other team.",
+   "check": "missing answer",
+   "sources": [],
+   "edits": [
+    {
+     "action": "add",
+     "name": "Chicago White Sox",
+     "aliases": [
+      "white sox"
+     ],
+     "rating": 56
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "mlb-teams-006",
+   "kind": "alias",
+   "title": "Toronto Blue Jays: also accept blue jays",
+   "why": "Only \"jays\" was there.",
+   "check": "missing answer",
+   "sources": [],
+   "edits": [
+    {
+     "action": "add",
+     "name": "Toronto Blue Jays",
+     "aliases": [
+      "jays",
+      "blue jays"
+     ],
+     "rating": 81
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "mlb-teams-007",
+   "kind": "alias",
+   "title": "Washington Nationals: also accept expos, montreal expos",
+   "why": "Old name of the same club. Old names count, like Indians for the Guardians.",
+   "check": "old names",
+   "sources": [],
+   "edits": [
+    {
+     "action": "add",
+     "name": "Washington Nationals",
+     "aliases": [
+      "nationals",
+      "expos",
+      "montreal expos"
+     ],
+     "rating": 52
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "mlb-teams-008",
+   "kind": "alias",
+   "title": "Milwaukee Brewers: also accept seattle pilots",
+   "why": "Old name of the same club. Old names count, like Indians for the Guardians.",
+   "check": "old names",
+   "sources": [],
+   "edits": [
+    {
+     "action": "add",
+     "name": "Milwaukee Brewers",
+     "aliases": [
+      "brewers",
+      "seattle pilots"
+     ],
+     "rating": 83
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "mlb-teams-009",
+   "kind": "alias",
+   "title": "Los Angeles Dodgers: also accept brooklyn dodgers",
+   "why": "Old name of the same club. Old names count, like Indians for the Guardians.",
+   "check": "old names",
+   "sources": [],
+   "edits": [
+    {
+     "action": "add",
+     "name": "Los Angeles Dodgers",
+     "aliases": [
+      "dodgers",
+      "brooklyn dodgers"
+     ],
+     "rating": 5
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "mlb-teams-010",
+   "kind": "alias",
+   "title": "San Francisco Giants: also accept new york giants",
+   "why": "Old name of the same club. Old names count, like Indians for the Guardians.",
+   "check": "old names",
+   "sources": [],
+   "edits": [
+    {
+     "action": "add",
+     "name": "San Francisco Giants",
+     "aliases": [
+      "giants",
+      "new york giants"
+     ],
+     "rating": 9
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "mlb-teams-011",
+   "kind": "alias",
+   "title": "Baltimore Orioles: also accept st louis browns",
+   "why": "Old name of the same club. Old names count, like Indians for the Guardians.",
+   "check": "old names",
+   "sources": [],
+   "edits": [
+    {
+     "action": "add",
+     "name": "Baltimore Orioles",
+     "aliases": [
+      "orioles",
+      "st louis browns"
+     ],
+     "rating": 93
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "mlb-teams-012",
+   "kind": "alias",
+   "title": "Houston Astros: also accept houston colt 45s, colt 45s",
+   "why": "Old name of the same club. Old names count, like Indians for the Guardians.",
+   "check": "old names",
+   "sources": [],
+   "edits": [
+    {
+     "action": "add",
+     "name": "Houston Astros",
+     "aliases": [
+      "astros",
+      "houston colt 45s",
+      "colt 45s"
+     ],
+     "rating": 89
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "mlb-teams-013",
+   "kind": "alias",
+   "title": "Tampa Bay Rays: also accept devil rays, tampa bay devil rays",
+   "why": "Old name of the same club. Old names count, like Indians for the Guardians.",
+   "check": "old names",
+   "sources": [],
+   "edits": [
+    {
+     "action": "add",
+     "name": "Tampa Bay Rays",
+     "aliases": [
+      "rays",
+      "devil rays",
+      "tampa bay devil rays"
+     ],
+     "rating": 68
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "mlb-teams-014",
+   "kind": "alias",
+   "title": "Miami Marlins: also accept florida marlins",
+   "why": "Old name of the same club. Old names count, like Indians for the Guardians.",
+   "check": "old names",
+   "sources": [],
+   "edits": [
+    {
+     "action": "add",
+     "name": "Miami Marlins",
+     "aliases": [
+      "marlins",
+      "florida marlins"
+     ],
+     "rating": 95
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "mlb-teams-015",
+   "kind": "alias",
+   "title": "Atlanta Braves: also accept milwaukee braves, boston braves",
+   "why": "Old name of the same club. Old names count, like Indians for the Guardians.",
+   "check": "old names",
+   "sources": [],
+   "edits": [
+    {
+     "action": "add",
+     "name": "Atlanta Braves",
+     "aliases": [
+      "braves",
+      "milwaukee braves",
+      "boston braves"
+     ],
+     "rating": 13
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "mlb-teams-016",
+   "kind": "rule",
+   "title": "Say old names count",
+   "why": "Old club names are now accepted, so the rule should say so.",
+   "check": "rules",
+   "sources": [],
+   "edits": [],
+   "rule": {
+    "before": [
+     "Current MLB teams. The nickname alone is enough."
+    ],
+    "after": [
+     "Current MLB teams. The nickname alone is enough.",
+     "Old names like Indians or Expos count for the team they became."
+    ]
+   }
+  },
+  {
+   "id": "mlb-teams-017",
+   "kind": "rule",
+   "title": "Close misses never count: sox",
+   "why": "\"Sox\" could be either Sox team, so it doesn't count and isn't guessed.",
+   "check": "close misses",
+   "sources": [],
+   "edits": [],
+   "reject": [
+    "sox"
+   ]
+  },
+  {
+   "id": "mlb-teams-018",
+   "kind": "tier",
+   "title": "New core of 29 answers sets the tiers; the other 0 become deep cuts",
+   "why": "Most-named teams first. With 30 fixed answers there's no truly obscure team, so the Platinum is the team people forget most often in lists like this. Diamondbacks were Platinum before, which made no sense.",
+   "check": "tiers",
+   "sources": [],
+   "edits": [],
+   "retier": {
+    "core": [
+     "New York Yankees",
+     "Boston Red Sox",
+     "Los Angeles Dodgers",
+     "Chicago Cubs",
+     "San Francisco Giants",
+     "St. Louis Cardinals",
+     "New York Mets",
+     "Atlanta Braves",
+     "Chicago White Sox",
+     "Philadelphia Phillies",
+     "Detroit Tigers",
+     "Houston Astros",
+     "Texas Rangers",
+     "Seattle Mariners",
+     "Cleveland Guardians",
+     "Los Angeles Angels",
+     "Athletics",
+     "Pittsburgh Pirates",
+     "Cincinnati Reds",
+     "Baltimore Orioles",
+     "Minnesota Twins",
+     "Kansas City Royals",
+     "San Diego Padres",
+     "Milwaukee Brewers",
+     "Toronto Blue Jays",
+     "Washington Nationals",
+     "Miami Marlins",
+     "Colorado Rockies",
+     "Arizona Diamondbacks"
+    ],
+    "platinum": "Tampa Bay Rays"
+   }
+  }
+ ]
+}

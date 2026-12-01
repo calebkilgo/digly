@@ -391,6 +391,26 @@ export function GameShell() {
     [scene],
   );
 
+  const startDemo = useCallback(
+    (slugs: string[]) => {
+      setRun({ mode: "practice", dig: digSlots(today), level: 0, results: [], demo: slugs });
+      setDigResult(null);
+      scene?.prepareLevel(0);
+      go("pregame");
+    },
+    [today, scene, go],
+  );
+
+  // the admin Review tab's "Play preview" link: /?preview=<slug> digs the proposed list
+  useEffect(() => {
+    if (!admin || !scene) return;
+    const p = new URLSearchParams(window.location.search).get("preview");
+    if (!p || !/^[a-z0-9-]+$/.test(p)) return;
+    window.history.replaceState(null, "", window.location.pathname);
+    const slug = `preview:${p}`;
+    startDemo([slug, slug, slug]);
+  }, [admin, scene, startDemo]);
+
   const openPregame = useCallback(
     (mode: AttemptMode, day: number) => {
       // a ranked dig picks up at the server's next level (resume after a closed tab)
@@ -576,7 +596,9 @@ export function GameShell() {
         <VaultScreen
           progress={progress}
           unlimited={unlimited}
+          today={today}
           onBack={() => go("home")}
+          onPlayDay={(d) => openPregame("practice", d)}
           onPlay={(n) => {
             setRun({ mode: "practice", dig: { ...digSlots(today), number: `Vault ${n}` }, level: 0, results: [], vault: n });
             setDigResult(null);
@@ -598,12 +620,7 @@ export function GameShell() {
           onUnlimited={() => go("vault")}
           loadCategories={() => service!.categories()}
           loadSuggestions={() => service!.suggestions()}
-          onDemo={(slugs) => {
-            setRun({ mode: "practice", dig: digSlots(today), level: 0, results: [], demo: slugs });
-            setDigResult(null);
-            scene?.prepareLevel(0);
-            go("pregame");
-          }}
+          onDemo={startDemo}
           email={email}
           onDelete={async (pw) => {
             await service!.deleteAccount(pw);

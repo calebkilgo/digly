@@ -44,9 +44,18 @@ export function seedFor(day: number, level: LevelNo, seeds: ChallengeSeed[] = SE
 }
 
 interface Indexed {
+  eff: number; // how many edits were in effect when built (future-dated ones join day by day)
   index: AnswerIndex;
   byId: Map<string, AnswerRecord>;
   num: Map<string, number>; // answer id -> position, as used by QuickCheck
+}
+
+// Rarest first: the Platinum, then by z. Sorting by rating alone left lists
+// with tied ratings in list order, so the obvious answers came up first.
+function rarer(live: Map<string, LiveRarity>, a: AnswerRecord, b: AnswerRecord) {
+  const x = live.get(a.id)!;
+  const y = live.get(b.id)!;
+  return Number(y.tier === "platinum") - Number(x.tier === "platinum") || y.z - x.z;
 }
 
 export class DigEngine {
@@ -80,26 +89,62 @@ export class DigEngine {
     return this.opts.seeds ?? SEEDS;
   }
 
+  // Extra prompts the server knows about (the admin Review tab's preview lists).
+  // prepareSeed loads one before it's needed; resolveSeed then returns it.
+  resolveSeed?: (slug: string) => ChallengeSeed | undefined;
+  prepareSeed?: (slug: string) => Promise<void>;
+
   // daily categories plus the Vault's own prompts
   private findSeed(slug: string) {
-    return this.seeds().find((s) => s.slug === slug) ?? VAULT_CHALLENGES.find((s) => s.slug === slug);
+    return this.seeds().find((s) => s.slug === slug) ?? VAULT_CHALLENGES.find((s) => s.slug === slug) ?? this.resolveSeed?.(slug);
+  }
+
+  // drops what's cached for a prompt whose list changed outside the edits table
+  forget(slug: string) {
+    this.indexes.delete(slug);
+    for (const k of [...this.rarities.keys()]) if (k.startsWith(`${slug}:`)) this.rarities.delete(k);
+  }
+
+  // every saved edit for a prompt, scheduled ones included
+  async allEdits(slug: string) {
+    await this.fresh(slug, true);
+    return [...(this.edits.get(slug)?.list ?? [])];
+  }
+
+  // the prompt's list as players get it today, as text
+  async liveBlock(slug: string) {
+    const seed = this.findSeed(slug);
+    if (!seed) throw new GameError("not_found", "Unknown category");
+    await this.fresh(slug, true);
+    return applyAnswerEdits(seed.answers, this.liveEdits(slug));
+  }
+
+  // edits in effect today; an approved review change waits for the next game day
+  private liveEdits(slug: string) {
+    const today = this.today();
+    return (this.edits.get(slug)?.list ?? []).filter((e) => (e.from ?? 0) <= today);
   }
 
   private indexed(slug: string): Indexed {
     let x = this.indexes.get(slug);
+    const edits = this.liveEdits(slug);
+    if (x && x.eff !== edits.length) {
+      // a scheduled edit took effect at midnight
+      x = undefined;
+      for (const k of [...this.rarities.keys()]) if (k.startsWith(`${slug}:`)) this.rarities.delete(k);
+    }
     if (!x) {
       const seed = this.findSeed(slug);
       if (!seed) throw new GameError("not_found", `Unknown challenge ${slug}`);
-      const edits = this.edits.get(slug)?.list ?? [];
       let index: AnswerIndex;
       try {
-        index = new AnswerIndex(parseAnswerBlock(applyAnswerEdits(seed.answers, edits), slug));
+        index = new AnswerIndex(parseAnswerBlock(applyAnswerEdits(seed.answers, edits), seed.idPrefix ?? slug), seed.reject);
       } catch (e) {
         // a bad edit shouldn't take the category down
         console.error("digly: answer edits failed, using the list in the code", e);
-        index = new AnswerIndex(parseAnswerBlock(seed.answers, slug));
+        index = new AnswerIndex(parseAnswerBlock(seed.answers, seed.idPrefix ?? slug), seed.reject);
       }
-      x = { index, byId: new Map(index.answers.map((a) => [a.id, a])), num: new Map(index.answers.map((a, i) => [a.id, i])) };
+      x = { eff: edits.length, index, byId: new Map(index.answers.map((a) => [a.id, a])), num: new Map(index.answers.map((a, i) => [a.id, i])) };
       this.indexes.set(slug, x);
     }
     return x;
@@ -109,6 +154,7 @@ export class DigEngine {
   // loaded, a stale copy is used while the new one loads in the background, so
   // players never wait on it.
   private async fresh(slug: string, force = false) {
+    if (this.prepareSeed) await this.prepareSeed(slug);
     const hit = this.edits.get(slug);
     if (!force && hit) {
       if (this.now() - hit.at >= EDITS_TTL_MS && !this.editsLoading.has(slug)) {
@@ -130,7 +176,7 @@ export class DigEngine {
       list = hit?.list ?? [];
     }
     list.sort((a, b) => a.at - b.at || a.key.localeCompare(b.key));
-    const sig = JSON.stringify(list.map((e) => [e.key, e.action, e.name, e.aliases, e.rating]));
+    const sig = JSON.stringify(list.map((e) => [e.key, e.action, e.name, e.aliases, e.rating, e.from ?? 0, !!e.deep]));
     if ((hit?.sig ?? "[]") !== sig) {
       this.indexes.delete(slug);
       for (const k of [...this.rarities.keys()]) if (k.startsWith(`${slug}:`)) this.rarities.delete(k);
@@ -148,7 +194,7 @@ export class DigEngine {
     const { index } = this.indexed(slug);
     let map: Map<string, LiveRarity>;
     try {
-      map = liveRarity(index.answers, await this.store.answerStats(slug, day));
+      map = liveRarity(index.answers, await this.store.answerStats(this.findSeed(slug)?.idPrefix ?? slug, day));
     } catch (e) {
       console.error("digly: answer stats failed, using estimates", e);
       return liveRarity(index.answers, null);
@@ -263,8 +309,10 @@ export class DigEngine {
       if (!vaultGameOpen(vault, unlimited)) throw new GameError("locked", "Digly Unlimited opens every Vault game.");
       slug = vs;
     } else if (slug !== undefined) {
+      if (this.prepareSeed) await this.prepareSeed(slug);
       const seed = this.findSeed(slug);
-      if (mode !== "practice" || !seed || seed.level !== level) throw new GameError("bad_request", "Bad demo category");
+      // a preview list can be dug at any level, so the admin doesn't have to dig down to it
+      if (mode !== "practice" || !seed || (seed.level !== level && !slug.startsWith("preview:"))) throw new GameError("bad_request", "Bad demo category");
     }
     const ch = this.challenge(day, level, slug);
     const seconds = LEVELS[level - 1].seconds;
@@ -432,7 +480,7 @@ export class DigEngine {
       .map(reveal);
     const info = LEVELS[row.level - 1];
     // the rarest list and the near misses come from the core; the deep tail is a bonus, not a target
-    const all = index.answers.filter((a) => !a.deep).sort((a, b) => live.get(b.id)!.rating - live.get(a.id)!.rating);
+    const all = index.answers.filter((a) => !a.deep).sort((a, b) => rarer(live, a, b));
     const niche = new Set(["diamond", "ruby", "platinum"]);
     const missed = all.filter((a) => !got.has(a.id) && niche.has(live.get(a.id)!.tier)).slice(0, 12);
     // rotate through the rare pool so it isn't always the same few
@@ -458,7 +506,7 @@ export class DigEngine {
     };
   }
 
-  // Every answer in a finished level's list, rarest first, marking the ones
+  // Every answer in a finished level's list, Bronze up to Platinum then the deep tail, marking the ones
   // this attempt found. Only after the level ends, so it can't be used to cheat.
   async allAnswers(playerId: string, attemptId: string): Promise<FullAnswer[]> {
     const [first, list] = await Promise.all([this.own(playerId, attemptId), this.store.listAnswers(attemptId)]);
@@ -472,9 +520,9 @@ export class DigEngine {
     const { index } = this.indexed(row.slug);
     const live = await this.rarity(row.slug, row.day);
     const got = new Set(ids);
-    // core rarest first, then the deep tail A to Z
+    // Bronze up to Ruby, then the Platinum, then the deep tail A to Z
     return [...index.answers]
-      .sort((a, b) => Number(!!a.deep) - Number(!!b.deep) || (a.deep ? a.canonical.localeCompare(b.canonical) : live.get(b.id)!.rating - live.get(a.id)!.rating))
+      .sort((a, b) => Number(!!a.deep) - Number(!!b.deep) || (a.deep ? a.canonical.localeCompare(b.canonical) : rarer(live, b, a)))
       .map((a) => {
         const l = live.get(a.id)!;
         return { ...this.scored(a, live), pct: l.pct, ...(l.estimated ? { est: true } : {}), found: got.has(a.id) };
@@ -509,7 +557,7 @@ export class DigEngine {
   // Which topics this player beats the average in. Needs a few plays per topic,
   // and enough plays from everyone on a prompt for its average to mean something.
   async topics(playerId: string, minPlays = 3): Promise<PlayerTopic[]> {
-    const mine = (await this.store.listFinishedAttempts(playerId)).filter((a) => a.points !== null);
+    const mine = (await this.store.listFinishedAttempts(playerId)).filter((a) => a.points !== null && !a.slug.startsWith("preview:"));
     if (mine.length < minPlays) return [];
     if (!this.baselines || this.now() - this.baselines.at > 10 * 60_000) {
       const rows = await this.store.promptBaselines();
@@ -533,7 +581,8 @@ export class DigEngine {
   }
 
   async history(playerId: string): Promise<PlayerHistory> {
-    const rows = await this.store.listFinishedAttempts(playerId);
+    // admin preview digs of proposed lists aren't real games
+    const rows = (await this.store.listFinishedAttempts(playerId)).filter((r) => !r.slug.startsWith("preview:"));
     const ranked = new Map<number, AttemptRow[]>();
     const practice = new Map<number, { best: number; titles: string[] }>();
     const vault = new Map<number, { best: number; titles: string[] }>();
@@ -630,7 +679,8 @@ export class DigEngine {
     const seed = this.findSeed(slug);
     if (!seed) throw new GameError("not_found", "Unknown category");
     await this.fresh(slug, true);
-    const edits = new Map((this.edits.get(slug)?.list ?? []).map((e) => [e.key, e]));
+    // scheduled (next-day) review changes show in the Review tab, not here
+    const edits = new Map(this.liveEdits(slug).map((e) => [e.key, e]));
     const base = new Set(parseAnswerBlock(seed.answers, slug).map((a) => answerKey(a.canonical)));
     const { index } = this.indexed(slug);
     const live = await this.rarity(slug, this.today());
@@ -655,7 +705,7 @@ export class DigEngine {
   }
 
   // Adds an answer, changes one, or removes one. Checked against the whole list first.
-  async editAnswer(actor: string, slug: string, input: { action: string; name: string; aliases?: string[]; rating?: number; replaces?: string }) {
+  async editAnswer(actor: string, slug: string, input: { action: string; name: string; aliases?: string[]; rating?: number; replaces?: string; deep?: boolean; from?: number }) {
     const seed = this.findSeed(slug);
     if (!seed) throw new GameError("not_found", "Unknown category");
     const action = input.action === "remove" ? "remove" : input.action === "add" ? "add" : null;
@@ -674,7 +724,13 @@ export class DigEngine {
 
     await this.fresh(slug, true);
     let list = (this.edits.get(slug)?.list ?? []).filter((e) => e.key !== key);
-    const edit: AnswerEdit = { slug, key, action, name, aliases, rating, actor, at: this.now() };
+    // a deep-tail answer stays in the tail when it's edited, unless told otherwise
+    const before = this.indexed(slug).index.answers.find((a) => {
+      const k = answerKey(a.canonical);
+      return k === key || (!!input.replaces && k === String(input.replaces));
+    });
+    const deep = input.deep ?? !!before?.deep;
+    const edit: AnswerEdit = { slug, key, action, name, aliases, rating, actor, at: this.now(), ...(deep && action === "add" ? { deep: true } : {}), ...(input.from ? { from: input.from } : {}) };
     // renamed in the editor: the old spelling goes away
     let old: AnswerEdit | "undo" | null = null;
     const was = action === "add" && input.replaces ? String(input.replaces) : "";
@@ -682,7 +738,7 @@ export class DigEngine {
       const base = parseAnswerBlock(seed.answers, slug).find((a) => answerKey(a.canonical) === was);
       if (base) base.curated = Math.max(1, Math.min(100, Math.round(base.curated)));
       list = list.filter((e) => e.key !== was);
-      old = base ? { slug, key: was, action: "remove", name: base.canonical, aliases: base.aliases, rating: base.curated, actor, at: this.now() } : "undo";
+      old = base ? { slug, key: was, action: "remove", name: base.canonical, aliases: base.aliases, rating: base.curated, actor, at: this.now(), ...(input.from ? { from: input.from } : {}) } : "undo";
       if (old !== "undo") list.push(old);
     }
     if (action === "remove") {

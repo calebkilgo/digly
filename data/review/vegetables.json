@@ -1,0 +1,782 @@
+{
+ "slug": "vegetables",
+ "title": "Vegetables",
+ "audited": "2026-11-19",
+ "summary": "A bulk import added herbs, spices, general words and repeats. Several obscure entries sat in Bronze.",
+ "findings": [
+  {
+   "check": "Category",
+   "result": "fixed",
+   "note": "16 herbs and spices, 3 general words and a fruit removed."
+  },
+  {
+   "check": "Duplicates",
+   "result": "fixed",
+   "note": "8 other names for the same vegetable merged."
+  },
+  {
+   "check": "Overlap",
+   "result": "pass",
+   "note": "Tomato, cucumber, pepper, eggplant, olive and avocado also count as Fruits; both rules now say so."
+  },
+  {
+   "check": "Sourced",
+   "result": "flag",
+   "note": "Checked against Wikipedia's list of vegetables; a second source still to do."
+  }
+ ],
+ "tests": {
+  "accept": [
+   "carrot",
+   "potato",
+   "broccoli",
+   "tomato",
+   "lettuce",
+   "onion",
+   "cucumber",
+   "corn",
+   "spinach",
+   "peas",
+   "celery",
+   "green beans",
+   "cabbage",
+   "cauliflower",
+   "bell pepper",
+   "garlic",
+   "sweet potato",
+   "pumpkin",
+   "mushroom",
+   "zucchini"
+  ],
+  "reject": [
+   "apple",
+   "basil",
+   "oregano",
+   "banana",
+   "rice"
+  ]
+ },
+ "changes": [
+  {
+   "id": "vegetables-001",
+   "kind": "remove",
+   "title": "Remove Basil",
+   "why": "Basil is a herb or spice, not a vegetable (it's in Herbs & spices).",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of culinary herbs and spices",
+     "url": "https://en.wikipedia.org/wiki/List_of_culinary_herbs_and_spices"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Basil"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "vegetables-002",
+   "kind": "remove",
+   "title": "Remove Rosemary",
+   "why": "Rosemary is a herb or spice, not a vegetable (it's in Herbs & spices).",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of culinary herbs and spices",
+     "url": "https://en.wikipedia.org/wiki/List_of_culinary_herbs_and_spices"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Rosemary"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "vegetables-003",
+   "kind": "remove",
+   "title": "Remove Thyme",
+   "why": "Thyme is a herb or spice, not a vegetable (it's in Herbs & spices).",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of culinary herbs and spices",
+     "url": "https://en.wikipedia.org/wiki/List_of_culinary_herbs_and_spices"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Thyme"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "vegetables-004",
+   "kind": "remove",
+   "title": "Remove Sage",
+   "why": "Sage is a herb or spice, not a vegetable (it's in Herbs & spices).",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of culinary herbs and spices",
+     "url": "https://en.wikipedia.org/wiki/List_of_culinary_herbs_and_spices"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Sage"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "vegetables-005",
+   "kind": "remove",
+   "title": "Remove Oregano",
+   "why": "Oregano is a herb or spice, not a vegetable (it's in Herbs & spices).",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of culinary herbs and spices",
+     "url": "https://en.wikipedia.org/wiki/List_of_culinary_herbs_and_spices"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Oregano"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "vegetables-006",
+   "kind": "remove",
+   "title": "Remove Dill",
+   "why": "Dill is a herb or spice, not a vegetable (it's in Herbs & spices).",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of culinary herbs and spices",
+     "url": "https://en.wikipedia.org/wiki/List_of_culinary_herbs_and_spices"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Dill"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "vegetables-007",
+   "kind": "remove",
+   "title": "Remove Parsley",
+   "why": "Parsley is a herb or spice, not a vegetable (it's in Herbs & spices).",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of culinary herbs and spices",
+     "url": "https://en.wikipedia.org/wiki/List_of_culinary_herbs_and_spices"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Parsley"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "vegetables-008",
+   "kind": "remove",
+   "title": "Remove Cilantro",
+   "why": "Cilantro is a herb or spice, not a vegetable (it's in Herbs & spices).",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of culinary herbs and spices",
+     "url": "https://en.wikipedia.org/wiki/List_of_culinary_herbs_and_spices"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Cilantro"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "vegetables-009",
+   "kind": "remove",
+   "title": "Remove Marjoram",
+   "why": "Marjoram is a herb or spice, not a vegetable (it's in Herbs & spices).",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of culinary herbs and spices",
+     "url": "https://en.wikipedia.org/wiki/List_of_culinary_herbs_and_spices"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Marjoram"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "vegetables-010",
+   "kind": "remove",
+   "title": "Remove Chives",
+   "why": "Chives is a herb or spice, not a vegetable (it's in Herbs & spices).",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of culinary herbs and spices",
+     "url": "https://en.wikipedia.org/wiki/List_of_culinary_herbs_and_spices"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Chives"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "vegetables-011",
+   "kind": "remove",
+   "title": "Remove Lavender",
+   "why": "Lavender is a herb or spice, not a vegetable (it's in Herbs & spices).",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of culinary herbs and spices",
+     "url": "https://en.wikipedia.org/wiki/List_of_culinary_herbs_and_spices"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Lavender"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "vegetables-012",
+   "kind": "remove",
+   "title": "Remove Chamomile",
+   "why": "Chamomile is a herb or spice, not a vegetable (it's in Herbs & spices).",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of culinary herbs and spices",
+     "url": "https://en.wikipedia.org/wiki/List_of_culinary_herbs_and_spices"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Chamomile"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "vegetables-013",
+   "kind": "remove",
+   "title": "Remove Anise",
+   "why": "Anise is a herb or spice, not a vegetable (it's in Herbs & spices).",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of culinary herbs and spices",
+     "url": "https://en.wikipedia.org/wiki/List_of_culinary_herbs_and_spices"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Anise"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "vegetables-014",
+   "kind": "remove",
+   "title": "Remove Caraway",
+   "why": "Caraway is a herb or spice, not a vegetable (it's in Herbs & spices).",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of culinary herbs and spices",
+     "url": "https://en.wikipedia.org/wiki/List_of_culinary_herbs_and_spices"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Caraway"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "vegetables-015",
+   "kind": "remove",
+   "title": "Remove Paprika",
+   "why": "Paprika is a herb or spice, not a vegetable (it's in Herbs & spices).",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of culinary herbs and spices",
+     "url": "https://en.wikipedia.org/wiki/List_of_culinary_herbs_and_spices"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Paprika"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "vegetables-016",
+   "kind": "remove",
+   "title": "Remove Lemon Grass",
+   "why": "Lemon Grass is a herb or spice, not a vegetable (it's in Herbs & spices).",
+   "check": "category",
+   "sources": [
+    {
+     "label": "Wikipedia: List of culinary herbs and spices",
+     "url": "https://en.wikipedia.org/wiki/List_of_culinary_herbs_and_spices"
+    }
+   ],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Lemon Grass"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "vegetables-017",
+   "kind": "remove",
+   "title": "Remove Herbs and Spice",
+   "why": "A general word, not a vegetable.",
+   "check": "category",
+   "sources": [],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Herbs and Spice"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "vegetables-018",
+   "kind": "remove",
+   "title": "Remove Legume",
+   "why": "A general word, not a vegetable.",
+   "check": "category",
+   "sources": [],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Legume"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "vegetables-019",
+   "kind": "remove",
+   "title": "Remove Tubers",
+   "why": "A general word, not a vegetable.",
+   "check": "category",
+   "sources": [],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Tubers"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "vegetables-020",
+   "kind": "remove",
+   "title": "Remove Mamey",
+   "why": "Mamey is a fruit (mamey sapote), not a vegetable.",
+   "check": "category",
+   "sources": [],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Mamey"
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "vegetables-021",
+   "kind": "merge",
+   "title": "Collard Green counts as Collard Greens",
+   "why": "Collard Green is another name for Collard Greens.",
+   "check": "duplicate",
+   "sources": [],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Collard Green"
+    },
+    {
+     "action": "add",
+     "name": "Collard Greens",
+     "aliases": [
+      "collards"
+     ],
+     "rating": 80
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "vegetables-022",
+   "kind": "merge",
+   "title": "Mustard Green counts as Mustard Greens",
+   "why": "Mustard Green is another name for Mustard Greens.",
+   "check": "duplicate",
+   "sources": [],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Mustard Green"
+    },
+    {
+     "action": "add",
+     "name": "Mustard Greens",
+     "aliases": [],
+     "rating": 55
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "vegetables-023",
+   "kind": "merge",
+   "title": "Delicata counts as Delicata Squash",
+   "why": "Delicata is another name for Delicata Squash.",
+   "check": "duplicate",
+   "sources": [],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Delicata"
+    },
+    {
+     "action": "add",
+     "name": "Delicata Squash",
+     "aliases": [
+      "delicata"
+     ],
+     "rating": 95
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "vegetables-024",
+   "kind": "merge",
+   "title": "Mooli counts as Daikon",
+   "why": "Mooli is another name for Daikon.",
+   "check": "duplicate",
+   "sources": [],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Mooli"
+    },
+    {
+     "action": "add",
+     "name": "Daikon",
+     "aliases": [
+      "mooli"
+     ],
+     "rating": 87
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "vegetables-025",
+   "kind": "merge",
+   "title": "White Radish counts as Daikon",
+   "why": "White Radish is another name for Daikon.",
+   "check": "duplicate",
+   "sources": [],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "White Radish"
+    },
+    {
+     "action": "add",
+     "name": "Daikon",
+     "aliases": [
+      "white radish"
+     ],
+     "rating": 87
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "vegetables-026",
+   "kind": "merge",
+   "title": "Topinambur counts as Sunchoke",
+   "why": "Topinambur is another name for Sunchoke.",
+   "check": "duplicate",
+   "sources": [],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Topinambur"
+    },
+    {
+     "action": "add",
+     "name": "Sunchoke",
+     "aliases": [
+      "jerusalem artichoke",
+      "topinambur"
+     ],
+     "rating": 96
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "vegetables-027",
+   "kind": "merge",
+   "title": "Calabrese counts as Broccoli",
+   "why": "Calabrese is another name for Broccoli.",
+   "check": "duplicate",
+   "sources": [],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Calabrese"
+    },
+    {
+     "action": "add",
+     "name": "Broccoli",
+     "aliases": [
+      "calabrese"
+     ],
+     "rating": 3
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "vegetables-028",
+   "kind": "merge",
+   "title": "Green Pepper counts as Bell Pepper",
+   "why": "Green Pepper is another name for Bell Pepper.",
+   "check": "duplicate",
+   "sources": [],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Green Pepper"
+    },
+    {
+     "action": "add",
+     "name": "Bell Pepper",
+     "aliases": [
+      "pepper",
+      "capsicum",
+      "sweet pepper",
+      "green pepper"
+     ],
+     "rating": 15
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "vegetables-029",
+   "kind": "rule",
+   "title": "Close misses never count: banana",
+   "why": "\"Banana\" was being read as Banana Squash and counted as a vegetable.",
+   "check": "close misses",
+   "sources": [],
+   "edits": [],
+   "reject": [
+    "banana"
+   ]
+  },
+  {
+   "id": "vegetables-030",
+   "kind": "rename",
+   "title": "Nopale becomes Nopales",
+   "why": "Spelled as people say it; nopal and nopale still count.",
+   "check": "spelling",
+   "sources": [],
+   "edits": [
+    {
+     "action": "remove",
+     "name": "Nopale"
+    },
+    {
+     "action": "add",
+     "name": "Nopales",
+     "aliases": [
+      "nopal",
+      "cactus paddle"
+     ],
+     "rating": 98
+    }
+   ],
+   "safe": true
+  },
+  {
+   "id": "vegetables-031",
+   "kind": "tier",
+   "title": "New core of 105 answers sets the tiers; the other 16 become deep cuts",
+   "why": "Bronze is what people say first. Corn salad, navy bean and lemongrass were Bronze before. Platinum is skirret, an old European root vegetable that's real and easy to check.",
+   "check": "tiers",
+   "sources": [],
+   "edits": [],
+   "retier": {
+    "core": [
+     "Carrot",
+     "Potato",
+     "Broccoli",
+     "Tomato",
+     "Lettuce",
+     "Onion",
+     "Cucumber",
+     "Corn",
+     "Spinach",
+     "Pea",
+     "Celery",
+     "Green Bean",
+     "Cabbage",
+     "Cauliflower",
+     "Bell Pepper",
+     "Garlic",
+     "Sweet Potato",
+     "Pumpkin",
+     "Squash",
+     "Mushroom",
+     "Kale",
+     "Asparagus",
+     "Zucchini",
+     "Eggplant",
+     "Brussels Sprout",
+     "Beet",
+     "Radish",
+     "Artichoke",
+     "Leek",
+     "Turnip",
+     "Chili Pepper",
+     "Jalapeno",
+     "Avocado",
+     "Olive",
+     "Okra",
+     "Parsnip",
+     "Arugula",
+     "Bok Choy",
+     "Scallion",
+     "Shallot",
+     "Black Bean",
+     "Kidney Bean",
+     "Chickpea",
+     "Lentil",
+     "Lima Bean",
+     "Snow Pea",
+     "Sugar Snap Pea",
+     "Edamame",
+     "Fava Bean",
+     "Pinto Bean",
+     "Navy Bean",
+     "Ginger",
+     "Swiss Chard",
+     "Collard Greens",
+     "Mustard Greens",
+     "Fennel",
+     "Watercress",
+     "Endive",
+     "Radicchio",
+     "Kohlrabi",
+     "Rutabaga",
+     "Daikon",
+     "Jicama",
+     "Taro",
+     "Cassava",
+     "Bamboo Shoot",
+     "Bean Sprout",
+     "Water Chestnut",
+     "Lotus Root",
+     "Horseradish",
+     "Celeriac",
+     "Napa Cabbage",
+     "Red Cabbage",
+     "Iceberg Lettuce",
+     "Romaine",
+     "Spaghetti Squash",
+     "Acorn Squash",
+     "Plantain",
+     "Rhubarb",
+     "Seaweed",
+     "Bitter Melon",
+     "Wasabi",
+     "Tomatillo",
+     "Habanero",
+     "Soy Bean",
+     "Black-eyed Pea",
+     "Mung Bean",
+     "Runner Bean",
+     "Broccolini",
+     "Rapini",
+     "Romanesco",
+     "Sunchoke",
+     "Salsify",
+     "Chayote",
+     "Kabocha",
+     "Delicata Squash",
+     "Hubbard Squash",
+     "Patty Pan",
+     "Sorrel",
+     "Dandelion Greens",
+     "Fiddlehead",
+     "Ramps",
+     "Nettle",
+     "Purslane",
+     "Burdock"
+    ],
+    "platinum": "Skirret"
+   }
+  }
+ ]
+}

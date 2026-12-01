@@ -1,5 +1,5 @@
 import type { AttemptMode } from "../service/types";
-import { StoreConflict, submitSteps, type Guess, type NewAccount, type AttemptRow, type BoardTotal, type PlayerInfo, type Purchase, type Store, type Suggestion, type SuggestionStatus, type AdminStats, type AdminLogEntry, type AnswerEdit, type LiveAttempt, type GrowthRow, type PromptBaseline, type TopicSegment } from "./store";
+import { StoreConflict, submitSteps, type Guess, type NewAccount, type AttemptRow, type BoardTotal, type PlayerInfo, type Purchase, type Store, type Suggestion, type SuggestionStatus, type AdminStats, type AdminLogEntry, type AnswerEdit, type LiveAttempt, type GrowthRow, type PromptBaseline, type TopicSegment, type ReviewDecision } from "./store";
 
 export interface MemoryData {
   players: Record<
@@ -27,6 +27,7 @@ export interface MemoryData {
   suggestions?: Suggestion[];
   adminLog?: AdminLogEntry[];
   answerEdits?: AnswerEdit[];
+  reviews?: ReviewDecision[];
 }
 
 const empty = (): MemoryData => ({ players: {}, attempts: {}, answers: {}, rejects: {} });
@@ -470,6 +471,20 @@ export class MemoryStore implements Store {
     const list = (this.data.answerEdits ??= []).filter((x) => !(x.slug === e.slug && x.key === e.key));
     list.push({ ...e, aliases: [...e.aliases] });
     this.data.answerEdits = list;
+    this.changed();
+  }
+
+  async listReviewDecisions(slug?: string) {
+    return (this.data.reviews ?? []).filter((d) => !slug || d.slug === slug).map((d) => ({ ...d }));
+  }
+
+  async putReviewDecision(d: ReviewDecision) {
+    this.data.reviews = [...(this.data.reviews ?? []).filter((x) => x.changeId !== d.changeId), { ...d }];
+    this.changed();
+  }
+
+  async deleteReviewDecision(changeId: string) {
+    this.data.reviews = (this.data.reviews ?? []).filter((x) => x.changeId !== changeId);
     this.changed();
   }
 

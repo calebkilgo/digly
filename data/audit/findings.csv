@@ -1,0 +1,978 @@
+slug,check,severity,item,note,fix
+dog-breeds,spelling,medium,Dogo Argentino,"""Argentino"" looks like ""argentina""",check spelling
+dog-breeds,spelling,medium,Clumber Spaniel,"""Clumber"" looks like ""lumber""",check spelling
+dog-breeds,spelling,medium,Treeing Walker Coonhound,"""Treeing"" looks like ""freeing""",check spelling
+dog-breeds,spelling,medium,Barbet,"""Barbet"" looks like ""barber""",check spelling
+dog-breeds,spelling,medium,Cimarrón Uruguayo,"""Uruguayo"" looks like ""uruguay""",check spelling
+dog-breeds,spelling,medium,Combai,"""Combai"" looks like ""combat""",check spelling
+dog-breeds,spelling,medium,Cursinu,"""Cursinu"" looks like ""cursing""",check spelling
+dog-breeds,spelling,medium,Deutsche Bracke,"""Bracke"" looks like ""brake""",check spelling
+dog-breeds,spelling,medium,Dogo Cubano,"""Cubano"" looks like ""cuban""",check spelling
+dog-breeds,spelling,medium,Drever,"""Drever"" looks like ""driver""",check spelling
+dog-breeds,spelling,medium,Dunker,"""Dunker"" looks like ""bunker""",check spelling
+dog-breeds,spelling,medium,Lancashire Heeler,"""Heeler"" looks like ""wheeler""",check spelling
+dog-breeds,spelling,medium,Porcelaine,"""Porcelaine"" looks like ""porcelain""",check spelling
+dog-breeds,spelling,medium,Styrian Coarse-haired Hound,"""Styrian"" looks like ""syrian""",check spelling
+dog-breeds,spelling,medium,Taigan,"""Taigan"" looks like ""taiwan""",check spelling
+dog-breeds,spelling,medium,Treeing Cur,"""Treeing"" looks like ""freeing""",check spelling
+dog-breeds,outdated term,medium,American Eskimo Dog,"Contains ""eskimo""","current name as main answer, old one as alias"
+dog-breeds,outdated term,medium,Canadian Eskimo Dog,"Contains ""eskimo""","current name as main answer, old one as alias"
+dog-breeds,platinum,low,Mudi,No hand-picked Platinum yet,hand-pick a Platinum
+dog-breeds,size,medium,464 core answers,Core this long puts obscure answers in Bronze and Gold,"cap the core, move the rest to the deep tail"
+elements,platinum,low,Thulium,No hand-picked Platinum yet,hand-pick a Platinum
+african-countries,platinum,low,Sao Tome and Principe,No hand-picked Platinum yet,hand-pick a Platinum
+african-countries,size,medium,54 core answers,Level 2 wants at least 80,widen or merge
+fruits,spelling,medium,Longan,"""Longan"" looks like ""logan""",check spelling
+fruits,spelling,medium,Santol,"""Santol"" looks like ""santos""",check spelling
+fruits,spelling,medium,Damson,"""Damson"" looks like ""dawson""",check spelling
+fruits,spelling,medium,Mandarine,"""Mandarine"" looks like ""mandarin""",check spelling
+fruits,platinum,low,Cupuacu,No hand-picked Platinum yet,hand-pick a Platinum
+fruits,rule conflict,high,Nut,Rule says: Nuts and vegetables don't count.,"remove, or change the rule"
+instruments,duplicate,high,Bagpipes / Bagpipe,"Same name after accents, case and plurals are ignored",merge
+instruments,alias collision,high,Bagpipe (Bagpipe and Bagpipes),One spelling counts for two answers,merge or drop the alias
+instruments,possible duplicate,low,Saxaphone / Saxophone,One letter apart: a typo or a real pair?,check
+instruments,spelling,medium,Theremin,"""Theremin"" looks like ""therein""",check spelling
+instruments,spelling,medium,Zither,"""Zither"" looks like ""either""",check spelling
+instruments,platinum,low,Crwth,No hand-picked Platinum yet,hand-pick a Platinum
+cheeses,duplicate,high,Nökkelost / Nøkkelost,"Same name after accents, case and plurals are ignored",merge
+cheeses,alias collision,high,Nøkkelost (Nøkkelost and Nökkelost),One spelling counts for two answers,merge or drop the alias
+cheeses,possible duplicate,low,Almkäse / Alpkäse,One letter apart: a typo or a real pair?,check
+cheeses,possible duplicate,low,Aostano / Aostino,One letter apart: a typo or a real pair?,check
+cheeses,possible duplicate,low,Casatella / Cassatella,One letter apart: a typo or a real pair?,check
+cheeses,possible duplicate,low,Chaorce / Chaource,One letter apart: a typo or a real pair?,check
+cheeses,possible duplicate,low,Domiati / Domyaṭi,One letter apart: a typo or a real pair?,check
+cheeses,possible duplicate,low,Kashkaval / Kaşkaval,One letter apart: a typo or a real pair?,check
+cheeses,possible duplicate,low,Kefalotiri / Kefalotyri,One letter apart: a typo or a real pair?,check
+cheeses,possible duplicate,low,Korbáčik / Korbáčiky,One letter apart: a typo or a real pair?,check
+cheeses,possible duplicate,low,Laguiole / Languiole,One letter apart: a typo or a real pair?,check
+cheeses,possible duplicate,low,Maroilles / Marolles,One letter apart: a typo or a real pair?,check
+cheeses,possible duplicate,low,Marzolina / Marzolino,One letter apart: a typo or a real pair?,check
+cheeses,possible duplicate,low,Mastela / Mastelo,One letter apart: a typo or a real pair?,check
+cheeses,possible duplicate,low,Mortaràt / Murtarat,One letter apart: a typo or a real pair?,check
+cheeses,possible duplicate,low,Mottolina / Mottolino,One letter apart: a typo or a real pair?,check
+cheeses,possible duplicate,low,Myseost / Mysost,One letter apart: a typo or a real pair?,check
+cheeses,possible duplicate,low,Poina enfumegada / Pojna enfumegada,One letter apart: a typo or a real pair?,check
+cheeses,possible duplicate,low,Provola / Provole,One letter apart: a typo or a real pair?,check
+cheeses,possible duplicate,low,Raveggiolo / Raviggiolo,One letter apart: a typo or a real pair?,check
+cheeses,possible duplicate,low,Raviggiolo / Raviggiolu,One letter apart: a typo or a real pair?,check
+cheeses,possible duplicate,low,Salagnun / Salgnun,One letter apart: a typo or a real pair?,check
+cheeses,possible duplicate,low,Salagnun / Salignun,One letter apart: a typo or a real pair?,check
+cheeses,possible duplicate,low,Salgnun / Salignun,One letter apart: a typo or a real pair?,check
+cheeses,possible duplicate,low,Salignon / Salignun,One letter apart: a typo or a real pair?,check
+cheeses,possible duplicate,low,Tometta / Tometto,One letter apart: a typo or a real pair?,check
+cheeses,possible duplicate,low,Xynotyri / Xynotyro,One letter apart: a typo or a real pair?,check
+cheeses,spelling,medium,Abondance,"""Abondance"" looks like ""abundance""",check spelling
+cheeses,spelling,medium,Algunder Butterkäse,"""Butterk"" looks like ""butter""",check spelling
+cheeses,spelling,medium,Bastardo del Grappa,"""Bastardo"" looks like ""bastard""",check spelling
+cheeses,spelling,medium,Belmonte,"""Belmonte"" looks like ""belmont""",check spelling
+cheeses,spelling,medium,Bleu des Causses,"""Causses"" looks like ""causes""",check spelling
+cheeses,spelling,medium,Blu Antico,"""Antico"" looks like ""antics""",check spelling
+cheeses,spelling,medium,Blu di montagna,"""montagna"" looks like ""montana""",check spelling
+cheeses,spelling,medium,Bonrus,"""Bonrus"" looks like ""bonus""",check spelling
+cheeses,spelling,medium,Braunkäse,"""Braunk"" looks like ""braun""",check spelling
+cheeses,spelling,medium,Brenca,"""Brenca"" looks like ""brenda""",check spelling
+cheeses,spelling,medium,Brenza,"""Brenza"" looks like ""brenda""",check spelling
+cheeses,spelling,medium,Burren Gold,"""Burren"" looks like ""burden""",check spelling
+cheeses,spelling,medium,Busche,"""Busche"" looks like ""busch""",check spelling
+cheeses,spelling,medium,Butterkäse,"""Butterk"" looks like ""butter""",check spelling
+cheeses,spelling,medium,Cacio a forma di limone,"""limone"" looks like ""simone""",check spelling
+cheeses,spelling,medium,Caciotta senese,"""senese"" looks like ""sense""",check spelling
+cheeses,spelling,medium,Caciotta vaccina frentana,"""vaccina"" looks like ""vaccine""",check spelling
+cheeses,spelling,medium,Candela di Langa,"""Candela"" looks like ""mandela""",check spelling
+cheeses,spelling,medium,Cantal,"""Cantal"" looks like ""canal""",check spelling
+cheeses,spelling,medium,Caprino a coagulazione lattica,"""lattica"" looks like ""lattice""",check spelling
+cheeses,spelling,medium,Caprino di malga delle Alpi Marittime,"""Marittime"" looks like ""maritime""",check spelling
+cheeses,spelling,medium,Caprino Francese,"""Francese"" looks like ""frances""",check spelling
+cheeses,spelling,medium,Caprino lattico piemontese,"""lattico"" looks like ""lattice""",check spelling
+cheeses,spelling,medium,Caprino vaccino,"""vaccino"" looks like ""vaccine""",check spelling
+cheeses,spelling,medium,Caravane,"""Caravane"" looks like ""caravan""",check spelling
+cheeses,spelling,medium,Carlina Robiola di pura capra,"""Carlina"" looks like ""carolina""",check spelling
+cheeses,spelling,medium,Casale de Elva,"""Casale"" looks like ""castle""",check spelling
+cheeses,spelling,medium,Casera,"""Casera"" looks like ""camera""",check spelling
+cheeses,spelling,medium,Casera Crotto,"""Casera"" looks like ""camera""",check spelling
+cheeses,spelling,medium,Casera giovane Valtellina,"""Casera"" looks like ""camera""",check spelling
+cheeses,spelling,medium,Casera uso monte,"""Casera"" looks like ""camera""",check spelling
+cheeses,spelling,medium,Castel Ariund,"""Ariund"" looks like ""around""",check spelling
+cheeses,spelling,medium,Chanco,"""Chanco"" looks like ""chance""",check spelling
+cheeses,spelling,medium,Chaqueño,"""Chaque"" looks like ""cheque""",check spelling
+cheeses,spelling,medium,Contrin,"""Contrin"" looks like ""contain""",check spelling
+cheeses,spelling,medium,Coolea Cheese,"""Coolea"" looks like ""cooler""",check spelling
+cheeses,spelling,medium,Creeny,"""Creeny"" looks like ""creepy""",check spelling
+cheeses,spelling,medium,Cuoricino pagina,"""pagina"" looks like ""vagina""",check spelling
+cheeses,spelling,medium,D'ora ligure,"""ligure"" looks like ""figure""",check spelling
+cheeses,spelling,medium,Époisses de Bourgogne,"""poisses"" looks like ""pisses""",check spelling
+cheeses,spelling,medium,Fatulì della Val Saviore,"""Saviore"" looks like ""savior""",check spelling
+cheeses,spelling,medium,Fiacco di capra,"""Fiacco"" looks like ""fiasco""",check spelling
+cheeses,spelling,medium,Fontal,"""Fontal"" looks like ""frontal""",check spelling
+cheeses,spelling,medium,Formag lait brusc,"""Formag"" looks like ""format""",check spelling
+cheeses,spelling,medium,Formaggella della Val di Scalve,"""Scalve"" looks like ""scale""",check spelling
+cheeses,spelling,medium,Formaggio a crosta rossa,"""crosta"" looks like ""costa""",check spelling
+cheeses,spelling,medium,Formaggio Bastardo del Grappa,"""Bastardo"" looks like ""bastard""",check spelling
+cheeses,spelling,medium,Formaggio di montagna,"""montagna"" looks like ""montana""",check spelling
+cheeses,spelling,medium,Formaggio di montagna di Sesto,"""montagna"" looks like ""montana""",check spelling
+cheeses,spelling,medium,Formaggio di montagna friulano,"""montagna"" looks like ""montana""",check spelling
+cheeses,spelling,medium,Formai,"""Formai"" looks like ""format""",check spelling
+cheeses,spelling,medium,Formai de Livign,"""Formai"" looks like ""format""",check spelling
+cheeses,spelling,medium,Formai de Mut,"""Formai"" looks like ""format""",check spelling
+cheeses,spelling,medium,Formai de Mut dell'Alta Valle Brembana,"""Formai"" looks like ""format""",check spelling
+cheeses,spelling,medium,Formatge pallarès,"""pallar"" looks like ""pillar""",check spelling
+cheeses,spelling,medium,Fourme d'Ambert,"""Ambert"" looks like ""albert""",check spelling
+cheeses,spelling,medium,Fourme de Cantal,"""Cantal"" looks like ""canal""",check spelling
+cheeses,spelling,medium,Geymar,"""Geymar"" looks like ""neymar""",check spelling
+cheeses,spelling,medium,Giganti,"""Giganti"" looks like ""gigantic""",check spelling
+cheeses,spelling,medium,Gleann Oir,"""Gleann"" looks like ""glenn""",check spelling
+cheeses,spelling,medium,Harzer,"""Harzer"" looks like ""harder""",check spelling
+cheeses,spelling,medium,Jameed,"""Jameed"" looks like ""jammed""",check spelling
+cheeses,spelling,medium,Karish,"""Karish"" looks like ""parish""",check spelling
+cheeses,spelling,medium,Mascarpa,"""Mascarpa"" looks like ""mascara""",check spelling
+cheeses,spelling,medium,Montagna,"""Montagna"" looks like ""montana""",check spelling
+cheeses,spelling,medium,Monte Veronese latte intero,"""intero"" looks like ""inter""",check spelling
+cheeses,spelling,medium,Mortaràt Ciambella aromatica,"""aromatica"" looks like ""aromatic""",check spelling
+cheeses,spelling,medium,Ostrica di montagna,"""montagna"" looks like ""montana""",check spelling
+cheeses,spelling,medium,Pastorella del Cerreto di Sorano,"""Sorano"" looks like ""soprano""",check spelling
+cheeses,spelling,medium,Pecorino a crosta fiorita,"""crosta"" looks like ""costa""",check spelling
+cheeses,spelling,medium,Pecorino di montagna,"""montagna"" looks like ""montana""",check spelling
+cheeses,spelling,medium,Pecorino senese,"""senese"" looks like ""sense""",check spelling
+cheeses,spelling,medium,Pélardon,"""lardon"" looks like ""pardon""",check spelling
+cheeses,spelling,medium,Provole,"""Provole"" looks like ""provoke""",check spelling
+cheeses,spelling,medium,Provula casale,"""casale"" looks like ""castle""",check spelling
+cheeses,spelling,medium,Quagliata ligure,"""ligure"" looks like ""figure""",check spelling
+cheeses,spelling,medium,Queso blanquet,"""blanquet"" looks like ""banquet""",check spelling
+cheeses,spelling,medium,Queso de Gata-Hurdes,"""Hurdes"" looks like ""hurdles""",check spelling
+cheeses,spelling,medium,Queso de Tronchón,"""Tronch"" looks like ""trench""",check spelling
+cheeses,spelling,medium,Queso palmero,"""palmero"" looks like ""palmer""",check spelling
+cheeses,spelling,medium,Queso Panela,"""Panela"" looks like ""panel""",check spelling
+cheeses,spelling,medium,Queso Tronchón,"""Tronch"" looks like ""trench""",check spelling
+cheeses,spelling,medium,Radden Blue,"""Radden"" looks like ""ridden""",check spelling
+cheeses,spelling,medium,Reblò alpino,"""alpino"" looks like ""alpine""",check spelling
+cheeses,spelling,medium,Recuit,"""Recuit"" looks like ""recruit""",check spelling
+cheeses,spelling,medium,Ricotta vaccina affumicata ossolana,"""vaccina"" looks like ""vaccine""",check spelling
+cheeses,spelling,medium,Robiola Cavour,"""Cavour"" looks like ""favour""",check spelling
+cheeses,spelling,medium,Robiola La Rustica,"""Rustica"" looks like ""rustic""",check spelling
+cheeses,spelling,medium,Robiola piemontese classica,"""classica"" looks like ""classic""",check spelling
+cheeses,spelling,medium,Rubing,"""Rubing"" looks like ""ruling""",check spelling
+cheeses,spelling,medium,Saint-Paulin,"""Paulin"" looks like ""pauline""",check spelling
+cheeses,spelling,medium,Salers,"""Salers"" looks like ""sales""",check spelling
+cheeses,spelling,medium,Santarém,"""Santar"" looks like ""santa""",check spelling
+cheeses,spelling,medium,Scuete frante,"""frante"" looks like ""france""",check spelling
+cheeses,spelling,medium,Secondo sale,"""Secondo"" looks like ""second""",check spelling
+cheeses,spelling,medium,Selles-sur-Cher,"""Selles"" looks like ""sells""",check spelling
+cheeses,spelling,medium,Shelal,"""Shelal"" looks like ""shell""",check spelling
+cheeses,spelling,medium,Sigarot naturale,"""naturale"" looks like ""natural""",check spelling
+cheeses,spelling,medium,Silter,"""Silter"" looks like ""sister""",check spelling
+cheeses,spelling,medium,Silter della Val Camonica,"""Silter"" looks like ""sister""",check spelling
+cheeses,spelling,medium,Sirene,"""Sirene"" looks like ""irene""",check spelling
+cheeses,spelling,medium,Spress,"""Spress"" looks like ""press""",check spelling
+cheeses,spelling,medium,Strica,"""Strica"" looks like ""strict""",check spelling
+cheeses,spelling,medium,Tintern,"""Tintern"" looks like ""intern""",check spelling
+cheeses,spelling,medium,Toma ossolana al prunent,"""prunent"" looks like ""prudent""",check spelling
+cheeses,spelling,medium,Toma Valle Pelice,"""Pelice"" looks like ""police""",check spelling
+cheeses,spelling,medium,Tomme au Revard,"""Revard"" looks like ""regard""",check spelling
+cheeses,spelling,medium,Tomme de Bauges,"""Bauges"" looks like ""badges""",check spelling
+cheeses,spelling,medium,Tronchetto alpino,"""alpino"" looks like ""alpine""",check spelling
+cheeses,spelling,medium,Ubriaco al traminer di capra,"""traminer"" looks like ""trainer""",check spelling
+cheeses,spelling,medium,Val Brandet,"""Brandet"" looks like ""branded""",check spelling
+cheeses,spelling,medium,Valtellina casera,"""casera"" looks like ""camera""",check spelling
+cheeses,tier,medium,Jarlsberg,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,Babybel,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,Cotija,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,Añejo cheese,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,Arīsh,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,Bacio di latte di capra,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,Bandel,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,Banon,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,Barkham Blue,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,Bebé di Sorrento,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,Blå Gotland,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,Cantal,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,Cappello del Mago,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,Cotija cheese,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,Coutances,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,D'ora ligure,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,Délice de Bourgogne,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,Délice du Calvados,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,Dolomiti,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,Dovedale,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,Formaggio,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,Formaggio del cit,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,Formaggio del monte,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,Formaggio di capra,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,Formaggio di Fossa,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,Gołka,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,Gorgonzola bresciano,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,Grevé,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,Höfðingi,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,Kaşar,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,Katık Keşi,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,Kuru Yoğurt,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,Langres,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,Munster-Géromé,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,Pallone di Gravina,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,Queso de La Peral,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,Queso de Mahón,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,Queso palmero,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,Qәzana a pәәner,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,San Stè,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,Sirene,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,Tomme de Savoie,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,weißer Käs,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,Weißkäse,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,tier,medium,Wicklow Baun,"Bronze, but the name is rare in English text",check it's a first-thought answer
+cheeses,platinum,low,Serra da Estrela,No hand-picked Platinum yet,hand-pick a Platinum
+cheeses,size,medium,1947 core answers,Core this long puts obscure answers in Bronze and Gold,"cap the core, move the rest to the deep tail"
+us-states,platinum,low,Delaware,No hand-picked Platinum yet,hand-pick a Platinum
+us-states,size,medium,50 core answers,Level 1 wants at least 60,widen or merge
+birds,spelling,medium,Tanager,"""Tanager"" looks like ""manager""",check spelling
+birds,spelling,medium,Bittern,"""Bittern"" looks like ""bitter""",check spelling
+birds,spelling,medium,Whooper Swan,"""Whooper"" looks like ""hooper""",check spelling
+birds,spelling,medium,Eurasian Wigeon,"""Wigeon"" looks like ""pigeon""",check spelling
+birds,spelling,medium,Wigeon,"""Wigeon"" looks like ""pigeon""",check spelling
+birds,spelling,medium,American Wigeon,"""Wigeon"" looks like ""pigeon""",check spelling
+birds,spelling,medium,Steller's Eider,"""Steller"" looks like ""seller""",check spelling
+birds,spelling,medium,Spectacled Eider,"""Spectacled"" looks like ""spectacle""",check spelling
+birds,spelling,medium,Surf Scoter,"""Scoter"" looks like ""scorer""",check spelling
+birds,spelling,medium,Scoter,"""Scoter"" looks like ""scorer""",check spelling
+birds,spelling,medium,White-winged Scoter,"""Scoter"" looks like ""scorer""",check spelling
+birds,spelling,medium,Common Scoter,"""Scoter"" looks like ""scorer""",check spelling
+birds,spelling,medium,Black Scoter,"""Scoter"" looks like ""scorer""",check spelling
+birds,spelling,medium,Salvin’s Albatross,"""Salvin"" looks like ""calvin""",check spelling
+birds,spelling,medium,Black-browed Albatross,"""browed"" looks like ""bowed""",check spelling
+birds,spelling,medium,Light-mantled Albatross,"""mantled"" looks like ""mantle""",check spelling
+birds,spelling,medium,Band-rumped Storm-Petrel,"""rumped"" looks like ""jumped""",check spelling
+birds,spelling,medium,Wedge-rumped Storm-Petrel,"""rumped"" looks like ""jumped""",check spelling
+birds,spelling,medium,American Bittern,"""Bittern"" looks like ""bitter""",check spelling
+birds,spelling,medium,Yellow Bittern,"""Bittern"" looks like ""bitter""",check spelling
+birds,spelling,medium,Least Bittern,"""Bittern"" looks like ""bitter""",check spelling
+birds,spelling,medium,Steller's Sea-Eagle,"""Steller"" looks like ""seller""",check spelling
+birds,spelling,medium,Sharp-shinned Hawk,"""shinned"" looks like ""skinned""",check spelling
+birds,spelling,medium,Dunlin,"""Dunlin"" looks like ""dublin""",check spelling
+birds,spelling,medium,White-rumped Sandpiper,"""rumped"" looks like ""jumped""",check spelling
+birds,spelling,medium,Whiskered Auklet,"""Whiskered"" looks like ""whispered""",check spelling
+birds,spelling,medium,Whiskered Tern,"""Whiskered"" looks like ""whispered""",check spelling
+birds,spelling,medium,Whiskered Screech-Owl,"""Whiskered"" looks like ""whispered""",check spelling
+birds,spelling,medium,Gray-collared Becard,"""Becard"" looks like ""beard""",check spelling
+birds,spelling,medium,Becard,"""Becard"" looks like ""beard""",check spelling
+birds,spelling,medium,Rose-throated Becard,"""Becard"" looks like ""beard""",check spelling
+birds,spelling,medium,Black-whiskered Vireo,"""whiskered"" looks like ""whispered""",check spelling
+birds,spelling,medium,Steller's Jay,"""Steller"" looks like ""seller""",check spelling
+birds,spelling,medium,Red-whiskered Bulbul,"""whiskered"" looks like ""whispered""",check spelling
+birds,spelling,medium,Yellow-browed Warbler,"""browed"" looks like ""bowed""",check spelling
+birds,spelling,medium,Common Redstart,"""Redstart"" looks like ""restart""",check spelling
+birds,spelling,medium,Redstart,"""Redstart"" looks like ""restart""",check spelling
+birds,spelling,medium,American Redstart,"""Redstart"" looks like ""restart""",check spelling
+birds,spelling,medium,Northern Parula,"""Parula"" looks like ""paula""",check spelling
+birds,spelling,medium,Parula,"""Parula"" looks like ""paula""",check spelling
+birds,spelling,medium,Tropical Parula,"""Parula"" looks like ""paula""",check spelling
+birds,spelling,medium,Blackpoll Warbler,"""Blackpoll"" looks like ""blackpool""",check spelling
+birds,spelling,medium,Yellow-rumped Warbler,"""rumped"" looks like ""jumped""",check spelling
+birds,spelling,medium,Painted Redstart,"""Redstart"" looks like ""restart""",check spelling
+birds,spelling,medium,Slate-throated Redstart,"""Redstart"" looks like ""restart""",check spelling
+birds,spelling,medium,Yellow-browed Bunting,"""browed"" looks like ""bowed""",check spelling
+birds,spelling,medium,Hepatic Tanager,"""Tanager"" looks like ""manager""",check spelling
+birds,spelling,medium,Summer Tanager,"""Tanager"" looks like ""manager""",check spelling
+birds,spelling,medium,Scarlet Tanager,"""Tanager"" looks like ""manager""",check spelling
+birds,spelling,medium,Western Tanager,"""Tanager"" looks like ""manager""",check spelling
+birds,spelling,medium,Flame-colored Tanager,"""Tanager"" looks like ""manager""",check spelling
+birds,outdated name,high,Turkey,"Now Türkiye: make that the main answer, keep this as an alias",rename
+birds,outdated term,medium,Eskimo Curlew,"Contains ""eskimo""","current name as main answer, old one as alias"
+birds,outdated term,medium,Oriental Pratincole,"Contains ""oriental""","current name as main answer, old one as alias"
+birds,outdated term,medium,Oriental Turtle-Dove,"Contains ""oriental""","current name as main answer, old one as alias"
+birds,outdated term,medium,Oriental Cuckoo,"Contains ""oriental""","current name as main answer, old one as alias"
+birds,outdated term,medium,Oriental Scops-Owl,"Contains ""oriental""","current name as main answer, old one as alias"
+birds,outdated term,medium,Oriental Greenfinch,"Contains ""oriental""","current name as main answer, old one as alias"
+birds,platinum,low,Tui,No hand-picked Platinum yet,hand-pick a Platinum
+birds,size,medium,1216 core answers,Core this long puts obscure answers in Bronze and Gold,"cap the core, move the rest to the deep tail"
+european-countries,possible duplicate,low,Iceland / Ireland,One letter apart: a typo or a real pair?,check
+european-countries,outdated name,high,Turkey,"Now Türkiye: make that the main answer, keep this as an alias",rename
+european-countries,platinum,low,Kazakhstan,No hand-picked Platinum yet,hand-pick a Platinum
+european-countries,size,medium,51 core answers,Level 2 wants at least 80,widen or merge
+dances,spelling,medium,Barong,"""Barong"" looks like ""baron""",check spelling
+dances,platinum,low,Pantsula,No hand-picked Platinum yet,hand-pick a Platinum
+languages,spelling,medium,Romansh,"""Romansh"" looks like ""romans""",check spelling
+languages,platinum,low,Tok Pisin,No hand-picked Platinum yet,hand-pick a Platinum
+bones,spelling,medium,Stapes,"""Stapes"" looks like ""states""",check spelling
+bones,platinum,low,Inferior Nasal Concha,No hand-picked Platinum yet,hand-pick a Platinum
+bones,size,medium,75 core answers,Level 3 wants at least 100,widen or merge
+greek-myth,possible duplicate,low,Morpheus / Orpheus,One letter apart: a typo or a real pair?,check
+greek-myth,spelling,medium,Typhon,"""Typhon"" looks like ""typhoon""",check spelling
+greek-myth,spelling,medium,Oceanus,"""Oceanus"" looks like ""oceans""",check spelling
+greek-myth,spelling,medium,Themis,"""Themis"" looks like ""themes""",check spelling
+greek-myth,spelling,medium,Harmonia,"""Harmonia"" looks like ""harmonic""",check spelling
+greek-myth,platinum,low,Penthesilea,No hand-picked Platinum yet,hand-pick a Platinum
+vegetables,duplicate,high,Collard Greens / Collard Green,"Same name after accents, case and plurals are ignored",merge
+vegetables,duplicate,high,Mustard Greens / Mustard Green,"Same name after accents, case and plurals are ignored",merge
+vegetables,alias collision,high,Collard Green (Collard Green and Collard Greens),One spelling counts for two answers,merge or drop the alias
+vegetables,alias collision,high,Mustard Green (Mustard Green and Mustard Greens),One spelling counts for two answers,merge or drop the alias
+vegetables,spelling,medium,Rapini,"""Rapini"" looks like ""raping""",check spelling
+vegetables,spelling,medium,Delicata Squash,"""Delicata"" looks like ""delicate""",check spelling
+vegetables,spelling,medium,Delicata,"""Delicata"" looks like ""delicate""",check spelling
+vegetables,platinum,low,Broccoflower,No hand-picked Platinum yet,hand-pick a Platinum
+olympic-sports,possible duplicate,low,200 Metres / 400 Metres,One letter apart: a typo or a real pair?,check
+olympic-sports,possible duplicate,low,200 Metres / 800 Metres,One letter apart: a typo or a real pair?,check
+olympic-sports,possible duplicate,low,400 Metres / 800 Metres,One letter apart: a typo or a real pair?,check
+olympic-sports,possible duplicate,low,4x100 Relay / 4x400 Relay,One letter apart: a typo or a real pair?,check
+olympic-sports,spelling,medium,Single Sculls,"""Sculls"" looks like ""skulls""",check spelling
+olympic-sports,spelling,medium,Double Sculls,"""Sculls"" looks like ""skulls""",check spelling
+olympic-sports,spelling,medium,Quadruple Sculls,"""Sculls"" looks like ""skulls""",check spelling
+olympic-sports,spelling,medium,Lightweight Double Sculls,"""Sculls"" looks like ""skulls""",check spelling
+car-brands,spelling,medium,Rivian,"""Rivian"" looks like ""vivian""",check spelling
+car-brands,spelling,medium,Pagani,"""Pagani"" looks like ""pagan""",check spelling
+car-brands,spelling,medium,Fisker,"""Fisker"" looks like ""fisher""",check spelling
+car-brands,spelling,medium,De Tomaso,"""Tomaso"" looks like ""tomato""",check spelling
+car-brands,platinum,low,Moskvitch,No hand-picked Platinum yet,hand-pick a Platinum
+flowers,spelling,medium,Impatiens,"""Impatiens"" looks like ""impatient""",check spelling
+flowers,spelling,medium,Statice,"""Statice"" looks like ""static""",check spelling
+flowers,spelling,medium,Nemesia,"""Nemesia"" looks like ""nemesis""",check spelling
+flowers,platinum,low,Osteospermum,No hand-picked Platinum yet,hand-pick a Platinum
+herbs-spices,possible duplicate,low,Cilantro / Culantro,One letter apart: a typo or a real pair?,check
+herbs-spices,spelling,medium,Herbes de Provence,"""Herbes"" looks like ""heroes""",check spelling
+herbs-spices,spelling,medium,Panch Phoron,"""Phoron"" looks like ""photon""",check spelling
+herbs-spices,spelling,medium,Limnophila aromatica,"""aromatica"" looks like ""aromatic""",check spelling
+herbs-spices,platinum,low,Limnophila aromatica,No hand-picked Platinum yet,hand-pick a Platinum
+cat-breeds,spelling,medium,Foldex,"""Foldex"" looks like ""folded""",check spelling
+cat-breeds,outdated name,high,Bombay,"Now Mumbai: make that the main answer, keep this as an alias",rename
+cat-breeds,outdated term,medium,Oriental Bicolor,"Contains ""oriental""","current name as main answer, old one as alias"
+cat-breeds,outdated term,medium,Oriental Longhair,"Contains ""oriental""","current name as main answer, old one as alias"
+cat-breeds,outdated term,medium,Oriental Shorthair,"Contains ""oriental""","current name as main answer, old one as alias"
+cat-breeds,platinum,low,Colorpoint Shorthair,No hand-picked Platinum yet,hand-pick a Platinum
+gemstones,possible duplicate,low,Celestine / Celestite,One letter apart: a typo or a real pair?,check
+gemstones,possible duplicate,low,Olivenite / Olivinite,One letter apart: a typo or a real pair?,check
+gemstones,possible duplicate,low,Spessartine / Spessartite,One letter apart: a typo or a real pair?,check
+gemstones,spelling,medium,Diaspore,"""Diaspore"" looks like ""diaspora""",check spelling
+gemstones,spelling,medium,Iolite,"""Iolite"" looks like ""polite""",check spelling
+gemstones,spelling,medium,Pargasite,"""Pargasite"" looks like ""parasite""",check spelling
+gemstones,spelling,medium,Rutile,"""Rutile"" looks like ""futile""",check spelling
+gemstones,spelling,medium,Sphene,"""Sphene"" looks like ""sphere""",check spelling
+gemstones,platinum,low,Manganoan Calcite,No hand-picked Platinum yet,hand-pick a Platinum
+cocktails,spelling,medium,Cape Codder,"""Codder"" looks like ""colder""",check spelling
+cocktails,spelling,medium,Corpse Reviver,"""Reviver"" looks like ""revive""",check spelling
+cocktails,spelling,medium,Vampiro,"""Vampiro"" looks like ""vampire""",check spelling
+cocktails,spelling,medium,Flirtini,"""Flirtini"" looks like ""flirting""",check spelling
+cocktails,platinum,low,Missionary's Downfall,No hand-picked Platinum yet,hand-pick a Platinum
+nfl-teams,outdated name,high,Washington Football Team,"Now Washington Commanders: make that the main answer, keep this as an alias",rename
+nfl-teams,platinum,low,Tampa Bay Buccaneers,No hand-picked Platinum yet,hand-pick a Platinum
+nfl-teams,size,medium,32 core answers,Level 2 wants at least 80,widen or merge
+state-capitals,platinum,low,Montpelier,No hand-picked Platinum yet,hand-pick a Platinum
+state-capitals,size,medium,50 core answers,Level 2 wants at least 80,widen or merge
+programming-languages,duplicate,high,C / C++ / C#,"Same name after accents, case and plurals are ignored",merge
+programming-languages,alias collision,high,C++ (C++ and C),One spelling counts for two answers,merge or drop the alias
+programming-languages,alias collision,high,C# (C# and C),One spelling counts for two answers,merge or drop the alias
+programming-languages,spelling,medium,Modula-2,"""Modula"" looks like ""module""",check spelling
+programming-languages,platinum,low,PureScript,No hand-picked Platinum yet,hand-pick a Platinum
+dinosaurs,possible duplicate,low,Abrosaurus / Agrosaurus,One letter apart: a typo or a real pair?,check
+dinosaurs,possible duplicate,low,Ammosaurus / Amtosaurus,One letter apart: a typo or a real pair?,check
+dinosaurs,possible duplicate,low,Anatosaurus / Apatosaurus,One letter apart: a typo or a real pair?,check
+dinosaurs,possible duplicate,low,Aragosaurus / Aralosaurus,One letter apart: a typo or a real pair?,check
+dinosaurs,possible duplicate,low,Arkanosaurus / Arkansaurus,One letter apart: a typo or a real pair?,check
+dinosaurs,possible duplicate,low,Barosaurus / Bayosaurus,One letter apart: a typo or a real pair?,check
+dinosaurs,possible duplicate,low,Camposaurus / Camptosaurus,One letter apart: a typo or a real pair?,check
+dinosaurs,possible duplicate,low,Changdusaurus / Changtusaurus,One letter apart: a typo or a real pair?,check
+dinosaurs,possible duplicate,low,Chaoyangosaurus / Chaoyangsaurus,One letter apart: a typo or a real pair?,check
+dinosaurs,possible duplicate,low,Dachongosaurus / Dachungosaurus,One letter apart: a typo or a real pair?,check
+dinosaurs,possible duplicate,low,Dromaeosaur / Dromaeosaurus,One letter apart: a typo or a real pair?,check
+dinosaurs,possible duplicate,low,Elmisaurus / Elvisaurus,One letter apart: a typo or a real pair?,check
+dinosaurs,possible duplicate,low,Elosaurus / Eolosaurus,One letter apart: a typo or a real pair?,check
+dinosaurs,possible duplicate,low,Erlicosaurus / Erlikosaurus,One letter apart: a typo or a real pair?,check
+dinosaurs,possible duplicate,low,Fukuisaurus / Fusuisaurus,One letter apart: a typo or a real pair?,check
+dinosaurs,possible duplicate,low,Futalognkosaurus / Futalongkosaurus,One letter apart: a typo or a real pair?,check
+dinosaurs,possible duplicate,low,Galesaurus / Galvesaurus,One letter apart: a typo or a real pair?,check
+dinosaurs,possible duplicate,low,Galveosaurus / Galvesaurus,One letter apart: a typo or a real pair?,check
+dinosaurs,possible duplicate,low,Giganotosaurus / Gigantosaurus,One letter apart: a typo or a real pair?,check
+dinosaurs,possible duplicate,low,Griphosaurus / Gripposaurus,One letter apart: a typo or a real pair?,check
+dinosaurs,possible duplicate,low,Gryposaurus / Gyposaurus,One letter apart: a typo or a real pair?,check
+dinosaurs,possible duplicate,low,Huaxiaosaurus / Huaxiasaurus,One letter apart: a typo or a real pair?,check
+dinosaurs,possible duplicate,low,Indosaurus / Inosaurus,One letter apart: a typo or a real pair?,check
+dinosaurs,possible duplicate,low,Jiangshanosaurus / Jingshanosaurus,One letter apart: a typo or a real pair?,check
+dinosaurs,possible duplicate,low,Lancangjiangosaurus / Lancanjiangosaurus,One letter apart: a typo or a real pair?,check
+dinosaurs,spelling,medium,Rileya,"""Rileya"" looks like ""riley""",check spelling
+dinosaurs,spelling,medium,Clarencea,"""Clarencea"" looks like ""clarence""",check spelling
+dinosaurs,spelling,medium,Bolong,"""Bolong"" looks like ""belong""",check spelling
+dinosaurs,spelling,medium,Dinosaurus,"""Dinosaurus"" looks like ""dinosaurs""",check spelling
+dinosaurs,spelling,medium,Augustia,"""Augustia"" looks like ""augusta""",check spelling
+dinosaurs,tier,medium,Adasaurus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Draconyx,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Ceratops,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Talarurus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Aepisaurus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Zuolong,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Falcarius,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Sinraptor,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Owenodon,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Dracorex,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Ovoraptor,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Dollodon,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Mochlodon,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Limnornis,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Oxalaia,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Aorun,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Rhabdodon,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Manidens,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Coelophysis,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Hulsanpes,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Magulodon,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Abrosaurus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Kryptops,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Labocania,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Isisaurus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Deinonychus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Ankylosaurus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Nothosaur,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Dysganus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Khaan,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Echinodon,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Velafrons,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Cardiodon,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Basutodon,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Carnotaurus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Omosaurus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Wyleyia,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Alocodon,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Raptorex,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Doratodon,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Parasaurolophus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Efraasia,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Torilion,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Rapator,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Suuwassea,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Albertosaurus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Nemegtia,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Aerosteon,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Elaltitan,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Shuvuuia,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Gallimimus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Velocipes,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Polyonax,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Irritator,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Zanclodon,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Rugops,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Pachyrhinosaurus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Planicoxa,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Cumnoria,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Vectensia,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Elosaurus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Acristavus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Diclonius,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Argentinosaurus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Koparion,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Rahona,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Rileya,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Diracodon,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Clarencea,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Dakotadon,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Diapsid,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Albinykus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Phytosaur,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Zatomus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Unenlagia,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Kileskus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Hexing,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Pradhania,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Orosaurus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Elopteryx,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Jobaria,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Deinodon,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Maleevus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Aliwalia,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Eolambia,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Citipati,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Walkeria,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Erectopus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Cionodon,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Sellacoxa,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Carcharodontosaurus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Theropoda,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Tarchia,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Scipionyx,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Mirischia,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Gorgosaurus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Eocursor,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Texasetes,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Nomingia,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Timimus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Giganotosaurus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Tsaagan,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Lusotitan,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Diceratus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Urbacodon,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Gobititan,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Caulodon,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Baryonyx,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Aetonyx,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Tanius,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Bolong,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Alioramus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Euhelopus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Ruehleia,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Canardia,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Pedopenna,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Astrodon,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Didanodon,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Rutellum,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Mussaurus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Ingenia,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Utahraptor,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Troodon,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Spinops,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Daspletosaurus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Hagryphus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Avipes,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Inosaurus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Equijubus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Uteodon,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Avisaurus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Siamodon,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Nambalia,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Jeyawati,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Squalodon,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Tornieria,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Scaphonyx,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Megalosaurus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Archosaur,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Eoraptor,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Belodon,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Apatodon,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Edmontosaurus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Guanlong,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Xuwulong,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Panphagia,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Camelotia,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Shanxia,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Microraptor,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Fusinasus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Protoceratops,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Kakuru,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Edmarka,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Kemkemia,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Laosaurus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Fulengia,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Teyuwasu,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Gryponyx,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Tylosteus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Mononykus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Qiupalong,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Avimimus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Bonatitan,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Agustinia,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Laornis,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Protoavis,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Yinlong,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Seitaad,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Glishades,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Rinchenia,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Hallopus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Yanornis,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Tomodon,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Coelurus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Orcomimus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Acrotholus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Heyuannia,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Synapsid,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Noasaurus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Dinosaurus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Therapsid,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Dinodocus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Saichania,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Saltopus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Shanag,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Maiasaura,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Ozraptor,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Aardonyx,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Erketu,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Aurornis,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Pliosaur,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Madsenius,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Kuszholia,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Augustia,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Othnielia,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Zalmoxes,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Deinocheirus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Itemirus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Phyllodon,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Barilium,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Nuthetes,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Eureodon,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Zapsalis,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Trachodon,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Carnosaur,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Oviraptor,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Hypsibema,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Borogovia,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Picrodon,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Neosodon,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Banji,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Rahonavis,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Majungasaurus,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,tier,medium,Hikanodon,"Bronze, but the name is rare in English text",check it's a first-thought answer
+dinosaurs,platinum,low,Micropachycephalosaurus,No hand-picked Platinum yet,hand-pick a Platinum
+dinosaurs,size,medium,1436 core answers,Core this long puts obscure answers in Bronze and Gold,"cap the core, move the rest to the deep tail"
+horse-breeds,spelling,medium,Gypsy Vanner,"""Vanner"" looks like ""manner""",check spelling
+horse-breeds,spelling,medium,Galiceño,"""Galice"" looks like ""alice""",check spelling
+horse-breeds,spelling,medium,Karachai,"""Karachai"" looks like ""karachi""",check spelling
+horse-breeds,spelling,medium,Kinsky,"""Kinsky"" looks like ""kinky""",check spelling
+horse-breeds,spelling,medium,Kisber Felver,"""Felver"" looks like ""fever""",check spelling
+horse-breeds,spelling,medium,Losino,"""Losino"" looks like ""losing""",check spelling
+horse-breeds,spelling,medium,Pleven,"""Pleven"" looks like ""eleven""",check spelling
+horse-breeds,spelling,medium,Purosangue Orientale,"""Orientale"" looks like ""oriental""",check spelling
+horse-breeds,spelling,medium,Spanish Jennet,"""Jennet"" looks like ""jenner""",check spelling
+horse-breeds,outdated term,medium,Gypsy Vanner,"Contains ""gypsy""","current name as main answer, old one as alias"
+horse-breeds,outdated term,medium,Gypsy,"Contains ""gypsy""","current name as main answer, old one as alias"
+horse-breeds,tier,medium,Altèr Real,"Bronze, but the name is rare in English text",check it's a first-thought answer
+horse-breeds,platinum,low,Cavallo Romano della Maremma Laziale,No hand-picked Platinum yet,hand-pick a Platinum
+snakes,possible duplicate,low,Pine Snake / Pipe Snake,One letter apart: a typo or a real pair?,check
+snakes,possible duplicate,low,Pine Snake / Vine Snake,One letter apart: a typo or a real pair?,check
+snakes,spelling,medium,Taipan,"""Taipan"" looks like ""taiwan""",check spelling
+snakes,spelling,medium,Inland Taipan,"""Taipan"" looks like ""taiwan""",check spelling
+snakes,spelling,medium,Coastal Taipan,"""Taipan"" looks like ""taiwan""",check spelling
+snakes,spelling,medium,Wagler's Pit Viper,"""Wagler"" looks like ""wagner""",check spelling
+snakes,platinum,low,Meadow Viper,No hand-picked Platinum yet,hand-pick a Platinum
+constellations,spelling,medium,Bootes,"""Bootes"" looks like ""boots""",check spelling
+constellations,spelling,medium,Octans,"""Octans"" looks like ""oceans""",check spelling
+constellations,spelling,medium,Pictor,"""Pictor"" looks like ""victor""",check spelling
+constellations,spelling,medium,Puppis,"""Puppis"" looks like ""puppies""",check spelling
+constellations,spelling,medium,Serpens,"""Serpens"" looks like ""serpent""",check spelling
+constellations,platinum,low,Piscis Austrinus,No hand-picked Platinum yet,hand-pick a Platinum
+constellations,size,medium,88 core answers,Level 3 wants at least 100,widen or merge
+egyptian-gods,possible duplicate,low,Qebehsenuef / Qebeḥsenuf,One letter apart: a typo or a real pair?,check
+egyptian-gods,spelling,medium,Bastet,"""Bastet"" looks like ""basket""",check spelling
+egyptian-gods,spelling,medium,Swenet,"""Swenet"" looks like ""sweet""",check spelling
+egyptian-gods,spelling,medium,Tafner,"""Tafner"" looks like ""tanner""",check spelling
+egyptian-gods,platinum,low,Nekhbet (Nekhebit),No hand-picked Platinum yet,hand-pick a Platinum
+sea-creatures,spelling,medium,Blenny,"""Blenny"" looks like ""benny""",check spelling
+sea-creatures,platinum,low,Bonefish,No hand-picked Platinum yet,hand-pick a Platinum
+kitchen-tools,spelling,medium,Cherry Pitter,"""Pitter"" looks like ""bitter""",check spelling
+kitchen-tools,spelling,medium,Tea Infuser,"""Infuser"" looks like ""infused""",check spelling
+kitchen-tools,spelling,medium,Milk Frother,"""Frother"" looks like ""brother""",check spelling
+kitchen-tools,spelling,medium,Jigger,"""Jigger"" looks like ""bigger""",check spelling
+kitchen-tools,spelling,medium,Baster,"""Baster"" looks like ""master""",check spelling
+kitchen-tools,spelling,medium,Sifter,"""Sifter"" looks like ""sister""",check spelling
+kitchen-tools,spelling,medium,Zester,"""Zester"" looks like ""lester""",check spelling
+kitchen-tools,spelling,medium,Karahi,"""Karahi"" looks like ""karachi""",check spelling
+kitchen-tools,spelling,medium,Egg Piercer,"""Piercer"" looks like ""pierce""",check spelling
+kitchen-tools,spelling,medium,Donabe,"""Donabe"" looks like ""donate""",check spelling
+kitchen-tools,spelling,medium,Citrus Reamer,"""Reamer"" looks like ""reader""",check spelling
+kitchen-tools,spelling,medium,Dallah,"""Dallah"" looks like ""dallas""",check spelling
+clothing,platinum,low,Pinafore,No hand-picked Platinum yet,hand-pick a Platinum
+candy,spelling,medium,Whoppers,"""Whoppers"" looks like ""shoppers""",check spelling
+candy,spelling,medium,Mentos,"""Mentos"" looks like ""mentor""",check spelling
+candy,spelling,medium,Trolli,"""Trolli"" looks like ""troll""",check spelling
+candy,platinum,low,Bonbon,No hand-picked Platinum yet,hand-pick a Platinum
+world-capitals,possible duplicate,low,Kingston / Kingstown,One letter apart: a typo or a real pair?,check
+world-capitals,outdated name,high,Kiev,"Now Kyiv: make that the main answer, keep this as an alias",rename
+world-capitals,platinum,low,Sri Jayawardenepura Kotte,No hand-picked Platinum yet,hand-pick a Platinum
+nba-teams,platinum,low,Philadelphia 76ers,No hand-picked Platinum yet,hand-pick a Platinum
+nba-teams,size,medium,30 core answers,Level 2 wants at least 80,widen or merge
+mlb-teams,platinum,low,Arizona Diamondbacks,No hand-picked Platinum yet,hand-pick a Platinum
+mlb-teams,size,medium,30 core answers,Level 2 wants at least 80,widen or merge
+us-presidents,possible duplicate,low,George H. W. Bush / George W. Bush,One letter apart: a typo or a real pair?,check
+us-presidents,platinum,low,Millard Fillmore,No hand-picked Platinum yet,hand-pick a Platinum
+us-presidents,size,medium,45 core answers,Level 2 wants at least 80,widen or merge
+music-genres,possible duplicate,low,New rave / New Wave,One letter apart: a typo or a real pair?,check
+music-genres,spelling,medium,Screamo,"""Screamo"" looks like ""scream""",check spelling
+music-genres,spelling,medium,Hardbag,"""Hardbag"" looks like ""handbag""",check spelling
+music-genres,spelling,medium,Madchester,"""Madchester"" looks like ""manchester""",check spelling
+music-genres,spelling,medium,Makina,"""Makina"" looks like ""making""",check spelling
+music-genres,spelling,medium,Yorkshire Bleeps and Bass,"""Bleeps"" looks like ""sleeps""",check spelling
+music-genres,platinum,low,Minimal house/Microhouse,No hand-picked Platinum yet,hand-pick a Platinum
+music-genres,size,medium,428 core answers,Core this long puts obscure answers in Bronze and Gold,"cap the core, move the rest to the deep tail"
+board-games,spelling,medium,Pictionary,"""Pictionary"" looks like ""dictionary""",check spelling
+board-games,spelling,medium,Stratego,"""Stratego"" looks like ""strategy""",check spelling
+board-games,spelling,medium,Afrikan tähti,"""Afrikan"" looks like ""african""",check spelling
+board-games,spelling,medium,Blankety Blank,"""Blankety"" looks like ""blanket""",check spelling
+board-games,spelling,medium,Fictionary,"""Fictionary"" looks like ""dictionary""",check spelling
+board-games,spelling,medium,Die Macher,"""Macher"" looks like ""maher""",check spelling
+board-games,spelling,medium,Mexica,"""Mexica"" looks like ""mexico""",check spelling
+board-games,spelling,medium,Terra Mystica,"""Mystica"" looks like ""mystic""",check spelling
+board-games,spelling,medium,Upwords,"""Upwords"" looks like ""upwards""",check spelling
+board-games,alias format,low,axis & allies,1 aliases have capitals or punctuation in the file,"lowercase, no punctuation"
+board-games,platinum,low,Mensch ärgere dich nicht,No hand-picked Platinum yet,hand-pick a Platinum
+breads-pastries,duplicate,high,Rugbrød / Rugbrod,"Same name after accents, case and plurals are ignored",merge
+breads-pastries,alias collision,high,An-doughnut (An-doughnut and Donut),One spelling counts for two answers,merge or drop the alias
+breads-pastries,alias collision,high,Rugbrod (Rugbrod and Rugbrød),One spelling counts for two answers,merge or drop the alias
+breads-pastries,possible duplicate,low,Bombolone / Bomboloni,One letter apart: a typo or a real pair?,check
+breads-pastries,possible duplicate,low,Pletzel / Pretzel,One letter apart: a typo or a real pair?,check
+breads-pastries,possible duplicate,low,Sfogliatella / Sfogliatelle,One letter apart: a typo or a real pair?,check
+breads-pastries,spelling,medium,Lavash,"""Lavash"" looks like ""lavish""",check spelling
+breads-pastries,spelling,medium,Stollen,"""Stollen"" looks like ""stolen""",check spelling
+breads-pastries,spelling,medium,Palmier,"""Palmier"" looks like ""palmer""",check spelling
+breads-pastries,spelling,medium,Samosa,"""Samosa"" looks like ""samoa""",check spelling
+breads-pastries,spelling,medium,Crumpet,"""Crumpet"" looks like ""trumpet""",check spelling
+breads-pastries,spelling,medium,Barbari bread,"""Barbari"" looks like ""barbara""",check spelling
+breads-pastries,spelling,medium,Pan de muerto,"""muerto"" looks like ""puerto""",check spelling
+breads-pastries,spelling,medium,Pain de campagne,"""campagne"" looks like ""champagne""",check spelling
+breads-pastries,spelling,medium,Batard,"""Batard"" looks like ""bastard""",check spelling
+breads-pastries,spelling,medium,Colomba di Pasqua,"""Colomba"" looks like ""colombia""",check spelling
+breads-pastries,spelling,medium,Langos,"""Langos"" looks like ""lagos""",check spelling
+breads-pastries,spelling,medium,Pandoro,"""Pandoro"" looks like ""pandora""",check spelling
+breads-pastries,spelling,medium,Galette,"""Galette"" looks like ""palette""",check spelling
+breads-pastries,spelling,medium,Taboon bread,"""Taboon"" looks like ""taboo""",check spelling
+breads-pastries,spelling,medium,Corone,"""Corone"" looks like ""coroner""",check spelling
+breads-pastries,spelling,medium,Samoon,"""Samoon"" looks like ""saloon""",check spelling
+breads-pastries,spelling,medium,Krachel,"""Krachel"" looks like ""rachel""",check spelling
+breads-pastries,spelling,medium,Punsch-roll,"""Punsch"" looks like ""punch""",check spelling
+breads-pastries,spelling,medium,Pâté Lorrain,"""Lorrain"" looks like ""lorraine""",check spelling
+breads-pastries,spelling,medium,Spanisch Brötli,"""Spanisch"" looks like ""spanish""",check spelling
+breads-pastries,spelling,medium,Shakoy,"""Shakoy"" looks like ""shaky""",check spelling
+breads-pastries,spelling,medium,Hoggan,"""Hoggan"" looks like ""hogan""",check spelling
+breads-pastries,spelling,medium,Dhebra,"""Dhebra"" looks like ""debra""",check spelling
+breads-pastries,spelling,medium,Graffe napoletane,"""Graffe"" looks like ""giraffe""",check spelling
+breads-pastries,spelling,medium,Banket,"""Banket"" looks like ""blanket""",check spelling
+breads-pastries,spelling,medium,Pain Au Levain,"""Levain"" looks like ""levin""",check spelling
+breads-pastries,outdated term,medium,Gypsy tart,"Contains ""gypsy""","current name as main answer, old one as alias"
+breads-pastries,tier,medium,Grissini,"Bronze, but the name is rare in English text",check it's a first-thought answer
+breads-pastries,tier,medium,Semla,"Bronze, but the name is rare in English text",check it's a first-thought answer
+breads-pastries,tier,medium,Kulich,"Bronze, but the name is rare in English text",check it's a first-thought answer
+breads-pastries,tier,medium,Pączki,"Bronze, but the name is rare in English text",check it's a first-thought answer
+breads-pastries,tier,medium,Frybread,"Bronze, but the name is rare in English text",check it's a first-thought answer
+breads-pastries,size,medium,679 core answers,Core this long puts obscure answers in Bronze and Gold,"cap the core, move the rest to the deep tail"
+rivers,spelling,medium,Angara,"""Angara"" looks like ""ankara""",check spelling
+rivers,spelling,medium,Northern Salado,"""Salado"" looks like ""salad""",check spelling
+rivers,spelling,medium,Yalong,"""Yalong"" looks like ""along""",check spelling
+rivers,spelling,medium,Seversky Donets,"""Donets"" looks like ""donuts""",check spelling
+rivers,outdated term,medium,Negro,"Contains ""negro""","current name as main answer, old one as alias"
+rivers,tier,medium,Kızıl,"Bronze, but the name is rare in English text",check it's a first-thought answer
+rivers,platinum,low,Jialing River,No hand-picked Platinum yet,hand-pick a Platinum
+scientists,possible duplicate,low,Hans Christian Oersted / Hans Christian Orsted,One letter apart: a typo or a real pair?,check
+scientists,spelling,medium,Leonhard Euler,"""Leonhard"" looks like ""leonard""",check spelling
+scientists,spelling,medium,Wernher von Braun,"""Wernher"" looks like ""werner""",check spelling
+scientists,spelling,medium,Christiaan Huygens,"""Christiaan"" looks like ""christian""",check spelling
+scientists,spelling,medium,Antonie van Leeuwenhoek,"""Antonie"" looks like ""antonio""",check spelling
+scientists,spelling,medium,Antony Hewish,"""Hewish"" looks like ""jewish""",check spelling
+scientists,spelling,medium,Hendrik Antoon Lorentz,"""Antoon"" looks like ""anton""",check spelling
+scientists,spelling,medium,Jan Baptist von Helmont,"""Helmont"" looks like ""belmont""",check spelling
+scientists,spelling,medium,Jane Marcet,"""Marcet"" looks like ""market""",check spelling
+scientists,spelling,medium,Maria Gaetana Agnesi,"""Agnesi"" looks like ""agnes""",check spelling
+scientists,spelling,medium,Mary Anning,"""Anning"" looks like ""manning""",check spelling
+scientists,spelling,medium,Pierre de Fermat,"""Fermat"" looks like ""format""",check spelling
+scientists,spelling,medium,Sheldon Lee Glashow,"""Glashow"" looks like ""glasgow""",check spelling
+scientists,spelling,medium,Thabit ibn Qurra,"""Thabit"" looks like ""habit""",check spelling
+scientists,spelling,medium,Thomas Newcomen,"""Newcomen"" looks like ""newcomer""",check spelling
+scientists,spelling,medium,Wilhelm Ostwald,"""Ostwald"" looks like ""oswald""",check spelling
+scientists,platinum,low,Christiane Nusslein-Volhard,No hand-picked Platinum yet,hand-pick a Platinum
+norse-myth,duplicate,high,Skadi / Skaði,"Same name after accents, case and plurals are ignored",merge
+norse-myth,duplicate,high,Hodr / Höðr,"Same name after accents, case and plurals are ignored",merge
+norse-myth,duplicate,high,Hoenir / Hœnir,"Same name after accents, case and plurals are ignored",merge
+norse-myth,alias collision,high,Hermóðr (Hermóðr and Hermod),One spelling counts for two answers,merge or drop the alias
+norse-myth,alias collision,high,Höðr (Höðr and Hodr),One spelling counts for two answers,merge or drop the alias
+norse-myth,alias collision,high,Hœnir (Hœnir and Hoenir),One spelling counts for two answers,merge or drop the alias
+norse-myth,alias collision,high,Njörðr (Njörðr and Njord),One spelling counts for two answers,merge or drop the alias
+norse-myth,alias collision,high,Viðarr (Viðarr and Vidar),One spelling counts for two answers,merge or drop the alias
+norse-myth,alias collision,high,Gerðr (Gerðr and Gerd),One spelling counts for two answers,merge or drop the alias
+norse-myth,alias collision,high,Iðunn (Iðunn and Idun),One spelling counts for two answers,merge or drop the alias
+norse-myth,alias collision,high,Skaði (Skaði and Skadi),One spelling counts for two answers,merge or drop the alias
+norse-myth,spelling,medium,Vanaheim,"""Vanaheim"" looks like ""anaheim""",check spelling
+norse-myth,spelling,medium,Brokkr,"""Brokkr"" looks like ""broker""",check spelling
+norse-myth,tier,medium,Heimdallr,"Bronze, but the name is rare in English text",check it's a first-thought answer
+norse-myth,platinum,low,Svartalfheim,No hand-picked Platinum yet,hand-pick a Platinum
+art-movements,possible duplicate,low,Manierism / Mannerism,One letter apart: a typo or a real pair?,check
+art-movements,possible duplicate,low,Pointilism / Pointillism,One letter apart: a typo or a real pair?,check
+art-movements,possible duplicate,low,Tachism / Tachisme,One letter apart: a typo or a real pair?,check
+art-movements,spelling,medium,Die Brucke,"""Brucke"" looks like ""bruce""",check spelling
+art-movements,spelling,medium,Art Informel,"""Informel"" looks like ""informed""",check spelling
+art-movements,spelling,medium,Immagine&poesia,"""Immagine"" looks like ""imagine""",check spelling
+art-movements,spelling,medium,Nouveau Realisme,"""Realisme"" looks like ""realise""",check spelling
+art-movements,spelling,medium,Purism,"""Purism"" looks like ""prism""",check spelling
+art-movements,platinum,low,Stuckism International,No hand-picked Platinum yet,hand-pick a Platinum
+roman-gods,spelling,medium,Febris,"""Febris"" looks like ""debris""",check spelling
+roman-gods,spelling,medium,Consus,"""Consus"" looks like ""census""",check spelling
+roman-gods,platinum,low,Sterquilinus,No hand-picked Platinum yet,hand-pick a Platinum
+roman-gods,size,medium,85 core answers,Level 3 wants at least 100,widen or merge
+pro-teams,alias format,low,"New York Yankees, NY Yankees, Dallas Cowboys, Los Angeles Lakers, LA Lakers, Minneapolis Lakers, Boston Red Sox, Chicago Bulls ...",508 aliases have capitals or punctuation in the file,"lowercase, no punctuation"
+gods,spelling,medium,Bastet,"""Bastet"" looks like ""basket""",check spelling
+gods,spelling,medium,Themis,"""Themis"" looks like ""themes""",check spelling
+gods,spelling,medium,Oceanus,"""Oceanus"" looks like ""oceans""",check spelling
+gods,spelling,medium,Deimos,"""Deimos"" looks like ""demos""",check spelling
+gods,spelling,medium,Harmonia,"""Harmonia"" looks like ""harmonic""",check spelling
+gods,spelling,medium,Thetis,"""Thetis"" looks like ""thesis""",check spelling
+gods,spelling,medium,Juventas,"""Juventas"" looks like ""juventus""",check spelling
+gods,spelling,medium,Consus,"""Consus"" looks like ""census""",check spelling
+jobs,possible duplicate,low,Sawing Machine Operator / Sewing Machine Operator,One letter apart: a typo or a real pair?,check
+jobs,spelling,medium,Architectural Drafter,"""Drafter"" looks like ""drafted""",check spelling
+jobs,spelling,medium,Barback,"""Barback"" looks like ""barack""",check spelling
+jobs,spelling,medium,Civil Drafter,"""Drafter"" looks like ""drafted""",check spelling
+jobs,spelling,medium,Dinkey Operator,"""Dinkey"" looks like ""donkey""",check spelling
+jobs,spelling,medium,Drafter,"""Drafter"" looks like ""drafted""",check spelling
+jobs,spelling,medium,Electrical Electronics Drafter,"""Drafter"" looks like ""drafted""",check spelling
+jobs,spelling,medium,Etcher,"""Etcher"" looks like ""ether""",check spelling
+jobs,spelling,medium,Fabric Mender,"""Mender"" looks like ""gender""",check spelling
+jobs,spelling,medium,Faller,"""Faller"" looks like ""fallen""",check spelling
+jobs,spelling,medium,Fence Erector,"""Erector"" looks like ""rector""",check spelling
+jobs,spelling,medium,Garment Mender,"""Mender"" looks like ""gender""",check spelling
+jobs,spelling,medium,Hand Packager,"""Packager"" looks like ""package""",check spelling
+jobs,spelling,medium,Measurer,"""Measurer"" looks like ""measures""",check spelling
+jobs,spelling,medium,Mechanical Drafter,"""Drafter"" looks like ""drafted""",check spelling
+jobs,spelling,medium,Merchandise Displayer,"""Displayer"" looks like ""displayed""",check spelling
+jobs,spelling,medium,Metal Pourer,"""Pourer"" looks like ""poured""",check spelling
+jobs,spelling,medium,Molder,"""Molder"" looks like ""older""",check spelling
+jobs,spelling,medium,Petroleum Gauger,"""Gauger"" looks like ""gauge""",check spelling
+jobs,spelling,medium,Scaler,"""Scaler"" looks like ""scale""",check spelling
+jobs,spelling,medium,Slaughterer,"""Slaughterer"" looks like ""slaughtered""",check spelling
+jobs,spelling,medium,Tamping Equipment Operator,"""Tamping"" looks like ""camping""",check spelling
+jobs,spelling,medium,Weigher,"""Weigher"" looks like ""weighed""",check spelling
+jobs,platinum,low,Merchandise Displayer,No hand-picked Platinum yet,hand-pick a Platinum
+jobs,size,medium,1001 core answers,Core this long puts obscure answers in Bronze and Gold,"cap the core, move the rest to the deep tail"
+trees,spelling,medium,Paperbark,"""Paperbark"" looks like ""paperback""",check spelling
+trees,spelling,medium,Paperbark Maple,"""Paperbark"" looks like ""paperback""",check spelling
+trees,platinum,low,Bigtooth Aspen,No hand-picked Platinum yet,hand-pick a Platinum
+empires,possible duplicate,low,Jin Dynasty / Qin Dynasty,One letter apart: a typo or a real pair?,check
+empires,possible duplicate,low,Ming Dynasty / Qing Dynasty,One letter apart: a typo or a real pair?,check
+empires,possible duplicate,low,Qin Dynasty / Qing Dynasty,One letter apart: a typo or a real pair?,check
+empires,platinum,low,Khazar Khaganate,No hand-picked Platinum yet,hand-pick a Platinum
+classical-composers,spelling,medium,Nikolai Rimsky-Korsakov,"""Rimsky"" looks like ""risky""",check spelling
+classical-composers,spelling,medium,Tomaso Albinoni,"""Tomaso"" looks like ""tomato""",check spelling
+classical-composers,spelling,medium,Josquin des Prez,"""Josquin"" looks like ""joaquin""",check spelling
+classical-composers,spelling,medium,Hildegard of Bingen,"""Bingen"" looks like ""binge""",check spelling
+classical-composers,spelling,medium,Heitor Villa-Lobos,"""Heitor"" looks like ""hector""",check spelling
+classical-composers,spelling,medium,Anton Webern,"""Webern"" looks like ""weber""",check spelling
+classical-composers,spelling,medium,Henryk Gorecki,"""Henryk"" looks like ""henry""",check spelling
+classical-composers,spelling,medium,Orlande de Lassus,"""Orlande"" looks like ""orlando""",check spelling
+classical-composers,spelling,medium,Edgard Varese,"""Edgard"" looks like ""edward""",check spelling
+classical-composers,platinum,low,Morten Lauridsen,No hand-picked Platinum yet,hand-pick a Platinum
+superheroes,platinum,low,Stargirl,No hand-picked Platinum yet,hand-pick a Platinum
+freshwater-fish,spelling,medium,Barbel,"""Barbel"" looks like ""barrel""",check spelling
+freshwater-fish,spelling,medium,Darter,"""Darter"" looks like ""carter""",check spelling
+freshwater-fish,spelling,medium,Dolly Varden,"""Varden"" looks like ""garden""",check spelling
+freshwater-fish,spelling,medium,Crucian Carp,"""Crucian"" looks like ""crucial""",check spelling
+freshwater-fish,spelling,medium,Longear Sunfish,"""Longear"" looks like ""longer""",check spelling
+freshwater-fish,spelling,medium,Johnny Darter,"""Darter"" looks like ""carter""",check spelling
+freshwater-fish,spelling,medium,Rainbow Darter,"""Darter"" looks like ""carter""",check spelling
+freshwater-fish,spelling,medium,Snail Darter,"""Darter"" looks like ""carter""",check spelling
+freshwater-fish,spelling,medium,Fountain Darter,"""Darter"" looks like ""carter""",check spelling
+freshwater-fish,spelling,medium,Redtail Catfish,"""Redtail"" looks like ""retail""",check spelling
+freshwater-fish,platinum,low,Ropefish,No hand-picked Platinum yet,hand-pick a Platinum
+world-war-battles,spelling,medium,Battle of Dogger Bank,"""Dogger"" looks like ""dagger""",check spelling
+world-war-battles,spelling,medium,Battle of the Mareth Line,"""Mareth"" looks like ""gareth""",check spelling
+world-war-battles,spelling,medium,Battle of the Colmar Pocket,"""Colmar"" looks like ""collar""",check spelling
+world-war-battles,platinum,low,Battle of Bellewaarde,No hand-picked Platinum yet,hand-pick a Platinum
+units-of-measurement,spelling,medium,Candela,"""Candela"" looks like ""mandela""",check spelling
+units-of-measurement,spelling,medium,Radian,"""Radian"" looks like ""radiant""",check spelling
+units-of-measurement,platinum,low,Electronvolt,No hand-picked Platinum yet,hand-pick a Platinum
+canadian-places,platinum,low,Edmundston,No hand-picked Platinum yet,hand-pick a Platinum
+harry-potter,spelling,medium,Kreacher,"""Kreacher"" looks like ""preacher""",check spelling
+harry-potter,spelling,medium,Alicia Spinnet,"""Spinnet"" looks like ""spinner""",check spelling
+harry-potter,spelling,medium,Alecto Carrow,"""Carrow"" looks like ""narrow""",check spelling
+harry-potter,spelling,medium,Amycus Carrow,"""Carrow"" looks like ""narrow""",check spelling
+harry-potter,spelling,medium,Pius Thicknesse,"""Thicknesse"" looks like ""thickness""",check spelling
+harry-potter,spelling,medium,Ludo Bagman,"""Bagman"" looks like ""batman""",check spelling
+harry-potter,spelling,medium,Nicolas Flamel,"""Flamel"" looks like ""flame""",check spelling
+harry-potter,platinum,low,Pigwidgeon,No hand-picked Platinum yet,hand-pick a Platinum
+potato-dishes,possible duplicate,low,Mashed Potatoes / Smashed Potatoes,One letter apart: a typo or a real pair?,check
+potato-dishes,spelling,medium,Latkes,"""Latkes"" looks like ""lakes""",check spelling
+potato-dishes,spelling,medium,Samosa,"""Samosa"" looks like ""samoa""",check spelling
+potato-dishes,spelling,medium,Patatas Bravas,"""Bravas"" looks like ""braves""",check spelling
+potato-dishes,spelling,medium,Stovies,"""Stovies"" looks like ""stories""",check spelling
+potato-dishes,platinum,low,Patatas a lo Pobre,No hand-picked Platinum yet,hand-pick a Platinum
+chess-terms,spelling,medium,Castling,"""Castling"" looks like ""casting""",check spelling
+chess-terms,spelling,medium,Englund Gambit,"""Englund"" looks like ""england""",check spelling
+chess-terms,spelling,medium,Brilliancy,"""Brilliancy"" looks like ""brilliance""",check spelling
+chess-terms,alias format,low,j'adoube,1 aliases have capitals or punctuation in the file,"lowercase, no punctuation"
+chess-terms,platinum,low,Boden's Mate,No hand-picked Platinum yet,hand-pick a Platinum
+shakespeare-characters,possible duplicate,low,Claudio / Claudius,One letter apart: a typo or a real pair?,check
+shakespeare-characters,possible duplicate,low,Henry IV / Henry V,One letter apart: a typo or a real pair?,check
+shakespeare-characters,possible duplicate,low,Henry IV / Henry VI,One letter apart: a typo or a real pair?,check
+shakespeare-characters,possible duplicate,low,Mariana / Marina,One letter apart: a typo or a real pair?,check
+shakespeare-characters,possible duplicate,low,Richard II / Richard III,One letter apart: a typo or a real pair?,check
+shakespeare-characters,spelling,medium,Benedick,"""Benedick"" looks like ""benedict""",check spelling
+shakespeare-characters,spelling,medium,Katherina,"""Katherina"" looks like ""katherine""",check spelling
+shakespeare-characters,spelling,medium,Baptista,"""Baptista"" looks like ""baptist""",check spelling
+shakespeare-characters,spelling,medium,Launce,"""Launce"" looks like ""launch""",check spelling
+shakespeare-characters,spelling,medium,Berowne,"""Berowne"" looks like ""browne""",check spelling
+shakespeare-characters,platinum,low,Berowne,No hand-picked Platinum yet,hand-pick a Platinum
+camping-gear,platinum,low,Walkie Talkies,No hand-picked Platinum yet,hand-pick a Platinum
+philosophers,spelling,medium,Herbert Marcuse,"""Marcuse"" looks like ""marcus""",check spelling
+philosophers,spelling,medium,Karl Jaspers,"""Jaspers"" looks like ""jasper""",check spelling
+philosophers,platinum,low,Paul Ricoeur,No hand-picked Platinum yet,hand-pick a Platinum
+spacecraft,possible duplicate,low,Artemis I / Artemis II,One letter apart: a typo or a real pair?,check
+spacecraft,possible duplicate,low,Artemis II / Artemis III,One letter apart: a typo or a real pair?,check
+spacecraft,spelling,medium,Venera,"""Venera"" looks like ""genera""",check spelling
+spacecraft,spelling,medium,LCROSS,"""LCROSS"" looks like ""across""",check spelling
+spacecraft,spelling,medium,Venera 4,"""Venera"" looks like ""genera""",check spelling
+spacecraft,spelling,medium,Venera 7,"""Venera"" looks like ""genera""",check spelling
+spacecraft,spelling,medium,Venera 9,"""Venera"" looks like ""genera""",check spelling
+spacecraft,spelling,medium,Venera 13,"""Venera"" looks like ""genera""",check spelling
+spacecraft,spelling,medium,Venera 14,"""Venera"" looks like ""genera""",check spelling
+spacecraft,platinum,low,Inspiration4,No hand-picked Platinum yet,hand-pick a Platinum
+burger-chains,spelling,medium,Hardee's,"""Hardee"" looks like ""harder""",check spelling
+burger-chains,platinum,low,Beefy's,No hand-picked Platinum yet,hand-pick a Platinum
+mythical-creatures,spelling,medium,Selkie,"""Selkie"" looks like ""selfie""",check spelling
+mythical-creatures,spelling,medium,Typhon,"""Typhon"" looks like ""typhoon""",check spelling
+mythical-creatures,spelling,medium,Wampus Cat,"""Wampus"" looks like ""campus""",check spelling
+mythical-creatures,platinum,low,Patupaiarehe,No hand-picked Platinum yet,hand-pick a Platinum
+volcanoes,possible duplicate,low,Mount Apo / Mount Aso,One letter apart: a typo or a real pair?,check
+volcanoes,spelling,medium,Mount Ontake,"""Ontake"" looks like ""intake""",check spelling
+volcanoes,spelling,medium,Arenal,"""Arenal"" looks like ""arena""",check spelling
+volcanoes,spelling,medium,Nevado del Ruiz,"""Nevado"" looks like ""nevada""",check spelling
+volcanoes,spelling,medium,Ojos del Salado,"""Salado"" looks like ""salad""",check spelling
+volcanoes,spelling,medium,Lascar,"""Lascar"" looks like ""nascar""",check spelling
+volcanoes,spelling,medium,Methana,"""Methana"" looks like ""methane""",check spelling
+volcanoes,spelling,medium,Vulcano,"""Vulcano"" looks like ""volcano""",check spelling
+volcanoes,spelling,medium,Valles Caldera,"""Valles"" looks like ""valley""",check spelling
+volcanoes,platinum,low,Showa-shinzan,No hand-picked Platinum yet,hand-pick a Platinum
+casino-games,spelling,medium,Pari-Mutuel Betting,"""Mutuel"" looks like ""mutual""",check spelling
+casino-games,spelling,medium,Trente et Quarante,"""Trente"" looks like ""trent""",check spelling
+tech-companies,spelling,medium,Rivian,"""Rivian"" looks like ""vivian""",check spelling
+tech-companies,platinum,low,Rivian,No hand-picked Platinum yet,hand-pick a Platinum
+broadway-musicals,spelling,medium,Shucked,"""Shucked"" looks like ""shocked""",check spelling
+broadway-musicals,outdated term,medium,Gypsy,"Contains ""gypsy""","current name as main answer, old one as alias"
+broadway-musicals,platinum,low,Candide,No hand-picked Platinum yet,hand-pick a Platinum
+weather-events,spelling,medium,Pileus,"""Pileus"" looks like ""piles""",check spelling
+weather-events,spelling,medium,Elephanta,"""Elephanta"" looks like ""elephant""",check spelling
+weather-events,spelling,medium,Suetes,"""Suetes"" looks like ""suites""",check spelling
+weather-events,spelling,medium,Souther,"""Souther"" looks like ""southern""",check spelling
+luxury-brands,spelling,medium,Bulgari,"""Bulgari"" looks like ""bulgaria""",check spelling
+luxury-brands,spelling,medium,Pagani,"""Pagani"" looks like ""pagan""",check spelling
+luxury-brands,spelling,medium,Persol,"""Persol"" looks like ""person""",check spelling
+luxury-brands,spelling,medium,Moscot,"""Moscot"" looks like ""moscow""",check spelling
+luxury-brands,spelling,medium,Garrett Leight,"""Leight"" looks like ""light""",check spelling
+luxury-brands,spelling,medium,Domaine de la Romanee-Conti,"""Romanee"" looks like ""romance""",check spelling
+luxury-brands,spelling,medium,Galeries Lafayette,"""Galeries"" looks like ""galleries""",check spelling
+luxury-brands,spelling,medium,Belmond,"""Belmond"" looks like ""belmont""",check spelling
+luxury-brands,spelling,medium,Mackage,"""Mackage"" looks like ""package""",check spelling
+luxury-brands,spelling,medium,Dsquared2,"""Dsquared"" looks like ""squared""",check spelling
+luxury-brands,outdated term,medium,Mandarin Oriental,"Contains ""oriental""","current name as main answer, old one as alias"
+luxury-brands,platinum,low,Bosendorfer,No hand-picked Platinum yet,hand-pick a Platinum
+lost-countries,possible duplicate,low,Ming Dynasty / Qing Dynasty,One letter apart: a typo or a real pair?,check
+lost-countries,spelling,medium,Bactria,"""Bactria"" looks like ""bacteria""",check spelling
+lost-countries,spelling,medium,Trucial States,"""Trucial"" looks like ""crucial""",check spelling
+lost-countries,outdated name,high,Rhodesia,"Now Zimbabwe: make that the main answer, keep this as an alias",rename
+lost-countries,outdated name,high,Macedonia,"Now North Macedonia: make that the main answer, keep this as an alias",rename
+lost-countries,outdated name,high,Persia,"Now Iran: make that the main answer, keep this as an alias",rename
+lost-countries,outdated name,high,Burma,"Now Myanmar: make that the main answer, keep this as an alias",rename
+lost-countries,outdated name,high,Ceylon,"Now Sri Lanka: make that the main answer, keep this as an alias",rename
+lost-countries,outdated name,high,Siam,"Now Thailand: make that the main answer, keep this as an alias",rename
+lost-countries,outdated name,high,Zaire,"Now Democratic Republic of the Congo: make that the main answer, keep this as an alias",rename
+lost-countries,outdated name,high,Upper Volta,"Now Burkina Faso: make that the main answer, keep this as an alias",rename
+lost-countries,outdated name,high,Kampuchea,"Now Cambodia: make that the main answer, keep this as an alias",rename
+lost-countries,outdated name,high,Bechuanaland,"Now Botswana: make that the main answer, keep this as an alias",rename
+lost-countries,outdated name,high,Basutoland,"Now Lesotho: make that the main answer, keep this as an alias",rename
+lost-countries,outdated name,high,East Pakistan,"Now Bangladesh: make that the main answer, keep this as an alias",rename
+lost-countries,platinum,low,Stellaland,No hand-picked Platinum yet,hand-pick a Platinum
+classic-cartoons,spelling,medium,Fraggle Rock,"""Fraggle"" looks like ""fragile""",check spelling
+classic-cartoons,spelling,medium,Histeria!,"""Histeria"" looks like ""hysteria""",check spelling
+classic-cartoons,platinum,low,Cardcaptors,No hand-picked Platinum yet,hand-pick a Platinum
+native-nations,spelling,medium,Missouria,"""Missouria"" looks like ""missouri""",check spelling
+native-nations,spelling,medium,Gros Ventre,"""Ventre"" looks like ""centre""",check spelling
+native-nations,spelling,medium,Lumbee,"""Lumbee"" looks like ""lumber""",check spelling
+native-nations,platinum,low,Tutelo,No hand-picked Platinum yet,hand-pick a Platinum
+breakfast-cereals,possible duplicate,low,Weetabix / Weet-Bix,One letter apart: a typo or a real pair?,check
+breakfast-cereals,spelling,medium,Frosted Mini-Wheats,"""Wheats"" looks like ""wheat""",check spelling
+breakfast-cereals,spelling,medium,Golden Grahams,"""Grahams"" looks like ""graham""",check spelling
+breakfast-cereals,alias format,low,oh's,1 aliases have capitals or punctuation in the file,"lowercase, no punctuation"
+breakfast-cereals,platinum,low,Weet-Bix,No hand-picked Platinum yet,hand-pick a Platinum
+farm-animals,spelling,medium,Pullet,"""Pullet"" looks like ""pulled""",check spelling
+farm-animals,outdated name,high,Turkey,"Now Türkiye: make that the main answer, keep this as an alias",rename
+farm-animals,platinum,low,Huacaya Alpaca,No hand-picked Platinum yet,hand-pick a Platinum
+courtroom-terms,spelling,medium,Allocution,"""Allocution"" looks like ""allocation""",check spelling
+courtroom-terms,spelling,medium,Recusal,"""Recusal"" looks like ""refusal""",check spelling
+courtroom-terms,platinum,low,Recusal,No hand-picked Platinum yet,hand-pick a Platinum
+simpsons-characters,spelling,medium,Barney Gumble,"""Gumble"" looks like ""humble""",check spelling
+simpsons-characters,spelling,medium,Hans Moleman,"""Moleman"" looks like ""coleman""",check spelling
+simpsons-characters,spelling,medium,Brandine,"""Brandine"" looks like ""branding""",check spelling
+simpsons-characters,spelling,medium,Lurleen Lumpkin,"""Lumpkin"" looks like ""pumpkin""",check spelling
+simpsons-characters,spelling,medium,Drederick Tatum,"""Drederick"" looks like ""frederick""",check spelling
+simpsons-characters,spelling,medium,Lyle Lanley,"""Lanley"" looks like ""langley""",check spelling
+simpsons-characters,platinum,low,Lyle Lanley,No hand-picked Platinum yet,hand-pick a Platinum
+greek-myth,overlap,low,"Greek mythology / Egyptian, Greek or Roman gods",52 shared answers (37% of the smaller list),fine on different days; check rules
+gods,overlap,low,"Egyptian gods / Egyptian, Greek or Roman gods",79 shared answers (34% of the smaller list),fine on different days; check rules
+roman-gods,overlap,low,"Roman gods / Egyptian, Greek or Roman gods",58 shared answers (68% of the smaller list),fine on different days; check rules
+empires,overlap,low,Empires in history / Countries that no longer exist,32 shared answers (29% of the smaller list),fine on different days; check rules
+fruits,rule conflict,high,"avocado, bellpepper, chilipepper, cucumber, eggplant, olive, plantain, tomato",Counted as both Fruits and Vegetables,decide one home per answer

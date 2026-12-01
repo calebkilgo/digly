@@ -1,6 +1,6 @@
 import "server-only";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { StoreConflict, submitSteps, type Guess, type GuessOutcome, type NewAccount, type AttemptRow, type BoardTotal, type PlayerInfo, type Purchase, type Store, type Suggestion, type SuggestionStatus, type AdminStats, type AdminLogEntry, type AnswerEdit, type LiveAttempt, type GrowthRow, type PromptBaseline, type TopicSegment } from "@/game/engine/store";
+import { StoreConflict, submitSteps, type Guess, type GuessOutcome, type NewAccount, type AttemptRow, type BoardTotal, type PlayerInfo, type Purchase, type Store, type Suggestion, type SuggestionStatus, type AdminStats, type AdminLogEntry, type AnswerEdit, type LiveAttempt, type GrowthRow, type PromptBaseline, type TopicSegment, type ReviewDecision } from "@/game/engine/store";
 import { GameError, type AttemptMode, type LevelNo } from "@/game/service/types";
 
 interface DbAttempt {
@@ -487,9 +487,20 @@ export class SupabaseStore implements Store {
     }));
   }
 
+  // effective_day and deep come with 0014; older databases still list and save plain edits
+  private review14 = true;
+
   async listAnswerEdits(slug: string) {
-    const data = check(await this.db.from("answer_edits").select("slug, key, action, name, aliases, rating, actor, updated_at").eq("slug", slug));
-    return (data as { slug: string; key: string; action: "add" | "remove"; name: string; aliases: string[] | null; rating: number; actor: string; updated_at: string }[]).map((r) => ({
+    type Row = { slug: string; key: string; action: "add" | "remove"; name: string; aliases: string[] | null; rating: number; actor: string; updated_at: string; effective_day?: number | null; deep?: boolean | null };
+    const base: string = "slug, key, action, name, aliases, rating, actor, updated_at";
+    const full: string = `${base}, effective_day, deep`;
+    let res = await this.db.from("answer_edits").select(this.review14 ? full : base).eq("slug", slug);
+    if (res.error && missingCol(res.error) && this.review14) {
+      this.review14 = false;
+      res = await this.db.from("answer_edits").select(base).eq("slug", slug);
+    }
+    const data = check(res) as unknown as Row[];
+    return data.map((r) => ({
       slug: r.slug,
       key: r.key,
       action: r.action,
@@ -498,16 +509,69 @@ export class SupabaseStore implements Store {
       rating: Number(r.rating),
       actor: r.actor,
       at: Date.parse(r.updated_at),
+      ...(r.effective_day ? { from: Number(r.effective_day) } : {}),
+      ...(r.deep ? { deep: true } : {}),
     }));
   }
 
   async putAnswerEdit(e: AnswerEdit) {
-    check(
-      await this.db.from("answer_edits").upsert(
-        { slug: e.slug, key: e.key, action: e.action, name: e.name, aliases: e.aliases, rating: e.rating, actor: e.actor, updated_at: new Date(e.at).toISOString() },
-        { onConflict: "slug,key" },
-      ),
+    const row: Record<string, unknown> = { slug: e.slug, key: e.key, action: e.action, name: e.name, aliases: e.aliases, rating: e.rating, actor: e.actor, updated_at: new Date(e.at).toISOString() };
+    if (this.review14) {
+      row.effective_day = e.from ?? null;
+      row.deep = !!e.deep;
+    } else if (e.from || e.deep) throw new GameError("not_open", "Run supabase/migrations/0014_review.sql first.");
+    let res = await this.db.from("answer_edits").upsert(row, { onConflict: "slug,key" });
+    if (res.error && missingCol(res.error) && this.review14) {
+      this.review14 = false;
+      if (e.from || e.deep) throw new GameError("not_open", "Run supabase/migrations/0014_review.sql first.");
+      delete row.effective_day;
+      delete row.deep;
+      res = await this.db.from("answer_edits").upsert(row, { onConflict: "slug,key" });
+    }
+    check(res);
+  }
+
+  private no14(err: { code?: string } | null) {
+    return !!err && (err.code === "42P01" || err.code === "PGRST205" || err.code === "PGRST204");
+  }
+
+  async listReviewDecisions(slug?: string) {
+    let q = this.db.from("review_decisions").select("change_id, slug, status, note, actor, decided_at, published_at");
+    if (slug) q = q.eq("slug", slug);
+    const res = await q;
+    if (this.no14(res.error)) return [];
+    return (check(res) as { change_id: string; slug: string; status: "approved" | "denied"; note: string | null; actor: string; decided_at: string; published_at: string | null }[]).map((r) => ({
+      changeId: r.change_id,
+      slug: r.slug,
+      status: r.status,
+      note: r.note,
+      actor: r.actor,
+      at: Date.parse(r.decided_at),
+      publishedAt: r.published_at ? Date.parse(r.published_at) : null,
+    }));
+  }
+
+  async putReviewDecision(d: ReviewDecision) {
+    const res = await this.db.from("review_decisions").upsert(
+      {
+        change_id: d.changeId,
+        slug: d.slug,
+        status: d.status,
+        note: d.note,
+        actor: d.actor,
+        decided_at: new Date(d.at).toISOString(),
+        published_at: d.publishedAt ? new Date(d.publishedAt).toISOString() : null,
+      },
+      { onConflict: "change_id" },
     );
+    if (this.no14(res.error)) throw new GameError("not_open", "Run supabase/migrations/0014_review.sql first.");
+    check(res);
+  }
+
+  async deleteReviewDecision(changeId: string) {
+    const res = await this.db.from("review_decisions").delete().eq("change_id", changeId);
+    if (this.no14(res.error)) return;
+    check(res);
   }
 
   async deleteAnswerEdit(slug: string, key: string) {

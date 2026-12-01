@@ -264,3 +264,23 @@ describe("migration 0013", () => {
     ]);
   });
 });
+
+describe("migration 0014", () => {
+  it("adds start days and deep to answer edits, and the review decisions table", async () => {
+    const db = new PGlite();
+    await db.exec(SQL);
+    await db.exec(SQL2);
+    const m = (n: string) => readFileSync(new URL(`../supabase/migrations/${n}`, import.meta.url), "utf8");
+    await db.exec(m("0008_answer_edits.sql"));
+    await db.query("insert into answer_edits (slug, key, action, name, actor) values ('fruits', 'tomato', 'remove', 'Tomato', 'boss')");
+    await db.exec(m("0014_review.sql"));
+    await db.exec(m("0014_review.sql"));
+    const old = await db.query<{ effective_day: number | null; deep: boolean }>("select effective_day, deep from answer_edits");
+    expect(old.rows).toEqual([{ effective_day: null, deep: false }]);
+    await db.query("insert into answer_edits (slug, key, action, name, actor, effective_day, deep) values ('fruits', 'salak', 'add', 'Salak', 'boss', 41, true)");
+    await db.query("insert into review_decisions (change_id, slug, status, actor) values ('fruits-1', 'fruits', 'approved', 'boss')");
+    await expect(db.query("insert into review_decisions (change_id, slug, status, actor) values ('fruits-2', 'fruits', 'maybe', 'boss')")).rejects.toMatchObject({ code: "23514" });
+    const d = await db.query<{ published_at: string | null }>("select published_at from review_decisions");
+    expect(d.rows).toEqual([{ published_at: null }]);
+  });
+});
