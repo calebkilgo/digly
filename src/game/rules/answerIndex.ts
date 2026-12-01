@@ -9,14 +9,28 @@ export interface AnswerRecord {
   rarity: number; // calibrated score 1..100; exactly one answer per category is 100
   deep?: boolean; // deep tail ("= deep"): always accepted, always Ruby, plus the Deep cut bonus
   plat?: boolean; // the hand-picked Platinum (the one core line rated 99.99 or more)
+  shared?: string[]; // normalized names other answers also go by ("adams"); see AnswerIndex
 }
 
-export type MatchKind = "exact" | "alias" | "plural" | "filler" | "reordered" | "typo" | "sounds-like" | "first-word";
+export type MatchKind = "exact" | "alias" | "plural" | "filler" | "reordered" | "typo" | "sounds-like" | "first-word" | "shared";
 
 export interface Match {
   answer: AnswerRecord;
   kind: MatchKind;
+  // a name more than one answer goes by: every answer it could be, most common
+  // first. The caller credits the first one the player hasn't found yet.
+  alternatives?: AnswerRecord[];
 }
+
+// One spelling the typo search can land on: a single answer, or a shared name.
+interface Target {
+  key: string;
+  id: string;
+  answers: AnswerRecord[];
+}
+
+// Rare answers need more than a near-miss of an everyday word.
+const isRare = (a: AnswerRecord) => !!a.deep || a.curated >= 70;
 
 // Kinds that changed what the player typed. The UI shows these as corrected.
 export const CORRECTED: MatchKind[] = ["typo", "sounds-like", "first-word", "reordered"];
@@ -91,15 +105,22 @@ export function calibrate(all: AnswerRecord[]) {
 
 export class AnswerIndex {
   private byKey = new Map<string, { answer: AnswerRecord; kind: MatchKind }>();
-  private keys: string[] = [];
   private sortedTokens = new Map<string, AnswerRecord | null>();
   private sounds = new Map<string, AnswerRecord[]>();
   private firstWords = new Map<string, AnswerRecord | null>();
+  private shared = new Map<string, AnswerRecord[]>();
+  private targets: Target[] = [];
   private never: Set<string>;
 
   // never: close misses that don't count and must not be corrected into an
   // answer ("potato" is not a typo for pitaya). A real answer always wins.
-  constructor(readonly answers: AnswerRecord[], never: string[] = []) {
+  // words: everyday English words. One of these that isn't an answer is never
+  // stretched into one ("giant" is not Giant Schnauzer, "driver" is not Drever).
+  constructor(
+    readonly answers: AnswerRecord[],
+    never: string[] = [],
+    private words: ReadonlySet<string> = new Set(),
+  ) {
     this.never = new Set(never.map((w) => compact(normalize(w))).filter(Boolean));
     const ids = new Set<string>();
     for (const a of answers) {
@@ -124,7 +145,19 @@ export class AnswerIndex {
     }
     // a first word that is itself a full answer is never a shortcut
     for (const k of this.firstWords.keys()) if (this.byKey.has(k)) this.firstWords.set(k, null);
-    this.keys = [...this.byKey.keys()];
+    // shared names ("~adams" on both Adamses), most common answer first
+    for (const a of answers)
+      for (const sh of a.shared ?? []) {
+        const k = compact(sh);
+        if (!k) continue;
+        if (this.byKey.has(k)) throw new Error(`Shared name "${k}" is also a single answer's name`);
+        const list = this.shared.get(k) ?? [];
+        if (!list.includes(a)) list.push(a);
+        this.shared.set(k, list);
+      }
+    for (const list of this.shared.values()) list.sort((x, y) => x.curated - y.curated);
+    for (const [k, v] of this.byKey) this.targets.push({ key: k, id: v.answer.id, answers: [v.answer] });
+    for (const [k, list] of this.shared) this.targets.push({ key: k, id: `shared:${k}`, answers: list });
   }
 
   private add(key: string, answer: AnswerRecord, kind: MatchKind) {
@@ -144,12 +177,31 @@ export class AnswerIndex {
     if (direct) return direct;
     if (this.never.has(key)) return null;
 
-    // drop filler words: "beagle dog", "the country of chad"
     const words = n.split(" ");
+    const isWord = words.every((w) => this.words.has(w));
+
+    // short names: only a doubled letter, two swapped letters or c/k s/z, and
+    // only when exactly one answer fits ("pugg", "zink")
+    if (key.length <= 4 && !isWord) {
+      const hits = new Map<string, Match>();
+      for (const v of shortSlips(key)) {
+        const m = this.direct(v);
+        if (m) hits.set(m.alternatives ? `shared:${v}` : m.answer.id, m);
+      }
+      if (hits.size === 1) return { ...[...hits.values()][0], kind: "typo" };
+    }
+
+    // a slip in the whole name, before filler words go ("ccream cheese")
+    if (words.length > 1) {
+      const { hit } = this.nearest(key);
+      if (hit && !(isWord && isRare(hit.answers[0]))) return toMatch(hit, "typo");
+    }
+
+    // drop filler words: "beagle dog", "the country of chad"
     const trimmed = words.filter((w) => !FILLER.has(w));
     if (trimmed.length && trimmed.length < words.length) {
       const m = this.direct(trimmed.join(""));
-      if (m) return { answer: m.answer, kind: "filler" };
+      if (m) return { ...m, kind: "filler" };
     }
     const core = trimmed.length ? trimmed : words;
 
@@ -163,31 +215,13 @@ export class AnswerIndex {
     if (this.never.has(coreKey)) return null;
 
     // spelling slips, scaled to length, and only when one answer is closest
-    const budget = typoBudget(coreKey.length);
-    if (budget > 0) {
-      let best = budget + 1;
-      let found: AnswerRecord | null = null;
-      let tie = false;
-      for (const k of this.keys) {
-        if (Math.abs(k.length - coreKey.length) > budget) continue;
-        const d = editDistance(k, coreKey, budget);
-        if (d > budget) continue;
-        const a = this.byKey.get(k)!.answer;
-        if (d < best) {
-          best = d;
-          found = a;
-          tie = false;
-        } else if (d === best && found && found.id !== a.id) {
-          tie = true;
-        }
-      }
-      if (found && !tie) return { answer: found, kind: "typo" };
-      if (tie) return null;
-    }
+    const near = this.nearest(coreKey);
+    if (near.hit) return isWord && isRare(near.hit.answers[0]) ? null : toMatch(near.hit, "typo");
+    if (near.tie) return null;
 
-    // sounds-alike: "chiwawa", "nayvaho". Needs a decent length and a
-    // reasonably close spelling so it can't wander off to a different word.
-    if (coreKey.length >= 5) {
+    // sounds-alike: "chiwawa", "nayvaho". Needs a decent length and a close
+    // spelling so it can't wander off to a different word ("paddle" isn't Poodle).
+    if (coreKey.length >= 5 && !isWord) {
       const candidates = new Set<AnswerRecord>();
       for (const k of soundKeys(coreKey)) for (const a of this.sounds.get(k) ?? []) candidates.add(a);
       let best = Infinity;
@@ -196,7 +230,7 @@ export class AnswerIndex {
       for (const a of candidates) {
         for (const form of [a.normalized, ...a.aliases]) {
           const target = compact(form);
-          const limit = Math.max(2, Math.ceil(target.length * 0.4));
+          const limit = Math.max(1, Math.ceil(target.length * 0.25));
           const d = editDistance(target, coreKey, limit);
           if (d > limit) continue;
           if (d < best) {
@@ -209,23 +243,61 @@ export class AnswerIndex {
       if (pick && !tie) return { answer: pick, kind: "sounds-like" };
     }
 
-    // a distinctive first word: "rhodesian" for Rhodesian Ridgeback
-    if (core.length === 1 && coreKey.length >= 5) {
+    // a distinctive first word: "rhodesian" for Rhodesian Ridgeback, but not
+    // an everyday word like "giant" or "greek"
+    if (core.length === 1 && coreKey.length >= 5 && !isWord) {
       const a = this.firstWords.get(coreKey);
       if (a) return { answer: a, kind: "first-word" };
     }
     return null;
   }
 
+  // The one spelling within the typo budget, or a tie between answers.
+  private nearest(key: string): { hit: Target | null; tie: boolean } {
+    const budget = typoBudget(key.length);
+    if (budget === 0) return { hit: null, tie: false };
+    let best = budget + 1;
+    let hit: Target | null = null;
+    let tie = false;
+    for (const t of this.targets) {
+      if (Math.abs(t.key.length - key.length) > budget) continue;
+      const d = editDistance(t.key, key, budget);
+      if (d > budget) continue;
+      if (d < best) {
+        best = d;
+        hit = t;
+        tie = false;
+      } else if (d === best && hit && hit.id !== t.id) {
+        tie = true;
+      }
+    }
+    return tie ? { hit: null, tie } : { hit, tie };
+  }
+
   private direct(key: string): Match | null {
-    const hit = this.byKey.get(key);
-    if (hit) return hit;
-    for (const stem of singularForms(key)) {
-      const p = this.byKey.get(stem);
-      if (p) return { answer: p.answer, kind: "plural" };
+    for (const [k, plural] of [[key, false], ...singularForms(key).map((f) => [f, true] as const)] as const) {
+      const hit = this.byKey.get(k);
+      if (hit) return plural ? { answer: hit.answer, kind: "plural" } : hit;
+      const list = this.shared.get(k);
+      if (list) return { answer: list[0], kind: "shared", alternatives: list };
     }
     return null;
   }
+}
+
+function toMatch(t: Target, kind: MatchKind): Match {
+  return t.answers.length > 1 ? { answer: t.answers[0], kind, alternatives: t.answers } : { answer: t.answers[0], kind };
+}
+
+// Slips allowed in names of four letters or fewer.
+function shortSlips(k: string): string[] {
+  const out = new Set<string>();
+  for (let i = 1; i < k.length; i++) if (k[i] === k[i - 1]) out.add(k.slice(0, i) + k.slice(i + 1));
+  for (let i = 0; i < k.length - 1; i++) out.add(k.slice(0, i) + k[i + 1] + k[i] + k.slice(i + 2));
+  const swap: Record<string, string> = { c: "k", k: "c", s: "z", z: "s" };
+  for (let i = 0; i < k.length; i++) if (swap[k[i]]) out.add(k.slice(0, i) + swap[k[i]] + k.slice(i + 1));
+  out.delete(k);
+  return [...out];
 }
 
 function setUnique(map: Map<string, AnswerRecord | null>, key: string, a: AnswerRecord) {
@@ -275,14 +347,29 @@ export function parseAnswerBlock(block: string, prefix: string): AnswerRecord[] 
     if (!m) throw new Error(`Bad answer line: ${t}`);
     const deep = m[3] === "deep";
     const canonical = m[1].trim();
-    const aliases = (m[2] ?? "")
-      .split(",")
+    // "~name" is shared with other answers (both Adamses go by "adams")
+    const parts = (m[2] ?? "").split(",").map((s) => s.trim());
+    const aliases = parts
+      .filter((s) => !s.startsWith("~"))
       .map((s) => normalize(s))
+      .filter(Boolean);
+    const shared = parts
+      .filter((s) => s.startsWith("~"))
+      .map((s) => normalize(s.slice(1)))
       .filter(Boolean);
     const curated = deep ? 100 : Number(m[3]);
     if (curated < 1 || curated > 100) throw new Error(`Rarity out of range: ${t}`);
     const normalized = normalize(canonical);
-    out.push({ id: `${prefix}:${compact(normalized)}`, canonical, normalized, aliases, curated, rarity: curated, ...(deep ? { deep: true } : {}) });
+    out.push({
+      id: `${prefix}:${compact(normalized)}`,
+      canonical,
+      normalized,
+      aliases,
+      curated,
+      rarity: curated,
+      ...(deep ? { deep: true } : {}),
+      ...(shared.length ? { shared } : {}),
+    });
   }
   // a hand-picked Platinum counts only when exactly one core line is marked
   const plats = out.filter((r) => !r.deep && r.curated >= 99.99);

@@ -7,6 +7,7 @@ import { rankEntries } from "../src/game/rules/leaderboard";
 import { isAcceptingSubmissions, expiresAt, ROUND_MS, LATE_GRACE_MS } from "../src/game/rules/timer";
 import { dayNumber, nextResetAt, LAUNCH_DAY_UTC } from "../src/game/rules/schedule";
 import { SEEDS } from "../src/game/data/seeds";
+import { COMMON_WORDS } from "../src/game/data/commonWords.generated";
 
 describe("normalize", () => {
   it("folds case, accents, punctuation and spacing", () => {
@@ -185,9 +186,9 @@ describe("answer correction", () => {
   const langs = new AnswerIndex(parseAnswerBlock(SEEDS.find((s) => s.slug === "languages")!.answers, "l"));
 
   it("fixes sound-alike spellings", () => {
-    expect(dogs.lookup("chiwawa")?.answer.canonical).toBe("Chihuahua");
-    expect(dogs.lookup("chiwawa")?.kind).toBe("sounds-like");
+    expect(dogs.lookup("chiwawa")?.answer.canonical).toBe("Chihuahua"); // listed as a spelling
     expect(dogs.lookup("dashund")?.answer.canonical).toBe("Dachshund");
+    expect(dogs.lookup("dashund")?.kind).toBe("sounds-like");
     expect(dogs.lookup("rottwiler")?.answer.canonical).toBe("Rottweiler");
   });
 
@@ -211,3 +212,46 @@ describe("answer correction", () => {
   });
 });
 
+
+describe("stricter autocorrect", () => {
+  const seed = (slug: string) => SEEDS.find((s) => s.slug === slug)!;
+  const index = (slug: string) => new AnswerIndex(parseAnswerBlock(seed(slug).answers, slug), seed(slug).reject, COMMON_WORDS);
+  const dogs = index("dog-breeds");
+  const name = (i: AnswerIndex, t: string) => i.lookup(t)?.answer.canonical ?? null;
+
+  it("never stretches an everyday word into an answer", () => {
+    for (const w of ["giant", "greek", "teddy", "paddle", "commander", "driver", "ratio", "cargo", "visual"]) expect(name(dogs, w), w).toBeNull();
+    expect(name(index("fruits"), "potato")).toBeNull();
+    // real typos still work
+    expect(name(dogs, "beagel")).toBe("Beagle");
+    expect(name(dogs, "rotwiler")).toBe("Rottweiler");
+    expect(name(dogs, "dashund")).toBe("Dachshund");
+    expect(name(index("african-countries"), "morroco")).toBe("Morocco");
+  });
+
+  it("fixes a doubled letter, a swap or c/k in short names, only when one answer fits", () => {
+    expect(name(dogs, "pugg")).toBe("Pug");
+    expect(name(index("elements"), "zink")).toBe("Zinc");
+    expect(dogs.lookup("pugg")?.kind).toBe("typo");
+    expect(name(index("elements"), "irn")).toBeNull();
+  });
+
+  it("checks the whole name before dropping filler words", () => {
+    expect(name(index("cheeses"), "ccream cheese")).toBe("Cream Cheese");
+  });
+
+  it("a shared name lists every answer it could be, most common first", () => {
+    const m = index("us-presidents").lookup("adams");
+    expect(m?.kind).toBe("shared");
+    expect(m?.alternatives?.map((a) => a.canonical)).toEqual(["John Adams", "John Quincy Adams"]);
+    expect(index("us-presidents").lookup("rosevelt")?.alternatives?.length).toBe(2); // typos reach shared names too
+    expect(index("us-presidents").lookup("john adams")?.alternatives).toBeUndefined();
+  });
+
+  it("parses ~shared names apart from aliases, and refuses one that is also a single answer's name", () => {
+    const recs = parseAnswerBlock("Ann Lee | ~lee = 10\nBo Lee | ~lee = 20", "t");
+    expect(recs[0].aliases).toEqual([]);
+    expect(recs[0].shared).toEqual(["lee"]);
+    expect(() => new AnswerIndex(parseAnswerBlock("Lee = 5\nBo Lee | ~lee = 20", "t"))).toThrow(/Shared name/);
+  });
+});

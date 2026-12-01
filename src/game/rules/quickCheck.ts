@@ -1,11 +1,11 @@
 import { compact, normalize } from "./normalize";
-import { soundKeys } from "./answerIndex";
 
 // Instant answer checking without shipping the answer list.
 //
 // When a level starts, the server sends salted fingerprints (short one-way
-// hashes) of every accepted spelling, plus fingerprints for one-letter typos
-// and sound-alikes. The browser fingerprints what was typed and knows at once
+// hashes) of every accepted spelling, plus fingerprints for one-letter typos.
+// Sound-alikes and other fuzzier fixes are left to the server, which answers a
+// moment later. The browser fingerprints what was typed and knows at once
 // whether it's an answer, and which one by number, so repeats are caught too.
 // Fingerprints can't be turned back into names, and rarity is never sent.
 // Lookups are plain object/Map hits, so checking takes microseconds.
@@ -17,7 +17,7 @@ export interface QuickCheck {
   salt: string;
   keys: Record<string, number>; // spelling or alias -> answer number
   dels?: Record<string, number>; // one letter deleted (typo matching); -1 = more than one answer
-  sounds?: Record<string, number>; // sound-alike key; -1 = more than one answer
+  nope?: Record<string, 1>; // everyday words a typo would reach that the server won't take
 }
 
 export interface QuickHit {
@@ -61,10 +61,10 @@ export function candidates(raw: string): string[] {
 }
 
 // Builds the check from each answer's spellings (normalized form first). Server side.
-export function buildQuickCheck(salt: string, answers: string[][]): QuickCheck {
+// nope: words the typo check would wrongly take (see DigEngine), already compacted.
+export function buildQuickCheck(salt: string, answers: string[][], nope: string[] = []): QuickCheck {
   const keys: Record<string, number> = {};
   const dels: Record<string, number> = {};
-  const sounds: Record<string, number> = {};
   const add = (m: Record<string, number>, k: string, i: number) => {
     const cur = m[k];
     m[k] = cur === undefined || cur === i ? i : -1;
@@ -74,43 +74,69 @@ export function buildQuickCheck(salt: string, answers: string[][]): QuickCheck {
       const k = compact(f);
       if (!k) continue;
       keys[fingerprint(salt, k)] = i;
-      if (k.length >= TYPO_MIN) {
-        for (const d of deletions(k)) add(dels, fingerprint(salt, d), i);
-        for (const s of soundKeys(k)) if (s.length >= 2) add(sounds, fingerprint(salt, "~" + s), i);
-      }
+      if (k.length >= TYPO_MIN) for (const d of deletions(k)) add(dels, fingerprint(salt, d), i);
     }
   });
-  return { salt, keys, dels, sounds };
+  const out: QuickCheck = { salt, keys, dels };
+  if (nope.length) out.nope = Object.fromEntries(nope.map((w) => [fingerprint(salt, w), 1 as const]));
+  return out;
 }
 
 export function quickMatch(check: QuickCheck, raw: string): QuickHit | null {
+  const fp = (k: string) => fingerprint(check.salt, k);
+  return matchIn(
+    {
+      key: (k) => check.keys[fp(k)],
+      del: check.dels ? (k) => check.dels![fp(k)] : null,
+      nope: (k) => !!check.nope?.[fp(k)],
+    },
+    raw,
+  );
+}
+
+// The same check on plain spellings, no hashing. Server side, for working out
+// which everyday words the browser would wrongly take.
+export function plainQuickMatch(answers: string[][]): (raw: string) => QuickHit | null {
+  const keys = new Map<string, number>();
+  const dels = new Map<string, number>();
+  answers.forEach((forms, i) => {
+    for (const f of forms) {
+      const k = compact(f);
+      if (!k) continue;
+      keys.set(k, i);
+      if (k.length >= TYPO_MIN)
+        for (const d of deletions(k)) {
+          const cur = dels.get(d);
+          dels.set(d, cur === undefined || cur === i ? i : -1);
+        }
+    }
+  });
+  return (raw) => matchIn({ key: (k) => keys.get(k), del: (k) => dels.get(k), nope: () => false }, raw);
+}
+
+interface Tables {
+  key: (k: string) => number | undefined;
+  del: ((k: string) => number | undefined) | null;
+  nope: (k: string) => boolean;
+}
+
+function matchIn(t: Tables, raw: string): QuickHit | null {
   const cands = candidates(raw);
   for (const c of cands) {
-    const hit = check.keys[fingerprint(check.salt, c)];
+    const hit = t.key(c);
     if (hit !== undefined) return { num: hit, corrected: false };
   }
   const k = cands[0];
   if (!k || k.length < TYPO_MIN) return null;
+  if (t.nope(k)) return null; // a real word: the server decides
   // one-letter typos: missing, extra, swapped or wrong letter
-  if (check.dels) {
+  if (t.del) {
     const found = new Set<number>();
-    const look = (m: Record<string, number>, key: string) => {
-      const v = m[fingerprint(check.salt, key)];
-      if (v !== undefined) found.add(v);
-    };
-    look(check.dels, k);
+    const look = (v: number | undefined) => v !== undefined && found.add(v);
+    look(t.del(k));
     for (const d of deletions(k)) {
-      look(check.keys, d);
-      look(check.dels, d);
-    }
-    if (found.size === 1 && !found.has(-1)) return { num: [...found][0], corrected: true };
-    if (found.size > 0) return null; // ambiguous: let the server decide
-  }
-  if (check.sounds) {
-    const found = new Set<number>();
-    for (const s of soundKeys(k)) {
-      const v = check.sounds[fingerprint(check.salt, "~" + s)];
-      if (v !== undefined) found.add(v);
+      look(t.key(d));
+      look(t.del(d));
     }
     if (found.size === 1 && !found.has(-1)) return { num: [...found][0], corrected: true };
   }

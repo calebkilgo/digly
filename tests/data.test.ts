@@ -42,7 +42,7 @@ describe("generated answer data", () => {
       ["mlb-teams", "yankees", "New York Yankees"],
       ["us-presidents", "jfk", "John F. Kennedy"],
       ["us-presidents", "lincoln", "Abraham Lincoln"],
-      ["us-presidents", "adams", ""],
+      ["us-presidents", "adams", "John Adams"], // shared: the engine credits whichever Adams is still unfound
       ["scientists", "einstein", "Albert Einstein"],
       ["norse-myth", "thor", "Thor"],
       ["clothing", "trousers", "Pants"],

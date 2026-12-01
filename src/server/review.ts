@@ -5,6 +5,7 @@ import { VAULT_CHALLENGES } from "@/game/data/vault";
 import type { DigEngine } from "@/game/engine/engine";
 import type { ReviewDecision } from "@/game/engine/store";
 import { AnswerIndex, answerKey, applyAnswerEdits, parseAnswerBlock } from "@/game/rules/answerIndex";
+import { COMMON_WORDS } from "@/game/data/commonWords.generated";
 import { liveRarity } from "@/game/rules/rarity";
 import { pointsOf } from "@/game/rules/scoring";
 import { GameError } from "@/game/service/types";
@@ -165,7 +166,7 @@ export async function tryAnswers(engine: DigEngine, slug: string, texts: string[
   const stats = await engine.storeRef().answerStats(slug, engine.today());
   const build = (block: string, never?: string[]) => {
     const recs = parseAnswerBlock(block, slug);
-    return { index: new AnswerIndex(recs, never), live: liveRarity(recs, stats) };
+    return { index: new AnswerIndex(recs, never, COMMON_WORDS), live: liveRarity(recs, stats) };
   };
   const now = build(await engine.liveBlock(slug), seedOf(slug)?.reject);
   const next = build(await proposedBlock(engine, slug, decisions), proposedRules(slug, decisions).reject);

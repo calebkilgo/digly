@@ -1,7 +1,9 @@
 import { AnswerIndex, CORRECTED, answerKey, applyAnswerEdits, parseAnswerBlock, type AnswerRecord } from "../rules/answerIndex";
 import { bestN, levelScore, type Scored } from "../rules/scoring";
 import { liveRarity, type LiveRarity } from "../rules/rarity";
-import { buildQuickCheck, type QuickCheck } from "../rules/quickCheck";
+import { TYPO_MIN, buildQuickCheck, plainQuickMatch, type QuickCheck } from "../rules/quickCheck";
+import { compact, normalize } from "../rules/normalize";
+import { COMMON_WORDS } from "../data/commonWords.generated";
 import { dayNumber, dayStart, formatChallengeNumber } from "../rules/schedule";
 import { LEVELS } from "../rules/levels";
 import { SEEDS, topicOfSeed, type ChallengeSeed } from "../data/seeds";
@@ -48,7 +50,11 @@ interface Indexed {
   index: AnswerIndex;
   byId: Map<string, AnswerRecord>;
   num: Map<string, number>; // answer id -> position, as used by QuickCheck
+  nope?: string[]; // everyday words the browser's typo check would wrongly take (built on first use)
 }
+
+// Other spellings as the admin editor shows them, shared names marked "~".
+const withShared = (a: AnswerRecord) => [...a.aliases, ...(a.shared ?? []).map((x) => `~${x}`)];
 
 // Rarest first: the Platinum, then by z. Sorting by rating alone left lists
 // with tied ratings in list order, so the obvious answers came up first.
@@ -63,7 +69,7 @@ export class DigEngine {
   private planned: { at: number; map: Map<string, string> } | null = null;
   private indexes = new Map<string, Indexed>();
   private rarities = new Map<string, Map<string, LiveRarity>>();
-  private edits = new Map<string, { at: number; sig: string; list: AnswerEdit[] }>();
+  private edits = new Map<string, { at: number; sig: string; list: AnswerEdit[]; blocked: string[] }>();
   private editsLoading = new Map<string, Promise<void>>();
   // Attempts this server has seen. Everything but the finish fields is fixed
   // once a level starts, so a guess can skip reading the row again.
@@ -138,13 +144,15 @@ export class DigEngine {
     if (!x) {
       const seed = this.findSeed(slug);
       if (!seed) throw new GameError("not_found", `Unknown challenge ${slug}`);
+      // close misses from the code plus spellings blocked in the admin panel
+      const never = [...(seed.reject ?? []), ...(this.edits.get(slug)?.blocked ?? [])];
       let index: AnswerIndex;
       try {
-        index = new AnswerIndex(parseAnswerBlock(applyAnswerEdits(seed.answers, edits), seed.idPrefix ?? slug), seed.reject);
+        index = new AnswerIndex(parseAnswerBlock(applyAnswerEdits(seed.answers, edits), seed.idPrefix ?? slug), never, COMMON_WORDS);
       } catch (e) {
         // a bad edit shouldn't take the category down
         console.error("digly: answer edits failed, using the list in the code", e);
-        index = new AnswerIndex(parseAnswerBlock(seed.answers, seed.idPrefix ?? slug), seed.reject);
+        index = new AnswerIndex(parseAnswerBlock(seed.answers, seed.idPrefix ?? slug), never, COMMON_WORDS);
       }
       x = { eff: edits.length, index, byId: new Map(index.answers.map((a) => [a.id, a])), num: new Map(index.answers.map((a, i) => [a.id, i])) };
       this.indexes.set(slug, x);
@@ -171,19 +179,22 @@ export class DigEngine {
   private async loadEdits(slug: string) {
     const hit = this.edits.get(slug);
     let list: AnswerEdit[];
+    let blocked: string[];
     try {
-      list = await this.store.listAnswerEdits(slug);
+      [list, blocked] = await Promise.all([this.store.listAnswerEdits(slug), this.store.listBlocked(slug)]);
     } catch (e) {
       console.error("digly: answer edits unavailable", e);
       list = hit?.list ?? [];
+      blocked = hit?.blocked ?? [];
     }
     list.sort((a, b) => a.at - b.at || a.key.localeCompare(b.key));
-    const sig = JSON.stringify(list.map((e) => [e.key, e.action, e.name, e.aliases, e.rating, e.from ?? 0, !!e.deep]));
-    if ((hit?.sig ?? "[]") !== sig) {
+    blocked.sort();
+    const sig = JSON.stringify([list.map((e) => [e.key, e.action, e.name, e.aliases, e.rating, e.from ?? 0, !!e.deep]), blocked]);
+    if ((hit?.sig ?? "[[],[]]") !== sig) {
       this.indexes.delete(slug);
       for (const k of [...this.rarities.keys()]) if (k.startsWith(`${slug}:`)) this.rarities.delete(k);
     }
-    this.edits.set(slug, { at: this.now(), sig, list });
+    this.edits.set(slug, { at: this.now(), sig, list, blocked });
   }
 
   // Rarity for a category as scored on a given day: built from ranked play on
@@ -395,8 +406,23 @@ export class DigEngine {
   }
 
   private quickCheck(row: AttemptRow): QuickCheck {
-    const { index } = this.indexed(row.slug);
-    return buildQuickCheck(row.id, index.answers.map((a) => [a.normalized, ...a.aliases]));
+    const x = this.indexed(row.slug);
+    const forms = x.index.answers.map((a) => [a.normalized, ...a.aliases]);
+    // Everyday words the browser's one-letter typo check would count but the
+    // server won't ("driver" for Drever), so they don't flash as a find.
+    // Worked out once per list by running the browser's own check.
+    if (!x.nope) {
+      const browser = plainQuickMatch(forms);
+      x.nope = [];
+      for (const w of COMMON_WORDS) {
+        if (w.length < TYPO_MIN) continue;
+        const hit = browser(w);
+        if (!hit?.corrected) continue;
+        const m = x.index.lookup(w);
+        if (!m || m.alternatives || x.num.get(m.answer.id) !== hit.num) x.nope.push(compact(normalize(w)));
+      }
+    }
+    return buildQuickCheck(row.id, forms, x.nope);
   }
 
   private async startPayload(row: AttemptRow, ch: PublicChallenge, now: number, known?: string[]): Promise<AttemptStart> {
@@ -438,7 +464,12 @@ export class DigEngine {
 
     await this.fresh(row.slug);
     const { index, num } = this.indexed(row.slug);
-    const match = index.lookup(trimmed);
+    let match = index.lookup(trimmed);
+    // a name two answers share ("adams"): credit the one not found yet
+    if (match?.alternatives) {
+      const have = new Set(await this.store.listAnswers(row.id));
+      match = { ...match, answer: match.alternatives.find((a) => !have.has(a.id)) ?? match.alternatives[0] };
+    }
     const out = await this.store.submitGuess({
       attemptId: row.id,
       playerId,
@@ -453,9 +484,18 @@ export class DigEngine {
       return { status: "expired" };
     }
     if (!match || out === "capped" || out === "rejected") return { status: "rejected" };
+    const corrected = CORRECTED.includes(match.kind);
+    if (corrected && out === "accepted") {
+      // for the admin corrections list; a failure here never costs the player the find
+      try {
+        await this.store.logCorrection(row.slug, normalize(trimmed), match.answer.id, match.kind);
+      } catch (e) {
+        console.error("digly: couldn't log a correction", e);
+      }
+    }
     const n = num.get(match.answer.id);
     if (out === "duplicate") return { status: "duplicate", canonical: match.answer.canonical, num: n };
-    return { status: "accepted", canonical: match.answer.canonical, num: n, corrected: CORRECTED.includes(match.kind) };
+    return { status: "accepted", canonical: match.answer.canonical, num: n, corrected };
   }
 
   async finish(playerId: string, attemptId: string): Promise<AttemptResult> {
@@ -699,6 +739,28 @@ export class DigEngine {
     return this.indexed(slug).index.answers.length;
   }
 
+  // ---- admin: autocorrect ----
+
+  // What autocorrect turned into answers here, most common first.
+  async corrections(slug: string) {
+    if (!this.findSeed(slug)) throw new GameError("not_found", "Unknown category");
+    await this.fresh(slug);
+    const { byId } = this.indexed(slug);
+    const rows = await this.store.topCorrections(slug, 150);
+    return rows.map((r) => ({ text: r.text, answer: byId.get(r.answerId)?.canonical ?? (r.answerId.split(":")[1] || ""), kind: r.kind, n: r.n, blocked: r.blocked }));
+  }
+
+  // A blocked spelling never counts and is never corrected again. Takes effect at once.
+  async blockCorrection(slug: string, text: string, blocked: boolean) {
+    if (!this.findSeed(slug)) throw new GameError("not_found", "Unknown category");
+    const t = normalize(String(text ?? "")).slice(0, 60);
+    if (!t) throw new GameError("bad_request", "Nothing to block");
+    if (blocked && this.indexed(slug).index.lookup(t)?.kind === "exact") throw new GameError("bad_request", "That's an answer's own name. Remove the answer in Answers instead.");
+    await this.store.setCorrectionBlocked(slug, t, blocked);
+    await this.fresh(slug, true);
+    return t;
+  }
+
   // ---- admin: answer lists ----
 
   // The list as players get it, plus answers an admin removed (so they can be put back).
@@ -717,7 +779,7 @@ export class DigEngine {
       return {
         key,
         name: a.canonical,
-        aliases: a.aliases,
+        aliases: withShared(a),
         rating: Math.round(a.curated),
         tier: live.get(a.id)?.tier ?? "copper",
         status: !e ? "list" : base.has(key) ? "changed" : "added",
@@ -772,7 +834,7 @@ export class DigEngine {
       const hit = this.indexed(slug).index.answers.find((a) => answerKey(a.canonical) === key);
       if (!hit) throw new GameError("not_found", "That answer isn't in the list.");
       edit.name = hit.canonical;
-      edit.aliases = hit.aliases;
+      edit.aliases = withShared(hit);
       edit.rating = Math.max(1, Math.min(100, Math.round(hit.curated)));
     }
     try {

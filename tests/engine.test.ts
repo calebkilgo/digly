@@ -240,7 +240,7 @@ describe("real rarity", () => {
   });
 });
 
-import { quickMatch } from "../src/game/rules/quickCheck";
+import { plainQuickMatch, quickMatch } from "../src/game/rules/quickCheck";
 
 describe("instant answer check", () => {
   it("knows answers, aliases, plurals, typos and sound-alikes at once, agrees with the server, and leaks no names", async () => {
@@ -637,4 +637,49 @@ describe("past digs and answer order", () => {
     expect(await code(eng.start("p2", 44, 1, "practice", { unlimited: true }))).toBe("ok");
     expect(await code(eng.start("p2", 30, 1, "practice", { unlimited: true }))).toBe("ok");
   });
+});
+
+describe("autocorrect in play", () => {
+  // digs a chosen prompt today at level 1
+  async function startOn(slug: string) {
+    await store.putPlanOverride({ day: DAY, level: 1, slug, actor: "t", at: 0 });
+    await eng.loadPlan(true);
+    return eng.start("p", DAY, 1, "ranked");
+  }
+
+  it("a shared name credits whichever answer is still unfound", async () => {
+    const st = await startOn("us-presidents");
+    expect((await eng.submit("p", st.attemptId, "adams")).canonical).toBe("John Adams");
+    expect((await eng.submit("p", st.attemptId, "adams")).canonical).toBe("John Quincy Adams");
+    expect((await eng.submit("p", st.attemptId, "adams")).status).toBe("duplicate");
+  });
+
+  it("logs corrections, and a blocked spelling stops counting at once", async () => {
+    const st = await startOn("dog-breeds");
+    const r = await eng.submit("p", st.attemptId, "beagel");
+    expect(r).toMatchObject({ status: "accepted", canonical: "Beagle", corrected: true });
+    await eng.submit("p", st.attemptId, "pug"); // exact: not a correction
+    expect(await eng.corrections("dog-breeds")).toEqual([{ text: "beagel", answer: "Beagle", kind: "typo", n: 1, blocked: false }]);
+
+    await eng.blockCorrection("dog-breeds", "Beagel", true);
+    expect((await eng.corrections("dog-breeds"))[0].blocked).toBe(true);
+    const st2 = await eng.start("q", DAY, 1, "ranked");
+    expect((await eng.submit("q", st2.attemptId, "beagel")).status).toBe("rejected");
+    expect((await eng.submit("q", st2.attemptId, "beagle")).status).toBe("accepted");
+    // an answer's own name can't be blocked
+    expect(await code(eng.blockCorrection("dog-breeds", "beagle", true))).toBe("bad_request");
+  });
+
+  it("the browser's instant check leaves everyday words to the server", async () => {
+    const st = await startOn("dog-breeds");
+    const check = st.check!;
+    // "driver" is one letter from Drever, but the server won't take it, so no flash of a find
+    expect(quickMatch(check, "driver")).toBeNull();
+    expect((await eng.submit("p", st.attemptId, "driver")).status).toBe("rejected");
+    // the one-letter typo check still works on non-words
+    expect(quickMatch(check, "beegle")?.corrected).toBe(true);
+    // the plain server-side copy of the check matches the hashed one
+    const plain = plainQuickMatch(parseAnswerBlock(SEEDS.find((s) => s.slug === "dog-breeds")!.answers, "dog-breeds").map((a) => [a.normalized, ...a.aliases]));
+    for (const t of ["labrador", "labrdor", "beegle", "pugs", "zzzz"]) expect(plain(t)?.num ?? null, t).toBe(quickMatch({ ...check, nope: undefined }, t)?.num ?? null);
+  }, 20_000);
 });

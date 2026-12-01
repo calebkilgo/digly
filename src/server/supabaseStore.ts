@@ -1,6 +1,6 @@
 import "server-only";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { StoreConflict, submitSteps, type Guess, type GuessOutcome, type NewAccount, type AttemptRow, type BoardTotal, type PlayerInfo, type Purchase, type Store, type Suggestion, type SuggestionStatus, type AdminStats, type AdminLogEntry, type AnswerEdit, type LiveAttempt, type GrowthRow, type PromptBaseline, type TopicSegment, type ReviewDecision, type PlanOverride } from "@/game/engine/store";
+import { StoreConflict, submitSteps, type Guess, type GuessOutcome, type NewAccount, type AttemptRow, type BoardTotal, type PlayerInfo, type Purchase, type Store, type Suggestion, type SuggestionStatus, type AdminStats, type AdminLogEntry, type AnswerEdit, type LiveAttempt, type GrowthRow, type PromptBaseline, type TopicSegment, type ReviewDecision, type PlanOverride, type CorrectionRow } from "@/game/engine/store";
 import { GameError, type AttemptMode, type LevelNo } from "@/game/service/types";
 
 interface DbAttempt {
@@ -586,6 +586,38 @@ export class SupabaseStore implements Store {
       .upsert({ day: o.day, level: o.level, slug: o.slug, actor: o.actor, decided_at: new Date(o.at).toISOString() }, { onConflict: "day,level" });
     if (this.no14(res.error)) throw new GameError("not_open", "Run supabase/migrations/0015_plan.sql first.");
     check(res);
+  }
+
+  async logCorrection(slug: string, text: string, answerId: string, kind: string) {
+    const res = await this.db.rpc("digly_log_correction", { p_slug: slug, p_text: text, p_answer: answerId, p_kind: kind });
+    if (missingFn(res.error)) return; // before migration 0016
+    check(res);
+  }
+
+  async topCorrections(slug: string, limit: number): Promise<CorrectionRow[]> {
+    const res = await this.db.from("corrections").select("text, answer_id, kind, n, blocked").eq("slug", slug).order("n", { ascending: false }).limit(limit);
+    if (this.no14(res.error)) return [];
+    return (check(res) as { text: string; answer_id: string; kind: string; n: number; blocked: boolean }[]).map((r) => ({
+      text: r.text,
+      answerId: r.answer_id,
+      kind: r.kind,
+      n: r.n,
+      blocked: r.blocked,
+    }));
+  }
+
+  async setCorrectionBlocked(slug: string, text: string, blocked: boolean) {
+    const upd = await this.db.from("corrections").update({ blocked }).eq("slug", slug).eq("text", text).select("text");
+    if (this.no14(upd.error)) throw new GameError("not_open", "Run supabase/migrations/0016_corrections.sql first.");
+    if ((check(upd) as unknown[]).length || !blocked) return;
+    // blocking a spelling nobody has typed yet
+    check(await this.db.from("corrections").insert({ slug, text, answer_id: "", kind: "", n: 0, blocked: true }));
+  }
+
+  async listBlocked(slug: string) {
+    const res = await this.db.from("corrections").select("text").eq("slug", slug).eq("blocked", true);
+    if (this.no14(res.error)) return [];
+    return (check(res) as { text: string }[]).map((r) => r.text);
   }
 
   async deleteReviewDecision(changeId: string) {

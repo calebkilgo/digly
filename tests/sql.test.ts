@@ -297,3 +297,22 @@ describe("migration 0015", () => {
     await expect(db.query("insert into plan_overrides (day, level, slug, actor) values (46, 4, 'x', 'y')")).rejects.toThrow();
   });
 });
+
+describe("migration 0016", () => {
+  it("counts corrections per prompt and spelling, and keeps blocks", async () => {
+    const db = new PGlite();
+    const m = (n: string) => readFileSync(new URL(`../supabase/migrations/${n}`, import.meta.url), "utf8");
+    await db.exec(m("0016_corrections.sql"));
+    await db.exec(m("0016_corrections.sql"));
+    await db.query("select digly_log_correction('dog-breeds', 'beagel', 'dog-breeds:beagle', 'typo')");
+    await db.query("select digly_log_correction('dog-breeds', 'beagel', 'dog-breeds:beagle', 'typo')");
+    await db.query("select digly_log_correction('fruits', 'beagel', 'fruits:bagel', 'typo')");
+    await db.query("update corrections set blocked = true where slug = 'dog-breeds' and text = 'beagel'");
+    await db.query("select digly_log_correction('dog-breeds', 'beagel', 'dog-breeds:beagle', 'typo')");
+    const r = await db.query("select slug, n, blocked from corrections order by slug");
+    expect(r.rows).toEqual([
+      { slug: "dog-breeds", n: 3, blocked: true },
+      { slug: "fruits", n: 1, blocked: false },
+    ]);
+  });
+});

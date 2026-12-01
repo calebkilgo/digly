@@ -1,5 +1,5 @@
 import type { AttemptMode } from "../service/types";
-import { StoreConflict, submitSteps, type Guess, type NewAccount, type AttemptRow, type BoardTotal, type PlayerInfo, type Purchase, type Store, type Suggestion, type SuggestionStatus, type AdminStats, type AdminLogEntry, type AnswerEdit, type LiveAttempt, type GrowthRow, type PromptBaseline, type TopicSegment, type ReviewDecision, type PlanOverride } from "./store";
+import { StoreConflict, submitSteps, type Guess, type NewAccount, type AttemptRow, type BoardTotal, type PlayerInfo, type Purchase, type Store, type Suggestion, type SuggestionStatus, type AdminStats, type AdminLogEntry, type AnswerEdit, type LiveAttempt, type GrowthRow, type PromptBaseline, type TopicSegment, type ReviewDecision, type PlanOverride, type CorrectionRow } from "./store";
 
 export interface MemoryData {
   players: Record<
@@ -29,6 +29,7 @@ export interface MemoryData {
   answerEdits?: AnswerEdit[];
   reviews?: ReviewDecision[];
   plan?: PlanOverride[];
+  corrections?: Record<string, CorrectionRow[]>; // by slug
 }
 
 const empty = (): MemoryData => ({ players: {}, attempts: {}, answers: {}, rejects: {} });
@@ -491,6 +492,34 @@ export class MemoryStore implements Store {
   async putPlanOverride(o: PlanOverride) {
     this.data.plan = [...(this.data.plan ?? []).filter((x) => !(x.day === o.day && x.level === o.level)), { ...o }];
     this.changed();
+  }
+
+  async logCorrection(slug: string, text: string, answerId: string, kind: string) {
+    const all = (this.data.corrections ??= {});
+    const list = (all[slug] ??= []);
+    const row = list.find((r) => r.text === text);
+    if (row) Object.assign(row, { n: row.n + 1, answerId, kind });
+    else list.push({ text, answerId, kind, n: 1, blocked: false });
+    this.changed();
+  }
+
+  async topCorrections(slug: string, limit: number) {
+    return [...(this.data.corrections?.[slug] ?? [])]
+      .sort((a, b) => b.n - a.n)
+      .slice(0, limit)
+      .map((r) => ({ ...r }));
+  }
+
+  async setCorrectionBlocked(slug: string, text: string, blocked: boolean) {
+    const list = ((this.data.corrections ??= {})[slug] ??= []);
+    const row = list.find((r) => r.text === text);
+    if (row) row.blocked = blocked;
+    else if (blocked) list.push({ text, answerId: "", kind: "", n: 0, blocked: true });
+    this.changed();
+  }
+
+  async listBlocked(slug: string) {
+    return (this.data.corrections?.[slug] ?? []).filter((r) => r.blocked).map((r) => r.text);
   }
 
   async deleteReviewDecision(changeId: string) {

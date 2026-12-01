@@ -137,6 +137,12 @@ export interface Store {
   // prompt picks for upcoming days (migration 0015); an empty list without it
   listPlanOverrides(): Promise<PlanOverride[]>;
   putPlanOverride(o: PlanOverride): Promise<void>;
+  // what autocorrect changed, counted per prompt (migration 0016; quiet without it)
+  logCorrection(slug: string, text: string, answerId: string, kind: string): Promise<void>;
+  topCorrections(slug: string, limit: number): Promise<CorrectionRow[]>;
+  setCorrectionBlocked(slug: string, text: string, blocked: boolean): Promise<void>;
+  // spellings an admin blocked: they never count and are never corrected
+  listBlocked(slug: string): Promise<string[]>;
   // players per game day, new players and how many came back (migration 0013)
   growth(launchMs: number, fromDay: number, toDay: number): Promise<GrowthRow[]>;
   // average points per prompt and level across every finished attempt
@@ -169,6 +175,15 @@ export interface AnswerEdit {
   at: number;
   from?: number; // first game day it applies (approved review changes wait for the next day); none = now
   deep?: boolean; // goes in the deep tail (rating ignored)
+}
+
+// A spelling autocorrect turned into an answer, and how often (migration 0016).
+export interface CorrectionRow {
+  text: string; // normalized
+  answerId: string;
+  kind: string;
+  n: number;
+  blocked: boolean;
 }
 
 // A reviewed change from the admin Review tab (migration 0014). No row = still waiting.

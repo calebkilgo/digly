@@ -246,6 +246,16 @@ class Bag:
         return [compact(normalize(x)) for x in [it["name"], *it["aliases"]] if normalize(x)]
 
     def add(self, it):
+        # "~name" is meant to be shared by several answers, so it never clashes
+        shared = [a for a in it["aliases"] if a.startswith("~")]
+        if shared:
+            it = {**it, "aliases": [a for a in it["aliases"] if not a.startswith("~")]}
+            added = self.add(it)
+            fs = self.forms(it)
+            owner = self.items[-1] if added else next((self.keys[s] for s in singular(fs[0]) if s in self.keys), None) if fs else None
+            if owner is not None:
+                owner["aliases"] += [a for a in shared if a not in owner["aliases"]]
+            return added
         fs = self.forms(it)
         if not fs:
             return False

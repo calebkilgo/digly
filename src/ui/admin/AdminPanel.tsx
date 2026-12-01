@@ -75,6 +75,13 @@ interface Rejects {
   answersInList: number;
   rejects: { text: string; n: number }[];
 }
+interface Correction {
+  text: string;
+  answer: string;
+  kind: string;
+  n: number;
+  blocked: boolean;
+}
 
 // the live player count moves fast; the rest (stats, ideas, log, admins) doesn't
 const LIVE_MS = 8000;
@@ -107,6 +114,8 @@ const ACTIONS: Record<string, string> = {
   review_publish: "published review changes for",
   plan_pick: "picked a prompt for",
   plan_posted: "posted the schedule to Discord:",
+  correction_blocked: "blocked the correction",
+  correction_unblocked: "unblocked the correction",
 };
 
 async function api<T>(path: string, body?: unknown): Promise<T> {
@@ -369,6 +378,7 @@ function AnswersTab({ cats, synced, onChange }: { cats: Category[]; synced: numb
   const [slug, setSlug] = useState("");
   const [list, setList] = useState<AnswerList | null>(null);
   const [rej, setRej] = useState<Rejects | null>(null);
+  const [fixes, setFixes] = useState<Correction[] | null>(null);
   const [q, setQ] = useState("");
   const [show, setShow] = useState<"all" | "edited" | "removed">("all");
   const [form, setForm] = useState({ name: "", aliases: "", rating: "75" });
@@ -389,13 +399,29 @@ function AnswersTab({ cats, synced, onChange }: { cats: Category[]; synced: numb
   useEffect(() => {
     setList(null);
     setRej(null);
+    setFixes(null);
     setEditing(null);
     setErr("");
     setForm({ name: "", aliases: "", rating: "75" });
     if (!slug) return;
     void load(slug);
     api<Rejects>(`/api/admin/rejects?slug=${encodeURIComponent(slug)}`).then(setRej, () => undefined);
+    api<{ corrections: Correction[] }>(`/api/admin/corrections?slug=${encodeURIComponent(slug)}`).then((r) => setFixes(r.corrections), () => setFixes([]));
   }, [slug, load]);
+
+  const block = async (text: string, blocked: boolean) => {
+    setErr("");
+    setBusy(true);
+    try {
+      await api("/api/admin/corrections", { slug, text, blocked });
+      setFixes((f) => (f ? f.map((x) => (x.text === text ? { ...x, blocked } : x)) : f));
+      await onChange();
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : "Couldn't save that.");
+    } finally {
+      setBusy(false);
+    }
+  };
 
   // follow the panel's refresh so changes from other admins show up
   useEffect(() => {
@@ -660,6 +686,31 @@ function AnswersTab({ cats, synced, onChange }: { cats: Category[]; synced: numb
                     </span>
                     <button className={s.textBtn} disabled={busy} onClick={() => void addReject(r.text)}>
                       Add
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+
+          <section className={s.panel}>
+            <div className={s.head}>
+              <h2>Corrections</h2>
+            </div>
+            <div className={s.hint}>What autocorrect turned into an answer here, most common first. Block a wrong one and that spelling stops counting right away.</div>
+            {!fixes ? (
+              <div className={s.empty}>Loading…</div>
+            ) : fixes.length === 0 ? (
+              <div className={s.empty}>Nothing yet.</div>
+            ) : (
+              <ul className={s.rows}>
+                {fixes.slice(0, 80).map((f) => (
+                  <li key={f.text} className={s.rowItem}>
+                    <span style={f.blocked ? { textDecoration: "line-through", opacity: 0.6 } : undefined}>
+                      {f.text} → {f.answer || "?"} <span className={s.dim}>{f.n ? `×${f.n}` : ""} {f.kind}</span>
+                    </span>
+                    <button className={s.textBtn} disabled={busy} onClick={() => void block(f.text, !f.blocked)}>
+                      {f.blocked ? "Unblock" : "Block"}
                     </button>
                   </li>
                 ))}

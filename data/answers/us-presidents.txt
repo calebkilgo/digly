@@ -1,13 +1,14 @@
-# US presidents (last name works where it's unique)
+# US presidents (last name works where it's unique; ~name is shared, and counts as
+# whichever of those presidents the player hasn't found yet)
 George Washington | washington
-John Adams
+John Adams | ~adams
 Thomas Jefferson | jefferson
 James Madison | madison
 James Monroe | monroe
-John Quincy Adams | jqa
+John Quincy Adams | jqa, ~adams
 Andrew Jackson | jackson
 Martin Van Buren | van buren
-William Henry Harrison
+William Henry Harrison | ~harrison
 John Tyler | tyler
 James K. Polk | james polk, polk
 Zachary Taylor | taylor
@@ -15,32 +16,32 @@ Millard Fillmore | fillmore
 Franklin Pierce | pierce
 James Buchanan | buchanan
 Abraham Lincoln | lincoln, abe lincoln
-Andrew Johnson
+Andrew Johnson | ~johnson
 Ulysses S. Grant | ulysses grant, grant
 Rutherford B. Hayes | rutherford hayes, hayes
 James A. Garfield | james garfield, garfield
 Chester A. Arthur | chester arthur, arthur
 Grover Cleveland | cleveland
-Benjamin Harrison
+Benjamin Harrison | ~harrison
 William McKinley | mckinley
-Theodore Roosevelt | teddy roosevelt, teddy
+Theodore Roosevelt | teddy roosevelt, teddy, ~roosevelt
 William Howard Taft | taft
 Woodrow Wilson | wilson
 Warren G. Harding | warren harding, harding
 Calvin Coolidge | coolidge
 Herbert Hoover | hoover
-Franklin D. Roosevelt | franklin roosevelt, fdr
+Franklin D. Roosevelt | franklin roosevelt, fdr, ~roosevelt
 Harry S. Truman | harry truman, truman
 Dwight D. Eisenhower | dwight eisenhower, eisenhower, ike
 John F. Kennedy | john kennedy, jfk, kennedy
-Lyndon B. Johnson | lyndon johnson, lbj
+Lyndon B. Johnson | lyndon johnson, lbj, ~johnson
 Richard Nixon | nixon
 Gerald Ford | ford
 Jimmy Carter | carter
 Ronald Reagan | reagan
-George H. W. Bush | george hw bush, bush senior, george bush sr
+George H. W. Bush | george hw bush, bush senior, george bush sr, ~bush
 Bill Clinton | clinton
-George W. Bush | george bush jr, dubya, bush junior
+George W. Bush | george bush jr, dubya, bush junior, ~bush
 Barack Obama | obama
 Donald Trump | trump
 Joe Biden | biden
