@@ -285,6 +285,45 @@ def og():
     return img.size
 
 
+# ---- thumbnail: 600x400, readable at a glance -----------------------------
+def stamp_big(p, rows, pal, x, y, k):
+    """Stamps a sprite with each pixel drawn k x k, for art that must read when small."""
+    for r, row in enumerate(rows):
+        for c, ch in enumerate(row):
+            if ch in pal:
+                p.rect(x + c * k, y + r * k, k, k, pal[ch])
+
+
+def thumbnail():
+    S = 4
+    p = Pix(150, 100)
+    ground = 70
+    night_sky(p, ground, seed=7)
+    moon(p, 3, 2, 10)
+    # a low ledge on the right for the miner
+    for x in range(100, p.w):
+        p.rect(x, ground - 4, 1, 4, (0x76, 0x68, 0x8A))
+        p.put(x, ground - 4, INK)
+    p.put(100, ground - 3, INK)
+    p.rect(101, ground - 4, p.w - 101, 1, (0x8A, 0x6A, 0x4A))
+    dirt(p, ground, seed=9)
+    # the miner, twice game size so he reads at thumbnail scale
+    k = 2
+    mx, my = 108, ground - 4 - len(BODY) * k
+    stamp_big(p, BODY, MPAL, mx, my, k)
+    stamp_big(p, ARM, MPAL, mx + ARM_AT[0] * k, my + ARM_AT[1] * k, k)
+    # one of each tier, Bronze to Platinum, in the dirt
+    for i, name in enumerate(["copper", "gold", "diamond", "ruby", "platinum"]):
+        stamp_big(p, gem(name), gempal(name), 7 + i * 29, 77, 2)
+    logo(p, 8, 14, 4)
+    img = p.up(S)
+    d = ImageDraw.Draw(img)
+    cx = (8 + logo_width(4) / 2) * S
+    d.text((cx, 54 * S), "DIG DEEP.", font=display(34), fill=(0xFF, 0xF4, 0xDC), anchor="mm")
+    img.save(ROOT / "public/thumbnail.png", optimize=True)
+    return img.size
+
+
 # ---- app icon: the miner on his ledge under the moon ---------------------
 def icon(size, safe=1.0):
     n = 32  # art pixels across
@@ -317,5 +356,6 @@ def icons():
 
 if __name__ == "__main__":
     print("og", og())
+    print("thumbnail", thumbnail())
     icons()
     print("icons done")

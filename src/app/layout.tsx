@@ -28,6 +28,8 @@ export const metadata: Metadata = {
   // full screen when added to an iPhone home screen
   appleWebApp: { capable: true, title: "Digly", statusBarStyle: "black-translucent" },
   formatDetection: { telephone: false },
+  // proves to the alldle game directory that we own digly.io
+  other: { "alldle-verify": "9oBRnqoLyDbioGSwpmLxapVHmpqQ9zqs" },
 };
 
 export const viewport: Viewport = {
