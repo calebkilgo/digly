@@ -58,9 +58,105 @@ export function slugFor(day: number, level: 1 | 2 | 3): string {
   return v;
 }
 
+// Each prompt's group. From GROUPED_FROM, a day's three prompts always come from
+// three different groups, so close relatives (US states and US presidents) never
+// share a dig. Every prompt in the rotation needs one.
+export const GROUP: Record<string, string> = {
+  "us-states": "usa",
+  "state-capitals": "usa",
+  "us-presidents": "usa",
+  "african-countries": "world",
+  "european-countries": "world",
+  "world-capitals": "world",
+  rivers: "world",
+  languages: "world",
+  "dog-breeds": "animals",
+  birds: "animals",
+  "sea-creatures": "animals",
+  "short-animals": "animals",
+  snakes: "animals",
+  "poisonous-animals": "animals",
+  flowers: "plants",
+  fruits: "food",
+  vegetables: "food",
+  "herbs-spices": "food",
+  candy: "food",
+  cheeses: "food",
+  "breads-pastries": "food",
+  "olympic-sports": "sports",
+  "board-games": "sports",
+  "pro-teams": "sports",
+  "car-brands": "things",
+  "kitchen-tools": "things",
+  clothing: "things",
+  "office-objects": "things",
+  "body-parts": "science",
+  elements: "science",
+  constellations: "science",
+  scientists: "science",
+  "programming-languages": "science",
+  instruments: "arts",
+  dances: "arts",
+  "music-genres": "arts",
+  "greek-myth": "myth",
+  "norse-myth": "myth",
+  gods: "myth",
+};
+
+const GROUPED_FROM = 45; // 2026-12-03
+
+type Plan = [string, string, string];
+const plan: Plan[] = []; // plan[i] is day GROUPED_FROM + i
+const bags: Record<1 | 2 | 3, string[]> = { 1: [], 2: [], 3: [] };
+const lastDug = new Map<string, number>();
+
+// A fresh shuffled cycle of a level's pool. Prompts dug in the last half cycle go
+// to the back, so a prompt can't come straight back across a cycle boundary.
+function refill(level: 1 | 2 | 3, day: number) {
+  const a = order(pool(level, day), level, day);
+  const recent = (s: string) => (lastDug.get(s) ?? -Infinity) >= day - Math.floor(a.length / 2);
+  bags[level] = [...a.filter((s) => !recent(s)), ...a.filter(recent)];
+}
+
+// Works day by day from GROUPED_FROM. Level 3 picks first (smallest pool), then 2, then 1.
+// Each level still digs its whole pool once per cycle; when everything left in a
+// cycle clashes with the day's other groups, it borrows the least recently dug
+// prompt that doesn't, and that prompt keeps its place in the cycle.
+function grouped(day: number): Plan {
+  // the days just before count as recent too
+  if (!plan.length) for (let d = GROUPED_FROM - 20; d < GROUPED_FROM; d++) for (const l of [1, 2, 3] as const) lastDug.set(slugFor(d, l), d);
+  while (plan.length <= day - GROUPED_FROM) {
+    const d = GROUPED_FROM + plan.length;
+    if (d === GROUPED_FROM || RESETS.includes(d)) bags[1] = bags[2] = bags[3] = [];
+    const used = new Set<string>();
+    const pick = ["", "", ""] as Plan;
+    for (const level of [3, 2, 1] as const) {
+      if (!bags[level].length) refill(level, d);
+      const bag = bags[level];
+      const fits = (s: string) => !used.has(GROUP[s]);
+      let i = bag.findIndex((s) => fits(s) && lastDug.get(s) !== d - 1);
+      if (i < 0) i = bag.findIndex(fits);
+      let slug: string;
+      if (i >= 0) slug = bag.splice(i, 1)[0];
+      else {
+        const spare = pool(level, d)
+          .filter((s) => fits(s) && lastDug.get(s) !== d - 1)
+          .sort((a, b) => (lastDug.get(a) ?? 0) - (lastDug.get(b) ?? 0));
+        slug = spare[0] ?? bag.shift()!;
+      }
+      used.add(GROUP[slug]);
+      lastDug.set(slug, d);
+      pick[level - 1] = slug;
+    }
+    plan.push(pick);
+  }
+  return plan[day - GROUPED_FROM];
+}
+
 function compute(day: number, level: 1 | 2 | 3): string {
   const pin = PINNED[day]?.[level];
   if (pin) return pin;
+  if (day >= GROUPED_FROM) return grouped(day)[level - 1];
   if (day <= LEGACY_LAST_DAY) {
     const p = LEGACY[level];
     const [m, c] = STRIDE[level];

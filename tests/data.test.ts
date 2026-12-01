@@ -7,11 +7,11 @@ import { AnswerIndex, parseAnswerBlock } from "../src/game/rules/answerIndex";
 const idx = (slug: string) => new AnswerIndex(parseAnswerBlock(SEEDS.find((s) => s.slug === slug)!.answers, slug));
 
 describe("generated answer data", () => {
-  it("has 44 categories in the rotation, split across the three levels", () => {
+  it("has 39 categories in the rotation, split across the three levels", () => {
     const active = SEEDS.filter((s) => !s.retired && s.retiredFrom === undefined);
-    expect(active).toHaveLength(44);
+    expect(active).toHaveLength(39);
     const per = [1, 2, 3].map((l) => active.filter((s) => s.level === l).length);
-    expect(per).toEqual([14, 17, 13]);
+    expect(per).toEqual([15, 14, 10]);
     for (const s of SEEDS) expect(s.answers.length, s.slug).toBeGreaterThan(100);
   });
 
@@ -72,7 +72,7 @@ describe("generated answer data", () => {
   });
 });
 
-import { RESETS, slugFor } from "../src/game/data/rotation";
+import { GROUP, slugFor } from "../src/game/data/rotation";
 
 describe("rotation", () => {
   it("keeps every day already played exactly as it was", () => {
@@ -82,15 +82,57 @@ describe("rotation", () => {
     expect(slugFor(29, 3)).toBe("bones");
   });
 
-  it("runs forever on its own: every category once per cycle, no back-to-back repeats", () => {
-    const from = RESETS[RESETS.length - 1];
+  it("keeps days 30 to 44 exactly as they were played", () => {
+    const was = [
+      ["jobs", "nba-teams", "roman-gods"],
+      ["car-brands", "mlb-teams", "egyptian-gods"],
+      ["herbs-spices", "gemstones", "dinosaurs"],
+      ["dog-breeds", "cheeses", "horse-breeds"],
+      ["fruits", "dances", "dinosaurs"],
+      ["dog-breeds", "cat-breeds", "art-movements"],
+      ["us-states", "us-presidents", "scientists"],
+      ["clothing", "board-games", "greek-myth"],
+      ["birds", "gemstones", "gods"],
+      ["car-brands", "african-countries", "bones"],
+      ["flowers", "music-genres", "languages"],
+      ["vegetables", "cocktails", "rivers"],
+      ["candy", "programming-languages", "horse-breeds"],
+      ["kitchen-tools", "pro-teams", "snakes"],
+      ["olympic-sports", "european-countries", "norse-myth"],
+    ];
+    was.forEach((d, i) => expect([slugFor(30 + i, 1), slugFor(30 + i, 2), slugFor(30 + i, 3)], `day ${30 + i}`).toEqual(d));
+  });
+
+  it("runs forever on its own: no back-to-back repeats, nothing retired comes back", () => {
     for (const l of [1, 2, 3] as const) {
-      const pool = SEEDS.filter((s) => s.level === l && !s.retired && (s.since ?? 0) <= from && (s.retiredFrom ?? Infinity) > from);
-      const cycle = Array.from({ length: pool.length }, (_, i) => slugFor(from + i, l));
-      expect(new Set(cycle).size).toBe(pool.length);
-      // nothing retired comes back
-      for (let d = from; d < from + 400; d++) expect(SEEDS.find((s) => s.slug === slugFor(d, l))!.retiredFrom).toBeUndefined();
-      for (let d = 31; d < 30 + 365 * 5; d++) expect(slugFor(d, l)).not.toBe(slugFor(d - 1, l));
+      for (let d = 45; d < 45 + 400; d++) expect(SEEDS.find((s) => s.slug === slugFor(d, l))!.retiredFrom, `day ${d}`).toBeUndefined();
+      for (let d = 31; d < 30 + 365 * 5; d++) expect(slugFor(d, l), `day ${d}`).not.toBe(slugFor(d - 1, l));
+    }
+  });
+
+  it("gives every prompt a group and keeps each day's three prompts in different groups", () => {
+    const active = SEEDS.filter((s) => !s.retired && s.retiredFrom === undefined);
+    for (const s of active) expect(GROUP[s.slug], s.slug).toBeTruthy();
+    for (let d = 45; d < 45 + 365 * 3; d++) {
+      const g = [1, 2, 3].map((l) => GROUP[slugFor(d, l as 1 | 2 | 3)]);
+      expect(new Set(g).size, `day ${d}: ${g}`).toBe(3);
+    }
+    // US states and US presidents can't share a dig
+    for (let d = 45; d < 45 + 365; d++) expect([slugFor(d, 1), slugFor(d, 2)]).not.toEqual(["us-states", "us-presidents"]);
+  });
+
+  it("still digs every prompt about equally often", () => {
+    const active = SEEDS.filter((s) => !s.retired && s.retiredFrom === undefined);
+    for (const l of [1, 2, 3] as const) {
+      const pool = active.filter((s) => s.level === l).map((s) => s.slug);
+      const n = 730;
+      const count = new Map(pool.map((s) => [s, 0]));
+      for (let d = 45; d < 45 + n; d++) count.set(slugFor(d, l), count.get(slugFor(d, l))! + 1);
+      const fair = n / pool.length;
+      for (const [s, c] of count) expect(Math.abs(c - fair) / fair, `L${l} ${s}: ${c} vs ${fair.toFixed(1)}`).toBeLessThan(0.25);
+      // each prompt comes up within its first cycle and a half
+      const first = pool.map((s) => Array.from({ length: 400 }, (_, i) => slugFor(45 + i, l)).indexOf(s));
+      expect(Math.max(...first)).toBeLessThan(Math.ceil(pool.length * 1.5));
     }
   });
 
@@ -178,6 +220,11 @@ describe("prompts added 2026-12-01", () => {
     expect(hit(daily("poisonous-animals"), "rattlesnake")).toBe("Rattlesnake");
     expect(hit(daily("poisonous-animals"), "blowfish")).toBe("Pufferfish");
     expect(hit(daily("short-animals"), "zebra")).toBe("Zebra");
+    expect(hit(daily("body-parts"), "kneecap")).toBe("Patella");
+    expect(hit(daily("body-parts"), "hip bone")).toBe("Pelvis");
+    expect(hit(daily("body-parts"), "hip")).toBe("Hip");
+    expect(hit(daily("body-parts"), "feet")).toBe("Foot");
+    expect(hit(daily("body-parts"), "windpipe")).toBe("Trachea");
     expect(hit(daily("short-animals"), "elephant")).toBeNull();
   });
 
@@ -186,12 +233,14 @@ describe("prompts added 2026-12-01", () => {
     for (const r of recs) for (const n of [r.canonical, ...r.aliases]) expect(n.replace(/[^a-z]/gi, "").length, n).toBeLessThanOrEqual(5);
   });
 
-  it("joins the rotation on day 45, and horse breeds leaves", () => {
+  it("joins the rotation on day 45, and the retired prompts leave", () => {
     const days = (from: number, n: number, l: 1 | 2 | 3) => Array.from({ length: n }, (_, i) => slugFor(from + i, l));
     expect(days(45, 14, 1)).toContain("office-objects");
     expect(days(45, 17, 2)).toContain("short-animals");
     expect(days(45, 13, 3)).toContain("poisonous-animals");
-    expect(days(45, 60, 3)).not.toContain("horse-breeds");
+    for (const gone of ["horse-breeds", "dinosaurs", "art-movements", "bones"]) expect(days(45, 200, 3)).not.toContain(gone);
+    for (const gone of ["cat-breeds", "gemstones", "cocktails"]) expect(days(45, 200, 2)).not.toContain(gone);
+    expect(days(45, 30, 1)).toContain("body-parts");
     expect(days(1, 44, 1).concat(days(1, 44, 2), days(1, 44, 3)).some((s) => ["office-objects", "short-animals", "poisonous-animals"].includes(s))).toBe(false);
   });
 });

@@ -159,6 +159,7 @@ export const SEEDS: ChallengeSeed[] = [
     rules: ["Anatomical or common names.", "Groups like carpals count once."],
     scoringVersion: 1,
     answers: ANSWERS["bones"],
+    retiredFrom: 45, // merged into body-parts
   },
   {
     slug: "greek-myth",
@@ -191,14 +192,14 @@ SEEDS.push(
   more("car-brands", 1, "culture", "Car brands", "car brands", ["Car makers, past or present.", "Model names like Mustang don't count."]),
   more("flowers", 1, "biology", "Flowers", "flowers", ["Common names of flowering plants."]),
   more("herbs-spices", 1, "food", "Herbs & spices", "herbs and spices", ["Single herbs, spices and named blends."]),
-  more("cat-breeds", 2, "biology", "Cat breeds", "cat breeds", ["Recognized and well-known breeds."]),
-  more("gemstones", 2, "science", "Gemstones & minerals", "gemstones and minerals", ["Gems and named minerals."]),
-  more("cocktails", 2, "food", "Cocktails", "cocktails", ["Named mixed drinks.", "Plain spirits like vodka don't count."]),
+  { ...more("cat-breeds", 2, "biology", "Cat breeds", "cat breeds", ["Recognized and well-known breeds."]), retiredFrom: 45 },
+  { ...more("gemstones", 2, "science", "Gemstones & minerals", "gemstones and minerals", ["Gems and named minerals."]), retiredFrom: 45 },
+  { ...more("cocktails", 2, "food", "Cocktails", "cocktails", ["Named mixed drinks.", "Plain spirits like vodka don't count."]), retiredFrom: 45 },
   { ...more("nfl-teams", 2, "sports", "NFL teams", "NFL teams", ["Current NFL teams. The nickname alone is enough."]), retiredFrom: 34 },
   more("state-capitals", 2, "geography", "US state capitals", "US state capitals", ["Capitals of the 50 states.", "Washington, D.C. isn't a state capital."]),
   more("programming-languages", 2, "science", "Programming languages", "programming languages", ["Languages you can write programs in.", "Markup like HTML doesn't count."]),
-  more("dinosaurs", 3, "biology", "Dinosaurs", "dinosaurs", ["Dinosaur genera.", "Pterosaurs and sea reptiles don't count."]),
-  // too few that most people can name
+  { ...more("dinosaurs", 3, "biology", "Dinosaurs", "dinosaurs", ["Dinosaur genera.", "Pterosaurs and sea reptiles don't count."]), retiredFrom: 45 },
+  // too few that most people can name (cat breeds, gemstones, cocktails, dinosaurs and art movements too)
   { ...more("horse-breeds", 3, "biology", "Horse breeds", "horse breeds", ["Breeds and well-known types, ponies included."]), retiredFrom: 45 },
   more("snakes", 3, "biology", "Snakes", "snakes", ["Kinds of snake by common name.", "Lizards and eels don\'t count."]),
   more("constellations", 3, "science", "Constellations", "constellations", ["The 88 official constellations.", "Asterisms like the Big Dipper don't count."]),
@@ -217,7 +218,7 @@ SEEDS.push(
   more("rivers", 3, "geography", "Rivers", "rivers", ["Rivers anywhere in the world."]),
   more("scientists", 3, "science", "Scientists", "scientists", ["Scientists, inventors and mathematicians. Last names work when unique."]),
   more("norse-myth", 3, "culture", "Norse mythology", "figures, places and things from Norse mythology", ["Gods, giants, creatures, realms and treasures."], "Name as much from Norse mythology as you can."),
-  more("art-movements", 3, "culture", "Art movements", "art movements", ["Movements, schools and styles of art."]),
+  { ...more("art-movements", 3, "culture", "Art movements", "art movements", ["Movements, schools and styles of art."]), retiredFrom: 45 },
   { ...more("roman-gods", 3, "culture", "Roman gods", "Roman gods", ["Gods and goddesses of ancient Rome."]), retiredFrom: 34 },
   // Merged prompts that replace the single-league teams and the Egyptian and Roman gods (RESETS in rotation.ts)
   {
@@ -254,6 +255,11 @@ SEEDS.push(
   {
     ...more("short-animals", 2, "biology", "Animals with 5 letters or fewer", "animals", ["Five letters or fewer, like cat or zebra.", "Spaces and hyphens don't count as letters."], "Name as many animals with fewer than 6 letters as you can."),
     topic: "nature",
+    since: 45,
+  },
+  {
+    ...more("body-parts", 1, "biology", "Body parts", "body parts", ["Any part of the human body: outside parts, organs, bones and muscles.", "Left and right count once."]),
+    topic: "science",
     since: 45,
   },
   {

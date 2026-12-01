@@ -197,7 +197,7 @@ BLOCK = {
 # categories that keep their hand file as-is
 for slug in ["african-countries", "bones", "dances", "elements", "european-countries", "greek-myth", "languages", "us-states",
              "sea-creatures", "kitchen-tools", "clothing", "candy", "olympic-sports", "snakes",
-             "pro-teams", "gods", "office-objects", "short-animals", "poisonous-animals"]:
+             "pro-teams", "gods", "office-objects", "short-animals", "poisonous-animals", "body-parts"]:
     CATS[slug] = ([], None, [])
 CATS["cheeses"] = ([("foods/curds.json",)], None, [])
 CATS["birds"] = ([(birds,)], None, [])
