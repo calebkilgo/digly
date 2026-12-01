@@ -222,6 +222,8 @@ export function SettingsScreen(props: {
       </div>
       <p className="fine" style={{ textAlign: "center" }}>
         <a href="/privacy">Privacy policy</a> · <a href="/terms">Terms of use</a>
+        <br />
+        <a href="https://relaydle.com/">Listed on relaydle, the daily games directory</a>
       </p>
       {props.admin && (
       <div className="setting px dark" style={{ flexDirection: "column", alignItems: "stretch" }}>

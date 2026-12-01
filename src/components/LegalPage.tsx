@@ -16,6 +16,8 @@ export function LegalPage({ title, children }: { title: string; children: React.
         {children}
         <p className="legal-foot">
           <Link href="/privacy">Privacy policy</Link> · <Link href="/terms">Terms of use</Link> · <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+          <br />
+          <a href="https://relaydle.com/">Listed on relaydle, the daily games directory</a>
         </p>
       </div>
     </main>
