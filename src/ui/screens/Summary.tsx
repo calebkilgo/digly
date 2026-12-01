@@ -9,7 +9,8 @@ import { sfx } from "@/audio/sfx";
 import { track } from "@/lib/track";
 import { useSceneInsets } from "../SceneHost";
 import { GemIcon } from "../art";
-import { AnswersSheet, ShareSheet } from "../sheets";
+import { AnswersSheet, ShareSheet, Sheet } from "../sheets";
+import { UNLIMITED } from "@/game/rules/plans";
 import type { Run } from "../GameShell";
 
 export interface Rewards {
@@ -57,8 +58,27 @@ export function SummaryScreen(props: {
   const practice = result.mode === "practice";
   const [shown, setShown] = useState(props.reduced || !rewards ? result.total : 0);
   const [kick, setKick] = useState(!rewards);
-  const [sheet, setSheet] = useState<"none" | "answers" | "share">("none");
+  const [sheet, setSheet] = useState<"none" | "answers" | "share" | "vault">("none");
   const once = useRef(false);
+
+  // a guest's first finished dig: one quiet mention of the Vault, once per device
+  useEffect(() => {
+    if (!kick || !rewards?.first || practice || props.username || props.service?.kind !== "remote") return;
+    try {
+      if (localStorage.getItem("digly.vaultCard")) return;
+    } catch {
+      return;
+    }
+    const t = setTimeout(() => {
+      try {
+        localStorage.setItem("digly.vaultCard", "1");
+      } catch {}
+      track("vault_card_shown");
+      setSheet((s) => (s === "none" ? "vault" : s));
+    }, 2500);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [kick]);
 
   useEffect(() => {
     if (once.current) return;
@@ -182,6 +202,22 @@ export function SummaryScreen(props: {
 
       {sheet === "answers" && <AnswersSheet loadAll={props.loadAll} levels={result.levels.map((l) => l.challenge)} results={result.levels} onClose={() => setSheet("none")} />}
       {sheet === "share" && <ShareSheet number={run.dig.number} result={result} beat={beat} onClose={() => setSheet("none")} />}
+      {sheet === "vault" && (
+        <Sheet title="Want more to dig?" onClose={() => setSheet("none")}>
+          <p style={{ margin: 0 }}>
+            The Vault has every past daily dig plus 10 bonus games. Yesterday&apos;s dig is free to play right now.
+          </p>
+          <p className="fine" style={{ margin: 0 }}>
+            If you end up wanting the rest, the whole Vault is a one-time {UNLIMITED.label}. No subscription.
+          </p>
+          <button className="btn btn-big btn-y" onClick={() => (sfx.button(), track("vault_card_clicked"), setSheet("none"), props.onVault())}>
+            Play yesterday free
+          </button>
+          <button className="btn btn-dark" onClick={() => (sfx.button(), setSheet("none"))}>
+            Maybe later
+          </button>
+        </Sheet>
+      )}
     </div>
   );
 }

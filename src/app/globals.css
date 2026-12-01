@@ -2440,8 +2440,16 @@ input {
   flex: none;
   accent-color: var(--plum);
 }
+/* the same form, inline on the board for guests */
+.board-join {
+  padding: 16px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
 /* keeps "Create account" on one line in a phone-width sheet */
-.sheet-body .btn-big {
+.sheet-body .btn-big,
+.board-join .btn-big {
   font-size: clamp(24px, 7vw, 42px);
   min-height: 60px;
   padding: 0 16px;

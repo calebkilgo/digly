@@ -4,13 +4,26 @@ import { useEffect, useMemo, useState } from "react";
 import type { Board, ChallengeService, Dig } from "@/game/service/types";
 import { rankEntries } from "@/game/rules/leaderboard";
 import { ScreenFrame } from "./ScreenFrame";
+import { AccountForm } from "../sheets";
 
-export function BoardScreen(props: { service: ChallengeService | null; today: number; dig: Dig; username: string | null; onAccount: () => void; onBack: () => void }) {
+type AccountActions = Pick<React.ComponentProps<typeof AccountForm>, "onSignUp" | "onLogIn" | "onForgot" | "google">;
+
+export function BoardScreen(props: {
+  service: ChallengeService | null;
+  today: number;
+  dig: Dig;
+  username: string | null;
+  account: AccountActions;
+  onAccount: () => void;
+  onBack: () => void;
+}) {
   const { service, today } = props;
   const [board, setBoard] = useState<Board | null>(null);
   const [err, setErr] = useState(false);
+  // guests sign up right here before the board shows
+  const guest = !props.username && service?.kind === "remote";
   useEffect(() => {
-    if (!service) return;
+    if (!service || guest) return;
     let live = true;
     service.board(today).then(
       (b) => live && setBoard(b),
@@ -19,7 +32,7 @@ export function BoardScreen(props: { service: ChallengeService | null; today: nu
     return () => {
       live = false;
     };
-  }, [service, today, props.username]);
+  }, [service, today, props.username, guest]);
 
   const ranked = useMemo(() => rankEntries((board?.entries ?? []).map((e) => ({ ...e, name: e.name || "Anonymous digger" }))), [board]);
   const record = ranked.find((e) => e.isYou);
@@ -27,6 +40,16 @@ export function BoardScreen(props: { service: ChallengeService | null; today: nu
   const youIdx = ranked.findIndex((e) => e.isYou);
   const head = ranked.slice(0, 15);
   const showYouBelow = youIdx >= 15;
+
+  if (guest)
+    return (
+      <ScreenFrame title="The Deep Board" onBack={props.onBack}>
+        <p className="note">Make a free account to see today&apos;s board. Your score from today comes with you and gets posted.</p>
+        <div className="px board-join">
+          <AccountForm {...props.account} onClose={() => {}} />
+        </div>
+      </ScreenFrame>
+    );
 
   return (
     <ScreenFrame title="The Deep Board" onBack={props.onBack}>

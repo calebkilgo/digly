@@ -65,7 +65,6 @@ export async function POST(req: Request) {
         throw e;
       }
       await startSession(pid);
-      await sendVerification(store, pid, username, email);
       return accountView(await store.getPlayer(pid, { fresh: true }));
     }
 
@@ -90,7 +89,7 @@ export async function POST(req: Request) {
       return accountView(await store.getPlayer(pid, { fresh: true }));
     }
 
-    // the link in a verification email (?verify=...)
+    // Sign-ups no longer send these. Kept so links already in inboxes still work.
     if (body.action === "verify") {
       limit(`verify:${ip}`, 20, 60 * 60_000);
       const v = await store.useEmailVerification(tokenHash(String(body.token ?? "")), Date.now());
@@ -120,9 +119,11 @@ export async function POST(req: Request) {
     }
 
     if (body.action === "login") {
-      const username = String(body.username ?? "").trim();
+      const login = String(body.username ?? "").trim().slice(0, 200);
       limit(`login:${ip}`, 20, 15 * 60_000);
-      limit(`login:${username.toLowerCase()}`, 10, 15 * 60_000);
+      limit(`login:${login.toLowerCase()}`, 10, 15 * 60_000);
+      // username or email both work
+      const username = login.includes("@") ? ((await store.findByLogin(login))?.username ?? "") : login;
       const acct = username ? await store.findAccount(username) : null;
       const ok = await checkPassword(String(body.password ?? ""), acct?.passwordHash ?? (await dummyHash()));
       if (!acct || !ok) throw new GameError("bad_login", "Wrong username or password.");
@@ -177,7 +178,6 @@ export async function POST(req: Request) {
       if (email === p.email) return accountView(p);
       if (await store.emailInUse(email, p.id)) throw new GameError("taken", "Another account already uses that email.");
       await store.setEmail(p.id, email);
-      await sendVerification(store, p.id, p.username, email);
       return accountView(await store.getPlayer(p.id, { fresh: true }));
     }
 

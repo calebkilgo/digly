@@ -181,7 +181,7 @@ export function GameShell() {
     void reloadAccount();
   }, [reloadAccount]);
 
-  // once a session: nudge an account to add or confirm its email
+  // once a session: nudge an older account with no email to add one (for resets)
   useEffect(() => {
     if (!acct?.username || service?.kind !== "remote") return;
     try {
@@ -191,7 +191,6 @@ export function GameShell() {
       return;
     }
     if (!acct.email) setAskEmail(true);
-    else if (!acct.emailVerified) setToast(`Check ${acct.email} for a link to confirm your email. You can resend it from Options.`);
   }, [acct, service]);
 
   const signUp = useCallback(
@@ -585,6 +584,7 @@ export function GameShell() {
           today={today}
           dig={todayDig}
           username={username}
+          account={{ onSignUp: signUp, onLogIn: logIn, onForgot: (login) => service!.forgotPassword(login), google: !!acct?.googleEnabled }}
           onAccount={() => {
             track("post_prompt_shown", { from: "board" });
             setAccountSheet({ start: "signup", reason: "Pick a username to put your score on the board." });
@@ -638,9 +638,6 @@ export function GameShell() {
             applyAccount(await service!.setEmail(e));
           }}
           account={acct}
-          onResend={async () => {
-            applyAccount(await service!.resendVerify());
-          }}
           onMarketing={async (on) => {
             applyAccount(await service!.setMarketing(on));
           }}
@@ -686,7 +683,7 @@ export function GameShell() {
         <AddEmailSheet
           onSave={async (e) => {
             applyAccount(await service.setEmail(e));
-            setToast(`Saved. Check ${e.trim()} for a link to confirm it.`);
+            setToast("Saved. That's where password resets will go.");
           }}
           onClose={() => setAskEmail(false)}
         />

@@ -61,7 +61,9 @@ export type TrackEvent =
   | "email_verified"
   | "account_deleted"
   | "screen_viewed"
-  | "level_quit";
+  | "level_quit"
+  | "vault_card_shown"
+  | "vault_card_clicked";
 
 export function track(event: TrackEvent, props?: Record<string, string | number | boolean | null>) {
   laterPh(() => {

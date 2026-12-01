@@ -270,8 +270,7 @@ export function ShareSheet({ number, result, beat, onClose }: { number: string; 
   );
 }
 
-// Sign up or log in. Guests play freely; an account is what posts a score.
-export function AccountSheet(props: {
+type AccountProps = {
   reason?: string;
   start?: "signup" | "login";
   onSignUp: (u: string, p: string, e: string, marketing: boolean) => Promise<unknown>;
@@ -279,8 +278,22 @@ export function AccountSheet(props: {
   onForgot: (login: string) => Promise<unknown>;
   onClose: () => void;
   google?: boolean; // offer Continue with Google
-}) {
+};
+
+// Sign up or log in. Guests play freely; an account is what posts a score.
+export function AccountSheet(props: AccountProps) {
   const [mode, setMode] = useState<"signup" | "login" | "forgot">(props.start ?? "signup");
+  return (
+    <Sheet title={mode === "signup" ? "Create an account" : mode === "login" ? "Log in" : "Reset your password"} onClose={props.onClose}>
+      <AccountForm {...props} onMode={setMode} />
+    </Sheet>
+  );
+}
+
+// The sign-up / log-in form itself, also shown inline on the board for guests.
+export function AccountForm(props: AccountProps & { onMode?: (m: "signup" | "login" | "forgot") => void }) {
+  const [mode, setModeRaw] = useState<"signup" | "login" | "forgot">(props.start ?? "signup");
+  const setMode = (m: "signup" | "login" | "forgot") => (setModeRaw(m), props.onMode?.(m));
   const [sent, setSent] = useState(false);
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
@@ -312,7 +325,7 @@ export function AccountSheet(props: {
   };
 
   return (
-    <Sheet title={mode === "signup" ? "Create an account" : mode === "login" ? "Log in" : "Reset your password"} onClose={props.onClose}>
+    <>
       {props.reason && <p className="fine" style={{ margin: 0 }}>{props.reason}</p>}
       <div className="tabs" role="tablist">
         <button role="tab" aria-selected={mode === "signup"} className={`tab ${mode === "signup" ? "on" : ""}`} onClick={() => (setMode("signup"), setErr(""))}>
@@ -358,19 +371,23 @@ export function AccountSheet(props: {
       )}
       <form onSubmit={submit} style={{ display: "flex", flexDirection: "column", gap: 10 }} autoComplete="on">
         <label style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-          <span className="label">Username</span>
-          <input name="username" required minLength={3} maxLength={16} pattern="[A-Za-z0-9_]+" autoComplete="username" autoCapitalize="off" spellCheck={false} style={field} />
+          <span className="label">{mode === "signup" ? "Username" : "Username or email"}</span>
+          {mode === "signup" ? (
+            <input key="u-new" name="username" required minLength={3} maxLength={16} pattern="[A-Za-z0-9_]+" autoComplete="username" autoCapitalize="off" spellCheck={false} style={field} />
+          ) : (
+            <input key="u-old" name="username" required maxLength={200} autoComplete="username" autoCapitalize="off" spellCheck={false} style={field} />
+          )}
         </label>
+        {mode === "signup" && (
+          <label style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+            <span className="label">Email</span>
+            <input name="email" type="email" required maxLength={200} autoComplete="email" style={field} />
+          </label>
+        )}
         <label style={{ display: "flex", flexDirection: "column", gap: 4 }}>
           <span className="label">Password</span>
           <input name="password" type="password" required minLength={8} maxLength={128} autoComplete={mode === "signup" ? "new-password" : "current-password"} style={field} />
         </label>
-        {mode === "signup" && (
-          <label style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-            <span className="label">Email (for password resets)</span>
-            <input name="email" type="email" required maxLength={200} autoComplete="email" style={field} />
-          </label>
-        )}
         {mode === "signup" && <MarketingBox />}
         {err && (
           <p role="alert" style={{ margin: 0, color: "#b3261e", fontWeight: 700 }}>
@@ -394,7 +411,7 @@ export function AccountSheet(props: {
       </form>
       </>
       )}
-    </Sheet>
+    </>
   );
 }
 

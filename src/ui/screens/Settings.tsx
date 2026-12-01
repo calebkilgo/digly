@@ -24,7 +24,6 @@ export function SettingsScreen(props: {
   onEmail: (email: string) => Promise<void>;
   onDelete: (password: string) => Promise<void>;
   account: Account | null; // verified email, Google, marketing
-  onResend: () => Promise<void>;
   onMarketing: (on: boolean) => Promise<void>;
   username: string | null;
   onAccount: (start: "signup" | "login") => void;
@@ -129,7 +128,7 @@ export function SettingsScreen(props: {
               e.preventDefault();
               const v = String(new FormData(e.currentTarget).get("email") ?? "");
               void props.onEmail(v).then(
-                () => setAcctMsg(v === props.email ? "That's already your email." : `Saved. Check ${v} for a link to confirm it.`),
+                () => setAcctMsg(v === props.email ? "That's already your email." : "Saved."),
                 (x) => setAcctMsg(x instanceof Error ? x.message : "Couldn't save that."),
               );
             }}
@@ -137,7 +136,6 @@ export function SettingsScreen(props: {
             <label style={{ display: "flex", flexDirection: "column", gap: 4, flex: "1 1 200px" }}>
               <span className="d">
                 {props.email ? "Email for password resets" : "Add an email so you can reset your password"}
-                {props.email && props.account?.username && (props.account.emailVerified ? " · confirmed" : " · not confirmed yet")}
               </span>
               <input
                 name="email"
@@ -153,20 +151,6 @@ export function SettingsScreen(props: {
             <button className="btn btn-sm" type="submit">
               Save
             </button>
-            {props.email && props.account?.username && !props.account.emailVerified && (
-              <button
-                type="button"
-                className="btn btn-sm"
-                onClick={() =>
-                  void props.onResend().then(
-                    () => setAcctMsg(`Sent. Check ${props.email} and your spam folder.`),
-                    (x) => setAcctMsg(x instanceof Error ? x.message : "Couldn't send that."),
-                  )
-                }
-              >
-                Resend link
-              </button>
-            )}
             <span role="status" style={{ fontSize: 13, flexBasis: "100%", minHeight: 16 }}>
               {acctMsg}
             </span>

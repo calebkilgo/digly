@@ -27,6 +27,16 @@ describe("accounts: email, Google, marketing", () => {
     expect(p.emailVerified).toBe(true);
   });
 
+  it("log in by email: the email finds the username, which finds the password", async () => {
+    const s = new MemoryStore();
+    await s.ensurePlayer("p");
+    await s.claimAccount("p", { username: "Rocky", passwordHash: "h", email: "r@x.io" });
+    const hit = await s.findByLogin("R@X.io");
+    expect(hit?.username).toBe("Rocky");
+    expect((await s.findAccount(hit!.username))?.playerId).toBe("p");
+    expect(await s.findByLogin("nobody@x.io")).toBeNull();
+  });
+
   it("changing the email resets verification; saving the same one keeps it", async () => {
     const s = new MemoryStore();
     await s.ensurePlayer("p");
