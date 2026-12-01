@@ -312,7 +312,7 @@ export class DigEngine {
       if (this.prepareSeed) await this.prepareSeed(slug);
       const seed = this.findSeed(slug);
       // a preview list can be dug at any level, so the admin doesn't have to dig down to it
-      if (mode !== "practice" || !seed || (seed.level !== level && !slug.startsWith("preview:"))) throw new GameError("bad_request", "Bad demo category");
+      if (mode !== "practice" || !seed || (seed.level !== level && seed.moveTo?.level !== level && !slug.startsWith("preview:"))) throw new GameError("bad_request", "Bad demo category");
     }
     const ch = this.challenge(day, level, slug);
     const seconds = LEVELS[level - 1].seconds;

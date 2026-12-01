@@ -25,6 +25,12 @@ export interface ChallengeSeed {
   since?: number; // first day number this category can be dug (default: any)
   retired?: boolean; // out of the rotation; kept so days already played still load
   retiredFrom?: number; // out of cycles that start on or after this day (see RESETS in rotation.ts)
+  moveTo?: { day: number; level: 1 | 2 | 3 }; // dug at another level from this day on (days before keep `level`)
+}
+
+// The level a prompt is dug at on a given day.
+export function levelOn(s: ChallengeSeed, day: number): 1 | 2 | 3 {
+  return s.moveTo && day >= s.moveTo.day ? s.moveTo.level : s.level;
 }
 
 export const SEEDS: ChallengeSeed[] = [
@@ -115,6 +121,7 @@ export const SEEDS: ChallengeSeed[] = [
     rules: ["Common bird names.", "Fictional birds don't count."],
     scoringVersion: 1,
     answers: ANSWERS["birds"],
+    moveTo: { day: 45, level: 2 },
   },
   {
     slug: "european-countries",
@@ -190,14 +197,14 @@ SEEDS.push(
   more("vegetables", 1, "food", "Vegetables", "vegetables", ["Culinary vegetables count, including beans and roots.", "Fruits like apples don't."]),
   more("olympic-sports", 1, "sports", "Olympic sports", "Olympic sports", ["Sports and events from any Summer or Winter Olympics, past or present."]),
   more("car-brands", 1, "culture", "Car brands", "car brands", ["Car makers, past or present.", "Model names like Mustang don't count."]),
-  more("flowers", 1, "biology", "Flowers", "flowers", ["Common names of flowering plants."]),
-  more("herbs-spices", 1, "food", "Herbs & spices", "herbs and spices", ["Single herbs, spices and named blends."]),
+  { ...more("flowers", 1, "biology", "Flowers", "flowers", ["Common names of flowering plants."]), moveTo: { day: 45, level: 2 } },
+  { ...more("herbs-spices", 1, "food", "Herbs & spices", "herbs and spices", ["Single herbs, spices and named blends."]), retiredFrom: 45 },
   { ...more("cat-breeds", 2, "biology", "Cat breeds", "cat breeds", ["Recognized and well-known breeds."]), retiredFrom: 45 },
   { ...more("gemstones", 2, "science", "Gemstones & minerals", "gemstones and minerals", ["Gems and named minerals."]), retiredFrom: 45 },
   { ...more("cocktails", 2, "food", "Cocktails", "cocktails", ["Named mixed drinks.", "Plain spirits like vodka don't count."]), retiredFrom: 45 },
   { ...more("nfl-teams", 2, "sports", "NFL teams", "NFL teams", ["Current NFL teams. The nickname alone is enough."]), retiredFrom: 34 },
   more("state-capitals", 2, "geography", "US state capitals", "US state capitals", ["Capitals of the 50 states.", "Washington, D.C. isn't a state capital."]),
-  more("programming-languages", 2, "science", "Programming languages", "programming languages", ["Languages you can write programs in.", "Markup like HTML doesn't count."]),
+  { ...more("programming-languages", 2, "science", "Programming languages", "programming languages", ["Languages you can write programs in.", "Markup like HTML doesn't count."]), moveTo: { day: 45, level: 3 } },
   { ...more("dinosaurs", 3, "biology", "Dinosaurs", "dinosaurs", ["Dinosaur genera.", "Pterosaurs and sea reptiles don't count."]), retiredFrom: 45 },
   // too few that most people can name (cat breeds, gemstones, cocktails, dinosaurs and art movements too)
   { ...more("horse-breeds", 3, "biology", "Horse breeds", "horse breeds", ["Breeds and well-known types, ponies included."]), retiredFrom: 45 },
@@ -208,16 +215,16 @@ SEEDS.push(
   more("kitchen-tools", 1, "culture", "Kitchen tools", "kitchen tools", ["Utensils, cookware and appliances used for cooking."]),
   more("clothing", 1, "culture", "Clothing", "pieces of clothing", ["Things people wear, including shoes and hats."], "Name as many pieces of clothing as you can."),
   more("candy", 1, "food", "Candy", "candies", ["Candy bars, sweets and chocolates by name or kind."], "Name as many kinds of candy as you can."),
-  more("world-capitals", 2, "geography", "World capitals", "capital cities", ["Capitals of the world's countries."], "Name as many capital cities as you can."),
+  { ...more("world-capitals", 2, "geography", "World capitals", "capital cities", ["Capitals of the world's countries."], "Name as many capital cities as you can."), moveTo: { day: 45, level: 3 } },
   { ...more("nba-teams", 2, "sports", "NBA teams", "NBA teams", ["Current NBA teams. The nickname alone is enough."]), retiredFrom: 34 },
   { ...more("mlb-teams", 2, "sports", "MLB teams", "MLB teams", ["Current MLB teams. The nickname alone is enough."]), retiredFrom: 34 },
-  more("us-presidents", 2, "culture", "US presidents", "US presidents", ["Presidents of the United States. Last names work when only one president had it."]),
+  { ...more("us-presidents", 2, "culture", "US presidents", "US presidents", ["Presidents of the United States. Last names work when only one president had it."]), moveTo: { day: 45, level: 3 } },
   more("music-genres", 2, "culture", "Music genres", "music genres", ["Genres and styles of music."]),
   more("board-games", 2, "culture", "Board games", "board games", ["Board games and tabletop classics, old or new."]),
-  more("breads-pastries", 2, "food", "Breads & pastries", "breads and pastries", ["Breads, rolls, buns and pastries from anywhere."]),
+  { ...more("breads-pastries", 2, "food", "Breads & pastries", "breads and pastries", ["Breads, rolls, buns and pastries from anywhere."]), retiredFrom: 45 },
   more("rivers", 3, "geography", "Rivers", "rivers", ["Rivers anywhere in the world."]),
   more("scientists", 3, "science", "Scientists", "scientists", ["Scientists, inventors and mathematicians. Last names work when unique."]),
-  more("norse-myth", 3, "culture", "Norse mythology", "figures, places and things from Norse mythology", ["Gods, giants, creatures, realms and treasures."], "Name as much from Norse mythology as you can."),
+  { ...more("norse-myth", 3, "culture", "Norse mythology", "figures, places and things from Norse mythology", ["Gods, giants, creatures, realms and treasures."], "Name as much from Norse mythology as you can."), retiredFrom: 45 },
   { ...more("art-movements", 3, "culture", "Art movements", "art movements", ["Movements, schools and styles of art."]), retiredFrom: 45 },
   { ...more("roman-gods", 3, "culture", "Roman gods", "Roman gods", ["Gods and goddesses of ancient Rome."]), retiredFrom: 34 },
   // Merged prompts that replace the single-league teams and the Egyptian and Roman gods (RESETS in rotation.ts)
@@ -245,6 +252,20 @@ SEEDS.push(
     ),
     topic: "history",
     since: 34,
+    retiredFrom: 45, // Norse gods joined it as gods-and-goddesses
+  },
+  {
+    ...more(
+      "gods-and-goddesses",
+      3,
+      "culture",
+      "Egyptian, Greek, Roman or Norse gods",
+      "gods and goddesses",
+      ["Gods and goddesses of ancient Egypt, Greece, Rome or the Norse. Titans count.", "A name two pantheons share, like Apollo, counts once.", "Heroes and monsters don't count."],
+      "Name as many Egyptian, Greek, Roman or Norse gods as you can.",
+    ),
+    topic: "history",
+    since: 45,
   },
   // Added 2026-12-01 (RESETS in rotation.ts)
   {

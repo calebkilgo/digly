@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SEEDS } from "../src/game/data/seeds";
+import { SEEDS, levelOn } from "../src/game/data/seeds";
 import { VAULT_CHALLENGES, vaultGameOf } from "../src/game/data/vault";
 import { VAULT_GAMES } from "../src/game/data/vault.generated";
 import { AnswerIndex, parseAnswerBlock } from "../src/game/rules/answerIndex";
@@ -7,11 +7,11 @@ import { AnswerIndex, parseAnswerBlock } from "../src/game/rules/answerIndex";
 const idx = (slug: string) => new AnswerIndex(parseAnswerBlock(SEEDS.find((s) => s.slug === slug)!.answers, slug));
 
 describe("generated answer data", () => {
-  it("has 39 categories in the rotation, split across the three levels", () => {
+  it("has 36 categories in the rotation, 12 at each level", () => {
     const active = SEEDS.filter((s) => !s.retired && s.retiredFrom === undefined);
-    expect(active).toHaveLength(39);
-    const per = [1, 2, 3].map((l) => active.filter((s) => s.level === l).length);
-    expect(per).toEqual([15, 14, 10]);
+    expect(active).toHaveLength(36);
+    const per = [1, 2, 3].map((l) => active.filter((s) => levelOn(s, 45) === l).length);
+    expect(per).toEqual([12, 12, 12]);
     for (const s of SEEDS) expect(s.answers.length, s.slug).toBeGreaterThan(100);
   });
 
@@ -124,7 +124,7 @@ describe("rotation", () => {
   it("still digs every prompt about equally often", () => {
     const active = SEEDS.filter((s) => !s.retired && s.retiredFrom === undefined);
     for (const l of [1, 2, 3] as const) {
-      const pool = active.filter((s) => s.level === l).map((s) => s.slug);
+      const pool = active.filter((s) => levelOn(s, 45) === l).map((s) => s.slug);
       const n = 730;
       const count = new Map(pool.map((s) => [s, 0]));
       for (let d = 45; d < 45 + n; d++) count.set(slugFor(d, l), count.get(slugFor(d, l))! + 1);
@@ -137,7 +137,7 @@ describe("rotation", () => {
   });
 
   it("only names categories that exist at the right level", () => {
-    for (let d = 1; d < 400; d++) for (const l of [1, 2, 3] as const) expect(SEEDS.find((s) => s.slug === slugFor(d, l))?.level).toBe(l);
+    for (let d = 1; d < 400; d++) for (const l of [1, 2, 3] as const) expect(levelOn(SEEDS.find((s) => s.slug === slugFor(d, l))!, d), `day ${d}`).toBe(l);
   });
 });
 
@@ -225,6 +225,9 @@ describe("prompts added 2026-12-01", () => {
     expect(hit(daily("body-parts"), "hip")).toBe("Hip");
     expect(hit(daily("body-parts"), "feet")).toBe("Foot");
     expect(hit(daily("body-parts"), "windpipe")).toBe("Trachea");
+    expect(hit(daily("gods-and-goddesses"), "thor")).toBe("Thor");
+    expect(hit(daily("gods-and-goddesses"), "freyja")).toBe("Freya");
+    expect(hit(daily("gods-and-goddesses"), "zeus")).toBe("Zeus");
     expect(hit(daily("short-animals"), "elephant")).toBeNull();
   });
 
@@ -238,8 +241,12 @@ describe("prompts added 2026-12-01", () => {
     expect(days(45, 14, 1)).toContain("office-objects");
     expect(days(45, 17, 2)).toContain("short-animals");
     expect(days(45, 13, 3)).toContain("poisonous-animals");
-    for (const gone of ["horse-breeds", "dinosaurs", "art-movements", "bones"]) expect(days(45, 200, 3)).not.toContain(gone);
-    for (const gone of ["cat-breeds", "gemstones", "cocktails"]) expect(days(45, 200, 2)).not.toContain(gone);
+    for (const gone of ["horse-breeds", "dinosaurs", "art-movements", "bones", "norse-myth", "gods"]) expect(days(45, 200, 3)).not.toContain(gone);
+    for (const gone of ["cat-breeds", "gemstones", "cocktails", "breads-pastries"]) expect(days(45, 200, 2)).not.toContain(gone);
+    expect(days(45, 200, 1)).not.toContain("herbs-spices");
+    // moved prompts dig at their new level from day 45
+    for (const moved of ["world-capitals", "us-presidents", "programming-languages", "gods-and-goddesses"]) expect(days(45, 30, 3)).toContain(moved);
+    for (const moved of ["birds", "flowers"]) expect(days(45, 30, 2)).toContain(moved);
     expect(days(45, 30, 1)).toContain("body-parts");
     expect(days(1, 44, 1).concat(days(1, 44, 2), days(1, 44, 3)).some((s) => ["office-objects", "short-animals", "poisonous-animals"].includes(s))).toBe(false);
   });

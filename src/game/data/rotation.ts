@@ -1,5 +1,5 @@
 import { hash, mulberry32 } from "../../scene/rng";
-import { SEEDS } from "./seeds";
+import { SEEDS, levelOn } from "./seeds";
 
 // Which category is dug on which day, worked out automatically. Server only
 // (slugs give away the category).
@@ -26,7 +26,7 @@ const STRIDE = { 1: [1, 0], 2: [3, 1], 3: [5, 2] } as const;
 
 function pool(level: 1 | 2 | 3, cycleStart: number) {
   return SEEDS.filter(
-    (s) => s.level === level && !s.retired && (s.since ?? 0) <= cycleStart && (s.retiredFrom === undefined || cycleStart < s.retiredFrom),
+    (s) => levelOn(s, cycleStart) === level && !s.retired && (s.since ?? 0) <= cycleStart && (s.retiredFrom === undefined || cycleStart < s.retiredFrom),
   ).map((s) => s.slug);
 }
 
@@ -101,6 +101,7 @@ export const GROUP: Record<string, string> = {
   "greek-myth": "myth",
   "norse-myth": "myth",
   gods: "myth",
+  "gods-and-goddesses": "myth",
 };
 
 const GROUPED_FROM = 45; // 2026-12-03
