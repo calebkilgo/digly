@@ -962,7 +962,7 @@ interface PlanSlotView {
   group: string;
   samples: string[];
   picked: boolean;
-  options: { slug: string; title: string; group: string }[];
+  options: { slug: string; title: string; group: string; from: string; answers: number }[];
 }
 interface PlanDayView {
   day: number;
@@ -1048,7 +1048,7 @@ function ScheduleTab() {
               >
                 {sl.options.map((o) => (
                   <option key={o.slug} value={o.slug}>
-                    {o.title} ({o.group})
+                    {o.title} ({o.from}, {o.group})
                   </option>
                 ))}
               </select>

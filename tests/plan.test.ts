@@ -94,6 +94,7 @@ describe("Discord", () => {
     const yes = (await interaction(eng, press(52, 3, choice, ["founder-role"]))) as { type: number; data: { content: string } };
     expect(yes.type).toBe(7);
     expect(yes.data.content).toContain("Level 3 changed by tommy");
+    expect(yes.data.content).toContain("## ⛏️ Digly #052");
     expect((await planDay(eng, 52)).slots[2].slug).toBe(choice);
     expect((await store.listAdminLog(5))[0]).toMatchObject({ actor: "discord:tommy", action: "plan_pick" });
   });
@@ -150,5 +151,39 @@ describe("routes", () => {
     const ok = await POST(new Request("http://x", { method: "POST", body, headers: { "x-signature-ed25519": sig, "x-signature-timestamp": ts } }));
     expect(ok.status).toBe(200);
     expect(await ok.json()).toEqual({ type: 1 });
+  });
+});
+
+describe("posting to Discord", () => {
+  it("explains a refused post instead of failing with a 500", async () => {
+    Object.assign(process.env, { DISCORD_BOT_TOKEN: "t", DISCORD_PUBLIC_KEY: "a".repeat(64), DISCORD_CHANNEL_ID: "123", DISCORD_FOUNDER_ROLE_ID: "founder-role" });
+    const { postUpcoming } = await import("@/server/discord");
+    const real = globalThis.fetch;
+    const cases: [number, unknown, RegExp][] = [
+      [401, { message: "401: Unauthorized", code: 0 }, /bot token/],
+      [403, { message: "Missing Access", code: 50001 }, /can't see the channel/],
+      [403, { message: "Missing Permissions", code: 50013 }, /isn't allowed to post/],
+      [404, { message: "Unknown Channel", code: 10003 }, /doesn't know that channel/],
+      [400, { message: "Invalid Form Body", code: 50035 }, /Invalid Form Body/],
+    ];
+    try {
+      for (const [status, body, want] of cases) {
+        globalThis.fetch = (async () => new Response(JSON.stringify(body), { status })) as typeof fetch;
+        const e = await postUpcoming(eng).catch((x) => x);
+        expect(e.code, String(status)).toBe("bad_request");
+        expect(e.message).toMatch(want);
+      }
+      let sent = 0;
+      globalThis.fetch = (async (_url: string, init: RequestInit) => {
+        const m = JSON.parse(String(init.body));
+        expect(m.components).toHaveLength(3);
+        sent++;
+        return new Response("{}", { status: 200 });
+      }) as typeof fetch;
+      expect(await postUpcoming(eng)).toBe(3);
+      expect(sent).toBe(3);
+    } finally {
+      globalThis.fetch = real;
+    }
   });
 });
